@@ -48,7 +48,7 @@ export function createApp({ extract = realExtract, ttl = Number(process.env.CACH
     return `/api/file/${t}`;
   };
 
-  app.get('/api/health', (req, res) => res.json({ ok: true, platforms: Object.keys(enabled).filter(k => enabled[k]), tools: toolStatus() }));
+  app.get('/api/health', (req, res) => res.json({ ok: true, platforms: Object.keys(enabled).filter(k => enabled[k]), tools: toolStatus(req.query.debug === '1') }));
 
   app.post('/api/resolve', async (req, res) => {
     if (limited(req)) return res.status(429).json({ error: 'Too many requests. Try again in a minute.' });

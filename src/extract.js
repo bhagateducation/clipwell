@@ -1,14 +1,14 @@
 // Run yt-dlp to read a post's formats, then turn them into download options:
 // every available resolution (merged with the best audio), audio only, and the cover image.
 import { spawn } from 'node:child_process';
-import { ytdlp } from './bins.js';
+import { toolEnv, ytdlp } from './bins.js';
 import { LinkError, isCdnUrl } from './links.js';
 
 function run(args, timeout = 90_000) {
   const tool = ytdlp();
   if (!tool) return Promise.reject(new LinkError('yt-dlp is not available on the server. See README.', 500));
   return new Promise((resolve, reject) => {
-    const p = spawn(tool.cmd, [...tool.pre, ...args], { windowsHide: true });
+    const p = spawn(tool.cmd, [...tool.pre, ...args], { windowsHide: true, env: toolEnv });
     let out = '', err = '';
     const t = setTimeout(() => { p.kill('SIGKILL'); reject(new LinkError('The lookup took too long. Try again.', 504)); }, timeout);
     p.stdout.on('data', d => { out += d; });

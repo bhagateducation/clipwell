@@ -6,3 +6,6 @@ __pycache__/
 .pytest_cache/
 .env
 cookies*.txt
+clipwell.zip
+.tmp/
+.bin/
