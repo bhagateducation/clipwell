@@ -1,15 +1,19 @@
 // Chunked downloading from the CDN, and on-the-fly merging of video + audio with ffmpeg.
 import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { Readable } from 'node:stream';
 import { isCdnUrl } from './links.js';
 
 export const CHUNK = Number(process.env.CHUNK_MB || 8) * 1024 * 1024;
 
+// Loaded synchronously: hosts like Hostinger start the app with require(), which
+// cannot load ES modules that use top-level await.
+let ffmpegStatic = null;
+try { ffmpegStatic = createRequire(import.meta.url)('ffmpeg-static'); } catch { /* optional */ }
+
 export function ffmpegPath() {
-  if (process.env.FFMPEG_PATH) return process.env.FFMPEG_PATH;
-  return globalThis.__ffmpegStatic || 'ffmpeg';
+  return process.env.FFMPEG_PATH || ffmpegStatic || 'ffmpeg';
 }
-try { globalThis.__ffmpegStatic = (await import('ffmpeg-static')).default; } catch { /* optional */ }
 
 async function fetchRange(url, headers, start, end, signal) {
   if (!isCdnUrl(url)) throw new Error('blocked host');
