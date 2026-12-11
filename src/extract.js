@@ -19,6 +19,7 @@ function run(args, timeout = 90_000) {
 }
 
 function explain(stderr) {
+  console.error('yt-dlp failed:', stderr.trim().split('\n').slice(-4).join(' | ').slice(0, 800));
   const s = stderr.toLowerCase();
   if (/private|login|log in|sign in|cookies|rate-limit|not a bot/.test(s))
     return new LinkError('The site asked for a login or blocked the server. The post may be private, or the server needs cookies (see README).', 502);
@@ -31,7 +32,8 @@ export async function extract(link) {
   const args = ['-J', '--no-warnings', '--no-progress'];
   const cookies = link.platform === 'youtube' ? process.env.YTDLP_COOKIES_YOUTUBE : process.env.YTDLP_COOKIES_INSTAGRAM;
   if (cookies) args.push('--cookies', cookies);
-  if (link.platform === 'youtube') args.push('--no-playlist');
+  // YouTube's player challenges need a JavaScript runtime: use the Node running this server.
+  if (link.platform === 'youtube') args.push('--no-playlist', '--js-runtimes', `node:${process.execPath}`);
   args.push(link.url);
   const info = JSON.parse(await run(args));
   return buildResult(info, link);
