@@ -6,10 +6,11 @@ import { LinkError, parseLink } from './links.js';
 import { extract as realExtract, fmtSize } from './extract.js';
 import { sendDirect, sendMerged } from './stream.js';
 import { ffmpeg, toolStatus } from './bins.js';
+import { PLATFORMS, cookieInfo, deleteCookies, saveCookies } from './cookies.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-export function createApp({ extract = realExtract, ttl = Number(process.env.CACHE_TTL || 1800), rate = Number(process.env.RATE_LIMIT_PER_MIN || 20) } = {}) {
+export function createApp({ extract = realExtract, adminToken, ttl = Number(process.env.CACHE_TTL || 1800), rate = Number(process.env.RATE_LIMIT_PER_MIN || 20) } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -99,6 +100,46 @@ export function createApp({ extract = realExtract, ttl = Number(process.env.CACH
       if (!res.headersSent) res.status(502).json({ error: 'The file host refused the download. Paste the link again.' });
       else res.destroy();
     }
+  });
+
+  // ---- Admin: cookies upload. Off unless ADMIN_TOKEN (16+ characters) is set. ----
+  const fails = new Map();
+  const admin = (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    const want = adminToken ?? process.env.ADMIN_TOKEN ?? '';
+    if (want.length < 16) return res.status(503).json({ error: 'Admin is off. Set the ADMIN_TOKEN environment variable (16+ characters) and redeploy.' });
+    const ip = req.ip || '?', now = Date.now();
+    const recent = (fails.get(ip) || []).filter(t => now - t < 15 * 60_000);
+    if (recent.length >= 10) return res.status(429).json({ error: 'Too many wrong tokens. Wait 15 minutes.' });
+    const got = String(req.get('authorization') || '').replace(/^Bearer\s+/i, '');
+    const a = crypto.createHash('sha256').update(got).digest(), b = crypto.createHash('sha256').update(want).digest();
+    if (!got || !crypto.timingSafeEqual(a, b)) {
+      recent.push(now); fails.set(ip, recent);
+      return res.status(401).json({ error: 'Wrong admin token.' });
+    }
+    next();
+  };
+  const platformOf = (req, res) => {
+    const p = req.params.platform;
+    if (!PLATFORMS[p]) { res.status(404).json({ error: 'Unknown platform.' }); return null; }
+    return p;
+  };
+  const clearCache = (p) => { for (const [k, v] of results) if (v.body.platform === p) results.delete(k); };
+
+  app.get('/api/admin/cookies', admin, (req, res) => res.json({ cookies: Object.keys(PLATFORMS).map(cookieInfo) }));
+  app.put('/api/admin/cookies/:platform', admin, express.text({ type: () => true, limit: '1mb' }), (req, res) => {
+    const p = platformOf(req, res); if (!p) return;
+    try { const info = saveCookies(p, req.body); clearCache(p); res.json(info); }
+    catch (e) { res.status(e.status || 500).json({ error: e.message }); }
+  });
+  app.delete('/api/admin/cookies/:platform', admin, (req, res) => {
+    const p = platformOf(req, res); if (!p) return;
+    clearCache(p);
+    res.json(deleteCookies(p));
+  });
+  app.get('/admin', (req, res) => {
+    res.set({ 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' });
+    res.sendFile(path.join(ROOT, 'admin.html'));
   });
 
   app.get('/', (req, res) => res.sendFile(path.join(ROOT, 'index.html')));

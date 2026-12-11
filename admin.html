@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Clipwell admin · Cookies</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#110d0c);--ink:light-dark(#16110f,#f6eeeb);--soft:light-dark(#fff3ef,#1d1412);
+--red:#ff4a2b;--redt:light-dark(#d4300f,#ff7a62);--ok:light-dark(#137a3a,#5fd38a);
+--mut:light-dark(#6b5a55,#b9a7a1);--line:light-dark(#f0ddd6,#35241f);--card:light-dark(#fff,#1a1210);--card2:light-dark(#fbf6f4,#231916)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 60px}
+h1{font:700 28px/1.1 "Space Grotesk",Inter,sans-serif;margin:0 0 6px}
+h2{font:700 19px/1.2 "Space Grotesk",Inter,sans-serif;margin:0}
+p{margin:.4em 0}.mut{color:var(--mut)}a{color:var(--redt)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=password],textarea{width:100%;font:inherit;color:inherit;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+textarea{min-height:110px;font:12px/1.4 ui-monospace,Consolas,monospace;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button{font:600 14px Inter,system-ui,sans-serif;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;background:var(--red);color:#fff}
+button.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:default}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.pill.on{color:var(--ok)}
+.msg{margin-top:10px;font-size:14px}.msg.err{color:var(--redt)}.msg.ok{color:var(--ok)}
+ol{padding-left:20px;margin:8px 0}li{margin:4px 0}
+input[type=file]{font:inherit;max-width:100%}
+code{font:13px ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Cookies for the server</h1>
+  <p class="mut">YouTube and Instagram sometimes block this server. A cookies file from a signed-in account lets it through. <a href="/">Back to Clipwell</a></p>
+
+  <section class="card" id="login">
+    <label for="tok">Admin token</label>
+    <input type="password" id="tok" autocomplete="current-password" placeholder="The ADMIN_TOKEN you set in Hostinger">
+    <div class="row"><button id="go">Unlock</button><span class="msg" id="lmsg"></span></div>
+    <p class="mut" style="margin-top:12px">The token is kept only in this browser tab.</p>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="card plat" data-p="youtube"></section>
+    <section class="card plat" data-p="instagram"></section>
+    <div class="row"><button class="ghost" id="lock">Lock</button></div>
+  </div>
+
+  <section class="card">
+    <h2>How to get a cookies file</h2>
+    <ol>
+      <li><b>Use a spare account</b>, not your main one. Sites can limit or ban accounts that download a lot.</li>
+      <li>In Chrome, install a cookies.txt exporter that runs locally, such as <i>Get cookies.txt LOCALLY</i>.</li>
+      <li>YouTube: open a <b>private (incognito) window</b>, allow the extension there, sign in to youtube.com, export the cookies, then close the window without signing out. This keeps the cookies from changing.</li>
+      <li>Instagram: sign in to instagram.com and export the cookies the same way.</li>
+      <li>Upload the <code>.txt</code> file below. If downloads stop working later, export and upload again.</li>
+    </ol>
+    <p class="mut">Anyone with this file can use that account, so the server stores it outside the website folder and never shows its contents.</p>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const NAMES = { youtube: 'YouTube', instagram: 'Instagram' };
+const TEST = { youtube: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', instagram: '' };
+let token = sessionStorage.getItem('cw.admin') || '';
+
+async function api(method, url, body) {
+  const r = await fetch(url, { method, headers: { Authorization: 'Bearer ' + token, ...(body != null ? { 'Content-Type': 'text/plain' } : {}) }, body });
+  const j = await r.json().catch(() => ({ error: 'Unexpected reply from server.' }));
+  if (!r.ok) throw Object.assign(new Error(j.error || 'Request failed.'), { status: r.status });
+  return j;
+}
+const when = iso => iso ? new Date(iso).toLocaleString() : '';
+
+function render(info) {
+  const box = document.querySelector(`.plat[data-p="${info.platform}"]`);
+  const name = NAMES[info.platform];
+  const state = !info.set ? 'Not set' : info.source === 'env' ? 'Set by environment variable' : `Set · ${info.count} cookies`;
+  box.innerHTML = `
+    <div class="head"><h2>${name}</h2><span class="pill ${info.set ? 'on' : ''}">${state}</span></div>
+    ${info.source === 'upload' ? `<p class="mut">Uploaded ${when(info.updated)}${info.expires ? ` · first cookie expires ${when(info.expires)}` : ''}</p>` : ''}
+    ${info.source === 'env' ? `<p class="mut">This server reads ${name} cookies from a file named in an environment variable. Remove that variable to upload here instead.</p>` : `
+    <label style="margin-top:12px" for="f-${info.platform}">Cookies file (.txt, Netscape format)</label>
+    <input type="file" id="f-${info.platform}" accept=".txt,text/plain">
+    <details style="margin-top:8px"><summary class="mut">Or paste the file's text</summary><textarea id="t-${info.platform}" spellcheck="false" autocomplete="off"></textarea></details>
+    <div class="row">
+      <button data-a="save">Upload</button>
+      ${info.set ? '<button class="ghost" data-a="del">Remove</button>' : ''}
+      ${TEST[info.platform] ? '<button class="ghost" data-a="test">Test a video</button>' : ''}
+    </div>`}
+    <div class="msg" aria-live="polite"></div>`;
+  const msg = (t, cls) => { const m = box.querySelector('.msg'); m.textContent = t; m.className = 'msg ' + (cls || ''); };
+  box.querySelectorAll('button').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try {
+      if (b.dataset.a === 'save') {
+        const file = box.querySelector('input[type=file]').files[0];
+        const text = file ? await file.text() : box.querySelector('textarea').value;
+        if (!text.trim()) throw new Error('Choose a file or paste its text first.');
+        render(await api('PUT', '/api/admin/cookies/' + info.platform, text));
+        document.querySelector(`.plat[data-p="${info.platform}"] .msg`).textContent = 'Saved. The server will use these cookies from the next link.';
+        document.querySelector(`.plat[data-p="${info.platform}"] .msg`).className = 'msg ok';
+        return;
+      }
+      if (b.dataset.a === 'del') {
+        if (!confirm(`Remove the ${NAMES[info.platform]} cookies from the server?`)) return;
+        render(await api('DELETE', '/api/admin/cookies/' + info.platform));
+        return;
+      }
+      if (b.dataset.a === 'test') {
+        msg('Testing… this can take 20 seconds.');
+        const r = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: TEST[info.platform] }) });
+        const j = await r.json();
+        if (!r.ok) throw new Error('Test failed: ' + (j.error || r.status));
+        msg(`Works: found ${j.options.length} options, best ${j.options[0].label}.`, 'ok');
+      }
+    } catch (e) {
+      if (e.status === 401) return lock('Wrong admin token.');
+      msg(e.message, 'err');
+    } finally { b.disabled = false; }
+  });
+}
+
+async function load() {
+  $('#lmsg').textContent = ''; $('#lmsg').className = 'msg';
+  try {
+    const j = await api('GET', '/api/admin/cookies');
+    sessionStorage.setItem('cw.admin', token);
+    $('#login').hidden = true; $('#panel').hidden = false;
+    j.cookies.forEach(render);
+  } catch (e) { lock(e.message); }
+}
+function lock(why) {
+  token = ''; sessionStorage.removeItem('cw.admin');
+  $('#panel').hidden = true; $('#login').hidden = false; $('#tok').value = '';
+  if (why) { $('#lmsg').textContent = why; $('#lmsg').className = 'msg err'; }
+}
+$('#go').onclick = () => { token = $('#tok').value.trim(); if (token) load(); };
+$('#tok').onkeydown = e => { if (e.key === 'Enter') $('#go').click(); };
+$('#lock').onclick = () => lock();
+if (token) load();
+</script>
+</body>
+</html>

@@ -9,3 +9,4 @@ cookies*.txt
 clipwell.zip
 .tmp/
 .bin/
+.data/

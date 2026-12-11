@@ -49,6 +49,16 @@ Built-in safeguards:
 - Each IP is limited to 20 lookups a minute.
 - Results are cached in memory for 30 minutes.
 
+## Cookies (admin page)
+
+1. Set the `ADMIN_TOKEN` environment variable to a long random password
+   (16+ characters; in Hostinger: Environment variables, then redeploy).
+   Without it the admin page stays off.
+2. Open `/admin`, enter the token, and upload a cookies.txt file for YouTube
+   and/or Instagram. The page explains how to export one.
+3. Files are stored outside the app folder (`~/.clipwell/cookies`, or
+   `COOKIES_DIR`), mode 600, so redeploys keep them and the site never serves them.
+
 ## Known limits
 
 - **YouTube on Hostinger shared hosting (tested 2026-12-12):** yt-dlp and ffmpeg run
@@ -59,8 +69,9 @@ Built-in safeguards:
 
 - YouTube and Instagram often block requests from hosting providers' IP addresses
   ("Sign in to confirm you're not a bot", "login required"). If that happens, export
-  cookies from a **throwaway** account in Netscape format and point
-  `YTDLP_COOKIES_YOUTUBE` / `YTDLP_COOKIES_INSTAGRAM` at the file. Never commit cookie files.
+  cookies from a **throwaway** account in Netscape format and upload them at
+  `/admin` (see "Cookies" below), or point `YTDLP_COOKIES_YOUTUBE` /
+  `YTDLP_COOKIES_INSTAGRAM` at the file. Never commit cookie files.
 - Instagram photo-only posts aren't supported by yt-dlp.
 - Keep yt-dlp current: reinstall, or rerun `node scripts/get-ytdlp.mjs`, when sites change.
 - Saving videos may break YouTube's and Instagram's Terms of Service. Only save

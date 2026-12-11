@@ -3,6 +3,7 @@
 import { spawn } from 'node:child_process';
 import { toolEnv, ytdlp } from './bins.js';
 import { LinkError, isCdnUrl } from './links.js';
+import { cookiePath } from './cookies.js';
 
 function run(args, timeout = 90_000) {
   const tool = ytdlp();
@@ -30,7 +31,7 @@ function explain(stderr) {
 
 export async function extract(link) {
   const args = ['-J', '--no-warnings', '--no-progress'];
-  const cookies = link.platform === 'youtube' ? process.env.YTDLP_COOKIES_YOUTUBE : process.env.YTDLP_COOKIES_INSTAGRAM;
+  const cookies = cookiePath(link.platform);
   if (cookies) args.push('--cookies', cookies);
   // YouTube's player challenges need a JavaScript runtime: use the Node running this server.
   if (link.platform === 'youtube') args.push('--no-playlist', '--js-runtimes', `node:${process.execPath}`);
