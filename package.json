@@ -1,0 +1,22 @@
+{
+  "name": "clipwell",
+  "version": "2.0.0",
+  "description": "Save Instagram and YouTube videos in every available quality, from a link.",
+  "type": "module",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "postinstall": "node scripts/get-ytdlp.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "5.2.0"
+  }
+}

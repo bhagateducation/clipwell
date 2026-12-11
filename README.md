@@ -1,62 +1,69 @@
 # Clipwell
 
-A web tool that saves videos, reels and photos from an Instagram post link.
-One HTML page (`index.html`) and a small FastAPI server (`server/`).
+A web tool that saves Instagram and YouTube videos from a link. It lists every quality
+the video has, up to 4K or 8K at 60 fps, with an estimated file size for each.
+One HTML page (`index.html`) and a small Node.js server (`server.js`, `src/`).
 
 ## Run it
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-copy .env.example .env   # then fill it in
-.\.venv\Scripts\python -m uvicorn server.main:app --env-file .env --port 8000
+npm install
+npm start
 ```
 
-Open http://localhost:8000. API docs: http://localhost:8000/api/docs.
+Open http://localhost:3000.
+
+`npm install` downloads the official standalone [yt-dlp](https://github.com/yt-dlp/yt-dlp)
+build into `bin/` and an ffmpeg binary through `ffmpeg-static`. To use copies you
+installed yourself, set `YTDLP_PATH` and `FFMPEG_PATH`.
 
 If you open `index.html` on its own, without the server, it runs in demo mode with sample results.
 
-## How links are resolved
+## Deploy on Hostinger (Web Apps / Node.js)
 
-| Resolver | Turn on with | Covers | Terms |
-|---|---|---|---|
-| Official Instagram API | `IG_ACCESS_TOKEN` | Posts, reels, carousels and stories of the account that owns the token | Within Instagram's terms |
-| yt-dlp | `ENABLE_YTDLP=1` | Public posts and reels from any account | Automated access may break Instagram's Terms of Use; Instagram also blocks it often |
+1. In hPanel, go to **Websites → Add website → Web app (Node.js)** and import this GitHub repo.
+2. Build command: `npm install`. Start command: `npm start`. Node.js 20 or newer.
+3. Optional environment variables are listed in `.env.example`.
 
-The server tries them in that order. To get a token, create a Meta app with the
-"Instagram API with Instagram login" product and generate a long-lived token.
-For ffmpeg, which merges the HD video and audio streams, install it and put it on your PATH.
+The server listens on `PORT`, which Hostinger sets for you.
 
-If yt-dlp starts failing with "login required", you can set `YTDLP_COOKIES` to a
-Netscape-format cookies file. This uses a real account's session, which Instagram
-may restrict or ban: use a throwaway account and never commit the file.
+## How it works
 
-## API
-
-- `POST /api/resolve` with `{ "url": "<post link>" }` returns the author, caption,
-  a thumbnail, and a `media` list, each with a `/api/file/{token}` link.
-- `GET /api/file/{token}` streams the file as a download. Tokens expire after `CACHE_TTL` seconds (default 600).
-- `GET /api/health` lists the active resolvers.
+- `POST /api/resolve` with `{ "url": "<link>" }` runs `yt-dlp -J` and returns the title,
+  author, thumbnail and a list of options. Each option has its height, fps, codec,
+  estimated size and a `/api/file/{token}` link. Raw CDN URLs never reach the browser.
+- `GET /api/file/{token}` streams the file in chunks (`CHUNK_MB`, default 8 MB) of
+  ranged requests:
+  - **Single-file options** (audio, cover image, and qualities that already include
+    sound) support `Range`, so cut-off downloads can resume.
+  - **Merged options** (most HD and 4K): the video and audio tracks are fetched in
+    parallel, in chunks, and remuxed by ffmpeg into a fragmented MP4 while they
+    download. Nothing is re-encoded and nothing is written to disk. The final size
+    isn't known in advance, so it's sent as `X-Estimated-Size`.
+- `GET /api/health` lists the platforms that are turned on.
 
 Built-in safeguards:
-- Only instagram.com links are accepted.
-- Files are only fetched from Instagram's own CDNs, so the server can't be used to fetch arbitrary URLs.
-- Each IP is limited to `RATE_LIMIT_PER_MIN` requests per minute.
-- Results are cached in memory.
+- Only instagram.com and youtube.com/youtu.be links are accepted.
+- Files are only fetched from the platforms' CDNs: googlevideo.com, ytimg.com,
+  cdninstagram.com and fbcdn.net.
+- Each IP is limited to 20 lookups a minute.
+- Results are cached in memory for 30 minutes.
+
+## Known limits
+
+- YouTube and Instagram often block requests from hosting providers' IP addresses
+  ("Sign in to confirm you're not a bot", "login required"). If that happens, export
+  cookies from a **throwaway** account in Netscape format and point
+  `YTDLP_COOKIES_YOUTUBE` / `YTDLP_COOKIES_INSTAGRAM` at the file. Never commit cookie files.
+- Instagram photo-only posts aren't supported by yt-dlp.
+- Keep yt-dlp current: reinstall, or rerun `node scripts/get-ytdlp.mjs`, when sites change.
+- Saving videos may break YouTube's and Instagram's Terms of Service. Only save
+  content you own or have permission to use.
 
 ## Tests
 
 ```powershell
-.\.venv\Scripts\pip install -r requirements-dev.txt
-.\.venv\Scripts\python -m pytest -q
+npm test
 ```
 
-## Deploying
-
-The rate limit and cache live in memory, so run one worker per instance. Use Redis
-if you need more workers. Put the server behind a reverse proxy (Caddy or nginx) for HTTPS.
-
-## Respect creators
-
-Only save content you own or have the creator's permission to use. Clipwell is not
-affiliated with Instagram or Meta.
+Clipwell is not affiliated with Instagram, Meta, YouTube or Google.

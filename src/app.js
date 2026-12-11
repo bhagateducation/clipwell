@@ -1,0 +1,104 @@
+import crypto from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import { LinkError, parseLink } from './links.js';
+import { extract as realExtract, fmtSize } from './extract.js';
+import { sendDirect, sendMerged } from './stream.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+export function createApp({ extract = realExtract, ttl = Number(process.env.CACHE_TTL || 1800), rate = Number(process.env.RATE_LIMIT_PER_MIN || 20) } = {}) {
+  const app = express();
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+  app.use(express.json({ limit: '4kb' }));
+
+  const results = new Map();  // link url -> {exp, body}
+  const files = new Map();    // token -> {exp, option, filename}
+  const hits = new Map();
+  const enabled = {
+    instagram: process.env.ENABLE_INSTAGRAM !== '0',
+    youtube: process.env.ENABLE_YOUTUBE !== '0',
+  };
+
+  const sweep = () => {
+    const now = Date.now();
+    for (const m of [results, files]) for (const [k, v] of m) if (v.exp < now) m.delete(k);
+  };
+  setInterval(sweep, 60_000).unref();
+
+  const limited = (req) => {
+    const ip = req.ip || '?', now = Date.now();
+    const q = (hits.get(ip) || []).filter(t => now - t < 60_000);
+    q.push(now); hits.set(ip, q);
+    return q.length > rate;
+  };
+
+  const safe = s => String(s || 'clipwell').normalize('NFKD').replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'clipwell';
+  const asciiName = (name) => {
+    const dot = name.lastIndexOf('.');
+    return dot > 0 ? `${safe(name.slice(0, dot))}.${safe(name.slice(dot + 1))}` : safe(name);
+  };
+  const disposition = (kind) => (name) => `${kind}; filename="${asciiName(name)}"; filename*=UTF-8''${encodeURIComponent(name)}`;
+  const register = (option, filename) => {
+    const t = crypto.randomBytes(16).toString('base64url');
+    files.set(t, { exp: Date.now() + ttl * 1000, option, filename });
+    return `/api/file/${t}`;
+  };
+
+  app.get('/api/health', (req, res) => res.json({ ok: true, platforms: Object.keys(enabled).filter(k => enabled[k]) }));
+
+  app.post('/api/resolve', async (req, res) => {
+    if (limited(req)) return res.status(429).json({ error: 'Too many requests. Try again in a minute.' });
+    let link;
+    try { link = parseLink(req.body?.url); } catch (e) { return res.status(e.status || 422).json({ error: e.message }); }
+    if (!enabled[link.platform]) return res.status(403).json({ error: `${link.platform === 'youtube' ? 'YouTube' : 'Instagram'} downloads are turned off on this server.` });
+    const hit = results.get(link.url);
+    if (hit && hit.exp > Date.now()) return res.json(hit.body);
+    let r;
+    try { r = await extract(link); }
+    catch (e) {
+      if (e instanceof LinkError) return res.status(e.status).json({ error: e.message });
+      console.error(e);
+      return res.status(500).json({ error: 'Something went wrong. Try again.' });
+    }
+    if (!r.options.length) return res.status(404).json({ error: 'Couldn’t find downloadable media in that link.' });
+    const stem = safe(r.title || `${r.author || r.platform}_${r.id}`);
+    const body = {
+      platform: r.platform, type: r.type, title: r.title, author: r.author, caption: r.caption,
+      duration: r.duration, width: r.width, height: r.height,
+      thumbnail: r.thumbnail ? register({ plan: { type: 'direct', url: r.thumbnail, headers: {} }, ext: 'jpg', kind: 'image' }, `${stem}_cover.jpg`) : null,
+      options: r.options.map(o => {
+        const res = o.height ? `${o.height}p` : '';
+        return {
+          label: o.label, kind: o.kind, ext: o.ext, size: o.size || null, sizeText: fmtSize(o.size),
+          fps: o.fps || null, height: o.height || null, codec: o.codec || null, abr: o.abr || null,
+          merged: o.plan.type === 'merge',
+          file: register(o, `${stem}${res ? '_' + res : o.kind === 'audio' ? '_audio' : o.kind === 'image' ? '_cover' : ''}.${o.ext}`),
+        };
+      }),
+    };
+    results.set(link.url, { exp: Date.now() + Math.min(ttl, 1800) * 1000, body });
+    res.json(body);
+  });
+
+  app.get('/api/file/:token', async (req, res) => {
+    const f = files.get(req.params.token);
+    if (!f || f.exp < Date.now()) return res.status(410).json({ error: 'This download link expired. Paste the link again.' });
+    const disp = disposition(req.query.inline ? 'inline' : 'attachment');
+    const { option, filename } = f;
+    try {
+      if (option.plan.type === 'merge') await sendMerged(req, res, option.plan, { filename, disposition: disp, estimate: option.size });
+      else await sendDirect(req, res, option.plan, { filename, disposition: disp, type: option.kind === 'image' ? 'image/jpeg' : null });
+    } catch (e) {
+      console.error('download failed:', e.message);
+      if (!res.headersSent) res.status(502).json({ error: 'The file host refused the download. Paste the link again.' });
+      else res.destroy();
+    }
+  });
+
+  app.get('/', (req, res) => res.sendFile(path.join(ROOT, 'index.html')));
+  app.use((req, res) => res.status(404).json({ error: 'Not found' }));
+  return app;
+}

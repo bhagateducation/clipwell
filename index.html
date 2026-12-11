@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clipwell video downloader</title>
-<meta name="claude:search" content="A social video downloader web tool called Clipwell. Paste a post, reel or story link, see the detected type, a preview card in a phone frame and quality options to save, with recent saves, supported formats, how-it-works steps, features, FAQ and a developer API outline. Bold tomato-red hero, similar to common reel saver and video grabber sites.">
+<meta name="claude:search" content="A video downloader web tool called Clipwell for Instagram and YouTube. Paste a reel, post, story, YouTube video or Shorts link and see every available quality up to 4K with estimated file sizes, then save one, with recent links, formats, FAQ and an API outline. Bold tomato-red hero with a phone-frame preview, similar to common video saver sites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -95,6 +95,15 @@ form:focus-within{box-shadow:0 0 0 3px var(--sun),0 18px 50px #6d150540}
 .opt .btn{min-height:44px;padding:0 14px;font-size:15px;background:var(--red);color:#fff;border-radius:12px}
 .opt .btn.alt{background:var(--soft);color:var(--redt)}
 .opt .btn.ok{background:#1f8a4c;color:#fff}
+.media.wide{aspect-ratio:16/9}
+#opts{max-height:330px;overflow-y:auto;overscroll-behavior:contain;margin-inline:-4px;padding-inline:4px}
+.grp{font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 6px;display:flex;justify-content:space-between}
+.grp:first-child{margin-top:0}
+.q{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px;background:var(--deep);color:#fff}
+.q.k4{background:linear-gradient(90deg,#ff4a2b,#ff9a3c)}.q.best{background:#1f8a4c}
+.opt .t span{white-space:nowrap}
+.ttl{font:700 16px/1.25 "Space Grotesk",Inter,sans-serif;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.av.yt i{background:#ff2a2a}
 .bar{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px;display:none}
 .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .15s}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:4px}
@@ -118,7 +127,7 @@ form:focus-within{box-shadow:0 0 0 3px var(--sun),0 18px 50px #6d150540}
 .rlist em{font-style:normal;color:#ffb7a6;font-size:13px}
 .recent .empty{color:#d8c4be;font-size:14px}
 /* types */
-.types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .type{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s,border-color .15s}
 .type:hover{transform:translateY(-3px);border-color:var(--red)}
 .type .ic{width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;margin-bottom:14px}
@@ -191,6 +200,7 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 </svg>
 
@@ -206,19 +216,16 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
  <div class="wrap hgrid">
   <div>
    <div class="kick"><b>Free</b>No app, no sign-up, works on any phone</div>
-   <h1>Save reels, videos and photos from a link</h1>
-   <p class="lead">Paste the link to a public post you own or have permission to save. Clipwell finds every file in it and gives you the best quality to download.</p>
-   <div class="tabs" role="group" aria-label="Media type">
-    <button type="button" aria-pressed="false" data-k="Video"><svg class="i"><use href="#i-video"/></svg>Video</button>
-    <button type="button" aria-pressed="true" data-k="Reel"><svg class="i"><use href="#i-reel"/></svg>Reels</button>
-    <button type="button" aria-pressed="false" data-k="Photo"><svg class="i"><use href="#i-photo"/></svg>Photo</button>
-    <button type="button" aria-pressed="false" data-k="Story"><svg class="i"><use href="#i-story"/></svg>Story</button>
-    <button type="button" aria-pressed="false" data-k="Carousel"><svg class="i"><use href="#i-grid"/></svg>Carousel</button>
+   <h1>Save Instagram and YouTube videos in full quality</h1>
+   <p class="lead">Paste a link to a video you own or have permission to save. Clipwell lists every quality it has, up to 4K, with the file size, so you pick exactly what you download.</p>
+   <div class="tabs" role="group" aria-label="Platform">
+    <button type="button" aria-pressed="true" data-k="instagram"><svg class="i"><use href="#i-reel"/></svg>Instagram</button>
+    <button type="button" aria-pressed="false" data-k="youtube"><svg class="i"><use href="#i-play"/></svg>YouTube</button>
    </div>
    <form id="f" novalidate>
     <div class="field">
      <svg class="i"><use href="#i-link"/></svg>
-     <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Post link" placeholder="Paste a post, reel or story link">
+     <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Video link" placeholder="Paste an Instagram reel, post or story link">
      <span class="chip" id="chip" hidden></span>
      <button type="button" class="x" id="clear" aria-label="Clear link" hidden><svg class="i" style="width:16px;height:16px"><use href="#i-x"/></svg></button>
     </div>
@@ -227,9 +234,9 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
    </form>
    <div class="msg" id="msg" role="status" aria-live="polite"></div>
    <div class="trust">
-    <span><svg class="i"><use href="#i-hd"/></svg>Up to 1080p</span>
-    <span><svg class="i"><use href="#i-lock"/></svg>No login needed</span>
-    <span><svg class="i"><use href="#i-grid"/></svg>Whole carousels</span>
+    <span><svg class="i"><use href="#i-hd"/></svg>Every quality up to 4K</span>
+    <span><svg class="i"><use href="#i-dl"/></svg>Size shown before you save</span>
+    <span><svg class="i"><use href="#i-bolt"/></svg>Fast chunked downloads</span>
    </div>
    <div class="note" id="note">Design demo: results are simulated until a backend is connected.</div>
   </div>
@@ -259,15 +266,16 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
       <div class="dots" id="dots" hidden><i></i><i></i><i></i><i></i></div>
      </div>
      <div class="body">
-      <div class="who"><span class="av"><i></i></span><div><b id="handle">@coastline.daily</b><span id="kind">1080 × 1920 · 3 options</span></div></div>
+      <p class="ttl" id="ttl" hidden></p>
+      <div class="who"><span class="av" id="av"><i></i></span><div><b id="handle">@coastline.daily</b><span id="kind">1080 × 1920 · 3 options</span></div></div>
       <p class="cap" id="cap">Golden hour at the pier, shot on a phone, no filter.</p>
       <div id="opts"></div>
-      <div class="foot"><span id="sample">Sample result</span><button type="button" class="lnk" id="copycap">Copy caption</button></div>
+      <div class="foot"><span id="sample">Sample result</span><button type="button" class="lnk" id="copycap">Copy text</button></div>
      </div>
     </div>
    </div>
-   <div class="float f1"><svg class="i"><use href="#i-check"/></svg><div>Link found<small>3 qualities ready</small></div></div>
-   <div class="float f2"><svg class="i"><use href="#i-dl"/></svg><div>HD · MP4<small>1080 × 1920</small></div></div>
+   <div class="float f1"><svg class="i"><use href="#i-check"/></svg><div>Link found<small id="fl1">5 qualities ready</small></div></div>
+   <div class="float f2"><svg class="i"><use href="#i-dl"/></svg><div id="fl2">Best · MP4<small>1080 × 1920</small></div></div>
   </div>
  </div>
 </header>
@@ -282,7 +290,7 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
 
 <section class="band" id="types">
  <div class="wrap">
-  <div class="head"><h2>Everything a post can hold</h2><p>Pick a format to see what you get. Clipwell detects it from the link, so you can just paste.</p></div>
+  <div class="head"><h2>Instagram and YouTube, every format</h2><p>Paste any of these and Clipwell detects what it is. Tap a card to switch the link box to that site.</p></div>
   <div class="types" id="tlist"></div>
  </div>
 </section>
@@ -323,21 +331,21 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
    <div class="code">
     <div class="bar2"><i></i><i></i><i></i><span>api.http</span><button type="button" class="btn copy" id="cp">Copy</button></div>
 <pre id="code"><span class="m">POST</span> /api/resolve
-{ <span class="k">"url"</span>: <span class="s">"https://www.instagram.com/reel/C9xY2kLpQ4a/"</span> }
+{ <span class="k">"url"</span>: <span class="s">"https://youtu.be/aqz-KE-bpKQ"</span> }
 
 <span class="m">200 OK</span>
 {
-  <span class="k">"type"</span>: <span class="s">"reel"</span>,
-  <span class="k">"author"</span>: <span class="s">"coastline.daily"</span>,
-  <span class="k">"duration"</span>: 24,
-  <span class="k">"thumbnail"</span>: <span class="s">"/api/file/Xq3…"</span>,
-  <span class="k">"media"</span>: [
-    { <span class="k">"label"</span>: <span class="s">"HD video"</span>, <span class="k">"detail"</span>: <span class="s">"1080p · MP4"</span>, <span class="k">"file"</span>: <span class="s">"/api/file/a9F…"</span> },
-    { <span class="k">"label"</span>: <span class="s">"Audio only"</span>, <span class="k">"detail"</span>: <span class="s">"M4A"</span>, <span class="k">"file"</span>: <span class="s">"/api/file/k0P…"</span> }
+  <span class="k">"platform"</span>: <span class="s">"youtube"</span>,
+  <span class="k">"title"</span>: <span class="s">"Big Buck Bunny 60fps 4K"</span>,
+  <span class="k">"duration"</span>: 635,
+  <span class="k">"options"</span>: [
+    { <span class="k">"label"</span>: <span class="s">"2160p 4K"</span>, <span class="k">"fps"</span>: 60, <span class="k">"sizeText"</span>: <span class="s">"1.38 GB"</span>, <span class="k">"merged"</span>: true, <span class="k">"file"</span>: <span class="s">"/api/file/a9F…"</span> },
+    { <span class="k">"label"</span>: <span class="s">"1080p Full HD"</span>, <span class="k">"fps"</span>: 60, <span class="k">"sizeText"</span>: <span class="s">"278.9 MB"</span>, <span class="k">"merged"</span>: true, <span class="k">"file"</span>: <span class="s">"/api/file/Lr2…"</span> },
+    { <span class="k">"label"</span>: <span class="s">"Audio only"</span>, <span class="k">"sizeText"</span>: <span class="s">"9.8 MB"</span>, <span class="k">"file"</span>: <span class="s">"/api/file/k0P…"</span> }
   ]
 }
 
-<span class="m">GET</span> /api/file/{token}   <span class="k"># streams the file, expires in 10 min</span></pre>
+<span class="m">GET</span> /api/file/{token}   <span class="k"># chunked stream, Range supported, expires in 30 min</span></pre>
    </div>
   </div>
  </div>
@@ -367,24 +375,24 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ic=(n,cls='i')=>`<svg class="${cls}"><use href="#i-${n}"/></svg>`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
-
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
 addEventListener('scroll',()=>$('#nav').classList.toggle('up',scrollY>8),{passive:true});
 
 const types=[
- ['Video','video','Feed videos in original quality, plus the cover image.'],
- ['Reel','reel','Reels in HD or a lighter file, or just the audio.'],
- ['Photo','photo','Single photos at full size.'],
- ['Story','story','Public stories before they disappear.'],
- ['Carousel','grid','Every photo and clip in a multi-item post.']
+ ['instagram','Reels','reel','Reels in every quality they were uploaded in, or just the audio.'],
+ ['instagram','Posts and videos','video','Feed videos in original quality, plus the cover image.'],
+ ['instagram','Stories','story','Public stories before they disappear.'],
+ ['instagram','Carousels','grid','The best version of every clip in a multi-item post.'],
+ ['youtube','YouTube videos','play','Every resolution up to 4K or 8K at 60 fps, merged with the best audio.'],
+ ['youtube','Shorts','phone','Vertical Shorts in their full quality.']
 ];
-$('#tlist').innerHTML=types.map(([k,i,d])=>`<button type="button" class="type" data-k="${k}"><div class="ic">${ic(i)}</div><h3>${k==='Reel'?'Reels':k}</h3><p>${d}</p></button>`).join('');
+$('#tlist').innerHTML=types.map(([p,t,i,d])=>`<button type="button" class="type" data-p="${p}"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${d}</p></button>`).join('');
 
 const feats=[
- ['bolt','Fast lookups','Links resolve in a second or two, and repeat saves come from a short cache.'],
- ['hd','Original quality','The highest resolution the post was uploaded in, up to 1080p.'],
- ['grid','Whole carousels','Every item in a multi-item post, so you can save one or all.'],
- ['music','Audio only','Pull the soundtrack of a reel as a small audio file.'],
+ ['hd','Maximum quality','Every resolution the source has, up to 4K and 8K at 60 fps, with the best audio track merged in.'],
+ ['dl','Size before you save','Each option shows its file size, so you know what you’re downloading before you tap.'],
+ ['bolt','Chunked downloads','Files come down in small ranged chunks. That’s faster on YouTube, and single files can resume if cut off.'],
+ ['music','Audio only','The best audio track on its own, as a small file.'],
  ['phone','Made for phones','No app to install. Big buttons, and files save straight to your device.'],
  ['lock','No account, no logs','We never ask for your login and don’t keep the links you paste.']
 ];
@@ -392,60 +400,100 @@ $('#feats').innerHTML=feats.map(([i,t,d])=>`<div class="feat"><div class="ic">${
 
 const faqs=[
  ['Is it free?','Yes. The tool is free to use with no limit on everyday saves.'],
- ['Can I save from a private account?','No. Only public posts can be resolved, and we never ask for login details.'],
+ ['What is the highest quality I can get?','Whatever the video was uploaded in. YouTube often has 1440p, 4K and sometimes 8K at 60 fps. Instagram serves up to 1080p. Every quality the source has is listed, highest first.'],
+ ['Why is the size marked with ~?','High resolutions are stored as separate video and audio tracks that are merged while you download, so the exact size is known only at the end. The estimate is usually within a few percent.'],
+ ['Can I resume a download that stopped?','Yes for audio, images and qualities that are a single file. Merged high-resolution videos restart from the beginning.'],
+ ['Can I save from a private account?','No. Only public posts and videos can be read, and we never ask for login details.'],
  ['Where do files go on my phone?','On Android they land in Downloads. On iPhone, Safari saves to the Files app under Downloads.'],
- ['Why did my link fail?','The post may be private, deleted or age-restricted, or the link may be incomplete. Copy it again from the share menu.'],
  ['Can I repost what I save?','Only with the creator’s permission, and always credit them.']
 ];
 $('#faqs').innerHTML=faqs.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-const presets={
- Video:{tag:'Video',dim:'1080 × 1350',dur:'1:12',opts:[['HD video','1080p · MP4 · 21.3 MB','video'],['Standard','720p · MP4 · 9.8 MB','video'],['Cover image','JPG · 240 KB','photo']]},
- Reel:{tag:'Reel',dim:'1080 × 1920',dur:'0:24',opts:[['HD video','1080p · MP4 · 8.4 MB','video'],['Standard','720p · MP4 · 3.9 MB','video'],['Audio only','M4A · 0.4 MB','music']]},
- Photo:{tag:'Photo',dim:'1080 × 1350',dur:'',opts:[['Full size','JPG · 1080 × 1350 · 310 KB','photo'],['Small','JPG · 640 × 800 · 96 KB','photo']]},
- Story:{tag:'Story',dim:'1080 × 1920',dur:'0:15',opts:[['HD video','1080p · MP4 · 5.1 MB','video'],['Standard','720p · MP4 · 2.2 MB','video']]},
- Carousel:{tag:'Carousel · 4',dim:'4 items',dur:'',opts:[['Item 1','Video · 1080p · 6.2 MB','video'],['Item 2','Photo · JPG · 290 KB','photo'],['Item 3','Photo · JPG · 270 KB','photo']],all:1}
+const V=(h,size,fps=30,merged=true)=>({label:h+'p'+(h>=2160?' 4K':h>=1440?' 2K':h>=1080?' Full HD':h>=720?' HD':''),kind:'video',ext:'mp4',height:h,fps,sizeText:size,merged});
+const demo={
+ instagram:{platform:'instagram',type:'reel',author:'coastline.daily',caption:'Golden hour at the pier, shot on a phone, no filter.',duration:24,width:1080,height:1920,
+  options:[V(1080,'8.4 MB'),V(720,'4.1 MB'),V(480,'2.2 MB',30,false),{label:'Audio only',kind:'audio',ext:'m4a',sizeText:'0.4 MB',abr:128},{label:'Cover image',kind:'image',ext:'jpg'}]},
+ youtube:{platform:'youtube',type:'video',title:'Harbour sunset, 4K time-lapse',author:'Harbour Lights',duration:635,width:3840,height:2160,
+  options:[V(2160,'1.38 GB',60),V(1440,'507.5 MB',60),V(1080,'278.9 MB',60),V(720,'162.4 MB',60),V(480,'48.9 MB'),V(360,'34.2 MB'),{label:'Audio only',kind:'audio',ext:'m4a',sizeText:'9.8 MB',abr:129},{label:'Cover image',kind:'image',ext:'jpg'}]}
 };
-const ftc=k=>k==='music'?'ft a':k==='photo'?'ft p':'ft';
-const kindOf=(label,ext)=>/audio|m4a|mp3/i.test(label+ext)?'music':/jpg|jpeg|png|webp|photo|image|cover/i.test(label+ext)?'photo':'video';
-const optRow=(t,d,k,i,action)=>`<div class="opt"><span class="${ftc(k)}">${ic(k)}</span><div class="t"><b>${esc(t)}</b>${esc(d)}<div class="bar" id="b${i}"><i></i></div></div>${action}</div>`;
 
-let kind='Reel',current=null;
-const setTab=k=>{kind=k;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))};
-const render=k=>{
- const p=presets[k];current=null;
- $('#thumb').hidden=true;$('#tag').textContent=p.tag;$('#dur').textContent=p.dur;$('#dur').hidden=!p.dur;$('#dots').hidden=k!=='Carousel';
- $('#handle').textContent='@coastline.daily';$('#cap').textContent='Golden hour at the pier, shot on a phone, no filter.';
- $('#kind').textContent=p.dim+' · '+p.opts.length+' options';$('#sample').textContent='Sample result';
- $('#opts').innerHTML=(p.all?optRow('Save all','4 files','grid','a',`<button type="button" class="btn" data-i="a">Save all</button>`):'')+
-  p.opts.map(([t,d,ik],i)=>optRow(t,d,ik,i,`<button type="button" class="btn ${i||p.all?'alt':''}" data-i="${i}">Save</button>`)).join('');
+const parse=u=>{
+ u=String(u).trim();
+ let m=u.match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:instagram\.com|instagr\.am)\/(?:[\w.]+\/)?(p|reels?|tv|stories)\/([\w.-]+)/i);
+ if(m){const t=m[1].toLowerCase();return{platform:'instagram',type:t.startsWith('reel')?'Reel':t==='stories'?'Story':'Post',code:m[2]}}
+ m=u.match(/^(?:https?:\/\/)?(?:(?:www\.|m\.|music\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/i);
+ if(m)return{platform:'youtube',type:/shorts\//i.test(u)?'Short':'YouTube video',code:m[1]};
+ return null;
 };
-render(kind);
 
-const parse=u=>{const m=String(u).trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:instagram\.com|instagr\.am)\/(?:[\w.]+\/)?(p|reels?|tv|stories)\/([\w.-]+)/i);if(!m)return null;const t=m[1].toLowerCase();return{type:t.startsWith('reel')?'Reel':t==='stories'?'Story':'Video',code:m[2]}};
+let platform='instagram',current=null,live=false;
+const holder={instagram:'Paste an Instagram reel, post or story link',youtube:'Paste a YouTube video or Shorts link'};
+const setPlatform=(p,redraw=true)=>{platform=p;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===p));$('#url').placeholder=holder[p];if(redraw&&!current?.real)show(demo[p])};
+
+const fmtDur=s=>{if(!s)return'';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const typeName=j=>j.platform==='youtube'?(j.type==='short'?'Short':'YouTube'):({reel:'Reel',video:'Video',post:'Post',story:'Story',carousel:'Carousel'}[j.type]||'Post');
+const ftc=k=>k==='audio'?'ft a':k==='image'?'ft p':'ft';
+const icon=k=>k==='audio'?'music':k==='image'?'photo':'video';
+
+const row=(o,i,best,real)=>{
+ const name=o.height?o.label.replace(/\s*(4K|2K|8K|Full HD|HD)$/,''):o.label;
+ const badge=o.height?(o.label.match(/(8K|4K|2K|Full HD|HD)$/)||[])[1]:'';
+ const tags=(best?'<span class="q best">Best</span>':'')+(badge?`<span class="q ${/K$/.test(badge)?'k4':''}">${badge}</span>`:'');
+ const bits=[o.fps>30?o.fps+' fps':'',o.kind==='audio'&&o.abr?o.abr+' kbps':'',(o.ext||'').toUpperCase(),o.sizeText?(o.merged?'~':'')+o.sizeText:''].filter(Boolean);
+ const act=real?`<a class="btn ${best?'':'alt'}" href="${esc(o.file)}" data-i="${i}">Save</a>`:`<button type="button" class="btn ${best?'':'alt'}" data-i="${i}">Save</button>`;
+ return `<div class="opt"><span class="${ftc(o.kind)}">${ic(icon(o.kind))}</span><div class="t"><b>${esc(name)}${tags}</b>${bits.map(b=>`<span>${esc(b)}</span>`).join(' · ')}<div class="bar" id="b${i}"><i></i></div></div>${act}</div>`;
+};
+
+const show=(j,real=false)=>{
+ current={...j,real};
+ const yt=j.platform==='youtube',wide=(j.width&&j.height)?j.width>j.height:yt&&j.type!=='short';
+ $('.media').classList.toggle('wide',wide);
+ const t=$('#thumb');if(real&&j.thumbnail){t.src=j.thumbnail+'?inline=1';t.hidden=false}else t.hidden=true;
+ $('#tag').textContent=typeName(j);
+ const d=fmtDur(j.duration);$('#dur').textContent=d;$('#dur').hidden=!d;$('#dots').hidden=j.type!=='carousel';
+ $('#ttl').textContent=j.title||'';$('#ttl').hidden=!j.title;
+ $('#av').classList.toggle('yt',yt);
+ $('#handle').textContent=j.author?(yt?j.author:'@'+j.author):(yt?'YouTube':'Instagram post');
+ const vids=j.options.filter(o=>o.kind==='video');
+ $('#kind').textContent=[j.width&&j.height?`${j.width} × ${j.height}`:'',vids.length?vids.length+(vids.length>1?' video qualities':' video quality'):''].filter(Boolean).join(' · ');
+ $('#cap').textContent=j.caption||'';$('#cap').hidden=!j.caption;
+ $('#sample').textContent=real?'~ sizes are estimates':'Sample result';
+ const groups=[['video','Video'],['audio','Audio'],['image','Image']];
+ const many=vids.filter(o=>/^Item /.test(o.label)).length>1;
+ let html=many&&real?`<div class="opt"><span class="ft">${ic('grid')}</span><div class="t"><b>Save all</b>${vids.length} files</div><button type="button" class="btn" data-all="1">Save all</button></div>`:'';
+ for(const [k,name] of groups){
+  const list=j.options.map((o,i)=>[o,i]).filter(([o])=>o.kind===k);
+  if(!list.length)continue;
+  html+=`<div class="grp"><span>${name}</span><span>${k==='video'?'highest first':''}</span></div>`+list.map(([o,i],n)=>row(o,i,k==='video'&&n===0,real)).join('');
+ }
+ $('#opts').innerHTML=html;$('#opts').scrollTop=0;
+ const top=vids[0];
+ $('#fl1').textContent=vids.length+(vids.length>1?' qualities ready':' quality ready');
+ $('#fl2').innerHTML=top?`${esc(top.label)}<small>${esc((top.merged?'~':'')+(top.sizeText||'MP4'))}</small>`:'Ready<small>&nbsp;</small>';
+};
+show(demo.instagram);
 
 const syncField=()=>{
  const v=$('#url').value.trim(),p=parse(v),c=$('#chip');
  $('#clear').hidden=!v;
- if(p){c.textContent=(p.type==='Video'?'Post':p.type)+' detected';c.hidden=false}else c.hidden=true;
+ if(p){c.textContent=p.type+' detected';c.hidden=false;if(p.platform!==platform)setPlatform(p.platform,false)}else c.hidden=true;
 };
+const setMsg=(m,err)=>{const el=$('#msg');el.className='msg'+(err?' err':'');el.innerHTML=m?(err?ic('alert'):'')+'<span></span>':'';if(m)el.querySelector('span').textContent=m};
 $('#url').addEventListener('input',()=>{syncField();setMsg('')});
 $('#clear').addEventListener('click',()=>{$('#url').value='';syncField();$('#url').focus()});
 
-const setMsg=(m,err)=>{const el=$('#msg');el.className='msg'+(err?' err':'');el.innerHTML=m?(err?ic('alert'):'')+'<span></span>':'';if(m)el.querySelector('span').textContent=m};
-
 let recent=store.get('cw.recent',[]);
 const drawRecent=()=>{
- $('#rlist').innerHTML=recent.length?recent.map((r,i)=>`<button type="button" data-r="${i}">${ic(r.type==='Story'?'story':r.type==='Reel'?'reel':'video')}<span>${esc(r.author?'@'+r.author:r.code)}</span><em>${esc(r.type)}</em></button>`).join(''):'<span class="empty">Links you look up will show here, on this device only.</span>';
+ $('#rlist').innerHTML=recent.length?recent.map((r,i)=>`<button type="button" data-r="${i}">${ic(r.platform==='youtube'?'play':r.type==='Story'?'story':'reel')}<span>${esc(r.label||r.code)}</span><em>${esc(r.type)}</em></button>`).join(''):'<span class="empty">Links you look up will show here, on this device only.</span>';
  $('#rclear').hidden=!recent.length;
 };
 drawRecent();
-const remember=(url,p,author)=>{recent=[{url,type:p.type,code:p.code,author},...recent.filter(r=>r.url!==url)].slice(0,8);store.set('cw.recent',recent);drawRecent()};
+const remember=(url,p,label)=>{recent=[{url,platform:p.platform,type:p.type,code:p.code,label:label?String(label).slice(0,40):null},...recent.filter(r=>r.url!==url)].slice(0,8);store.set('cw.recent',recent);drawRecent()};
 $('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#url').value=recent[b.dataset.r].url;syncField();$('#f').requestSubmit();scrollTo({top:0})});
 $('#rclear').addEventListener('click',()=>{recent=[];store.set('cw.recent',recent);drawRecent();toast('Recent links cleared')});
 
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{setTab(b.dataset.k);render(kind)}));
-$('#tlist').addEventListener('click',e=>{const b=e.target.closest('.type');if(!b)return;setTab(b.dataset.k);render(kind);scrollTo({top:0});$('#url').focus()});
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{current=null;setPlatform(b.dataset.k);$('#url').focus()}));
+$('#tlist').addEventListener('click',e=>{const b=e.target.closest('.type');if(!b)return;current=null;setPlatform(b.dataset.p);scrollTo({top:0});$('#url').focus()});
 
 const pasteText=t=>{$('#url').value=t.trim();syncField();if(parse(t))$('#f').requestSubmit()};
 $('#paste').addEventListener('click',async()=>{
@@ -460,43 +508,30 @@ $('#f').addEventListener('submit',e=>{
  e.preventDefault();
  const u=$('#url').value.trim(),p=parse(u);
  if(!u){setMsg('Paste a link first.',1);$('#url').focus();return}
- if(!p){setMsg('That doesn’t look like a post, reel or story link. Copy it from the share menu and try again.',1);return}
- if(kind!=='Carousel'&&kind!=='Photo'&&p.type!==kind)setTab(p.type);
- setMsg('Looking up the link…');busy(true);
- if(!live){setTimeout(()=>{render(kind);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,'coastline.daily')},900);return}
+ if(!p){setMsg('That doesn’t look like an Instagram or YouTube video link. Copy it from the share menu and try again.',1);return}
+ setPlatform(p.platform,false);
+ setMsg('Finding every available quality…');busy(true);
+ if(!live){setTimeout(()=>{show(demo[p.platform]);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,demo[p.platform].title||demo[p.platform].author)},900);return}
  fetch('/api/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u})})
   .then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong. Try again.');return j})
-  .then(j=>{renderLive(j);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,j.author)})
+  .then(j=>{show(j,true);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,j.title||j.author)})
   .catch(err=>{busy(false);setMsg(err.message,1)});
 });
 
-const fmtDur=s=>s?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'';
-const renderLive=j=>{
- current=j;
- const t=$('#thumb');if(j.thumbnail){t.src=j.thumbnail+'?inline=1';t.hidden=false}else t.hidden=true;
- const label={reel:'Reel',video:'Video',post:'Post',tv:'Video',story:'Story',carousel:'Carousel',photo:'Photo'}[j.type]||'Post';
- $('#tag').textContent=label;const d=fmtDur(j.duration);$('#dur').textContent=d;$('#dur').hidden=!d;$('#dots').hidden=j.type!=='carousel';
- $('#handle').textContent=j.author?'@'+j.author:'Instagram post';
- $('#kind').textContent=j.media.length+(j.media.length>1?' options':' option');
- $('#cap').textContent=j.caption||'';$('#sample').textContent='';
- const many=j.media.filter(m=>/^Item /.test(m.label)).length>1;
- $('#opts').innerHTML=(many?optRow('Save all',j.media.length+' files','grid','a','<button type="button" class="btn" data-all="1">Save all</button>'):'')+
-  j.media.map((m,i)=>optRow(m.label,m.detail,kindOf(m.label,m.ext),i,`<a class="btn ${i||many?'alt':''}" href="${esc(m.file)}" data-ok="${i}">Save</a>`)).join('');
-};
-
 $('#opts').addEventListener('click',e=>{
- const a=e.target.closest('a[data-ok]');if(a){a.classList.add('ok');a.textContent='Saving';toast('Download started');setTimeout(()=>{a.textContent='Saved'},1500);return}
+ const a=e.target.closest('a[data-i]');
+ if(a){const o=current.options[a.dataset.i];a.classList.add('ok');a.textContent='Started';
+  toast(o.merged?`Merging video and audio as it downloads${o.sizeText?' (about '+o.sizeText+')':''}. Keep this tab open.`:'Download started');return}
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.all&&current){current.media.forEach((m,i)=>setTimeout(()=>{const l=document.createElement('a');l.href=m.file;document.body.append(l);l.click();l.remove()},i*700));toast('Saving '+current.media.length+' files');return}
+ if(b.dataset.all&&current?.real){const items=current.options.filter(o=>/^Item /.test(o.label));items.forEach((m,i)=>setTimeout(()=>{const l=document.createElement('a');l.href=m.file;document.body.append(l);l.click();l.remove()},i*800));toast('Saving '+items.length+' files');return}
  const bar=$('#b'+b.dataset.i);if(!bar)return;const fill=bar.firstElementChild;bar.style.display='block';b.disabled=true;let w=0;
  const tm=setInterval(()=>{w+=12;fill.style.width=Math.min(w,100)+'%';if(w>=100){clearInterval(tm);b.classList.add('ok');b.textContent='Ready';toast('Demo only: connect the server to save real files')}},90);
 });
 
-$('#copycap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#cap').textContent);toast('Caption copied')}catch(e){toast('Copy isn’t allowed here')}});
+$('#copycap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(current?.title||current?.caption||'');toast('Copied')}catch(e){toast('Copy isn’t allowed here')}});
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#code').textContent);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Select and copy'}});
 
-let live=false;
-fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){live=true;$('#note').textContent=j.resolvers.length?'Connected to the Clipwell server.':'Server running, but no resolver is configured yet (see README).'}}).catch(()=>{});
+fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){live=true;$('#note').textContent='Connected: '+(j.platforms||[]).map(p=>p==='youtube'?'YouTube':'Instagram').join(' and ')+' downloads are on.'}}).catch(()=>{});
 syncField();
 }
 </script>

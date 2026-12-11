@@ -1,0 +1,156 @@
+// Run yt-dlp to read a post's formats, then turn them into download options:
+// every available resolution (merged with the best audio), audio only, and the cover image.
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { LinkError, isCdnUrl } from './links.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+export function ytdlpPath() {
+  if (process.env.YTDLP_PATH) return process.env.YTDLP_PATH;
+  const local = path.join(ROOT, 'bin', process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp');
+  return existsSync(local) ? local : 'yt-dlp';
+}
+
+function run(bin, args, timeout = 90_000) {
+  return new Promise((resolve, reject) => {
+    const p = spawn(bin, args, { windowsHide: true });
+    let out = '', err = '';
+    const t = setTimeout(() => { p.kill('SIGKILL'); reject(new LinkError('The lookup took too long. Try again.', 504)); }, timeout);
+    p.stdout.on('data', d => { out += d; });
+    p.stderr.on('data', d => { err += d; });
+    p.on('error', e => { clearTimeout(t); reject(new LinkError(`yt-dlp could not start (${e.code}). See README.`, 500)); });
+    p.on('close', code => { clearTimeout(t); code === 0 ? resolve(out) : reject(explain(err)); });
+  });
+}
+
+function explain(stderr) {
+  const s = stderr.toLowerCase();
+  if (/private|login|log in|sign in|cookies|rate-limit|not a bot/.test(s))
+    return new LinkError('The site asked for a login or blocked the server. The post may be private, or the server needs cookies (see README).', 502);
+  if (/no video|there is no video/.test(s)) return new LinkError('This post has no video to save.', 404);
+  if (/unavailable|removed|does not exist|not found|404/.test(s)) return new LinkError('That video is unavailable. It may be private or deleted.', 404);
+  return new LinkError('Couldn’t read that link. Try again in a moment.', 502);
+}
+
+export async function extract(link) {
+  const args = ['-J', '--no-warnings', '--no-progress'];
+  const cookies = link.platform === 'youtube' ? process.env.YTDLP_COOKIES_YOUTUBE : process.env.YTDLP_COOKIES_INSTAGRAM;
+  if (cookies) args.push('--cookies', cookies);
+  if (link.platform === 'youtube') args.push('--no-playlist');
+  args.push(link.url);
+  const info = JSON.parse(await run(ytdlpPath(), args));
+  return buildResult(info, link);
+}
+
+// ---------------------------------------------------------------- format selection
+const hasV = f => f.vcodec && f.vcodec !== 'none';
+const hasA = f => (f.acodec && f.acodec !== 'none') || (f.acodec == null && hasV(f) && !/dash/i.test(f.format_id || ''));
+const direct = f => /^https?$/.test(f.protocol || 'https') && f.url && isCdnUrl(f.url) && f.ext !== 'mhtml';
+const shortSide = f => (f.width && f.height ? Math.min(f.width, f.height) : f.height || 0);
+
+export function sizeOf(f, duration) {
+  if (!f) return 0;
+  if (f.filesize) return f.filesize;
+  if (f.filesize_approx) return f.filesize_approx;
+  if (f.tbr && duration) return Math.round(f.tbr * 1000 / 8 * duration);
+  return 0;
+}
+
+export function fmtSize(n) {
+  if (!n) return '';
+  return n >= 1024 ** 3 ? `${(n / 1024 ** 3).toFixed(2)} GB` : n >= 1024 ** 2 ? `${(n / 1024 ** 2).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+}
+
+function qualityName(h) {
+  return h >= 4320 ? '8K' : h >= 2160 ? '4K' : h >= 1440 ? '2K' : h >= 1080 ? 'Full HD' : h >= 720 ? 'HD' : '';
+}
+
+const src = (f) => ({ url: f.url, headers: f.http_headers || {} });
+
+function pickAudio(fmts) {
+  const audio = fmts.filter(f => !hasV(f) && f.acodec && f.acodec !== 'none' && direct(f));
+  if (!audio.length) return null;
+  const abr = f => f.abr || f.tbr || 0;
+  audio.sort((a, b) => abr(b) - abr(a));
+  const best = audio[0];
+  // Prefer AAC (m4a) when it is close to the best, as it plays everywhere.
+  const m4a = audio.find(f => f.ext === 'm4a');
+  return m4a && abr(m4a) >= abr(best) * 0.7 ? m4a : best;
+}
+
+export function optionsFor(e, prefix = '') {
+  const fmts = (e.formats || []).filter(direct);
+  const dur = e.duration || 0;
+  const audio = pickAudio(fmts);
+  const out = [];
+
+  const byHeight = new Map();
+  for (const f of fmts.filter(hasV)) {
+    const h = shortSide(f);
+    if (!h) continue;
+    (byHeight.get(h) || byHeight.set(h, []).get(h)).push(f);
+  }
+  const score = f => (f.tbr || 0) + (/^avc|^h264/.test(f.vcodec || '') ? 1 : 0) + (f.fps || 0) / 100;
+  for (const h of [...byHeight.keys()].sort((a, b) => b - a)) {
+    const list = byHeight.get(h);
+    const muxed = list.filter(hasA).sort((a, b) => score(b) - score(a))[0];
+    const vonly = list.filter(f => !hasA(f)).sort((a, b) => score(b) - score(a))[0];
+    const fps = (vonly || muxed).fps;
+    const q = qualityName(h);
+    const label = `${prefix}${h}p${q ? ' ' + q : ''}`;
+    if (vonly && audio && (!muxed || (vonly.tbr || 0) > (muxed.tbr || 0) * 1.1)) {
+      const size = sizeOf(vonly, dur) + sizeOf(audio, dur);
+      out.push({ label, kind: 'video', ext: 'mp4', size, fps, height: h, codec: (vonly.vcodec || '').split('.')[0],
+        plan: { type: 'merge', video: src(vonly), audio: src(audio) } });
+    } else if (muxed) {
+      out.push({ label, kind: 'video', ext: muxed.ext || 'mp4', size: sizeOf(muxed, dur), fps, height: h, codec: (muxed.vcodec || '').split('.')[0],
+        plan: { type: 'direct', ...src(muxed) } });
+    }
+  }
+  if (audio && !prefix) {
+    out.push({ label: 'Audio only', kind: 'audio', ext: audio.ext === 'webm' ? 'webm' : 'm4a', size: sizeOf(audio, dur),
+      abr: Math.round(audio.abr || audio.tbr || 0), plan: { type: 'direct', ...src(audio) } });
+  }
+  if (!fmts.length && e.url && isCdnUrl(e.url)) {
+    out.push({ label: prefix + 'Original', kind: e.vcodec === 'none' ? 'image' : 'video', ext: e.ext || 'jpg', size: 0, plan: { type: 'direct', url: e.url, headers: e.http_headers || {} } });
+  }
+  return out;
+}
+
+function bestThumb(e) {
+  const t = (e.thumbnails || []).filter(t => t.url && isCdnUrl(t.url) && !/\.webp/i.test(t.url))
+    .sort((a, b) => (b.preference ?? 0) - (a.preference ?? 0) || (b.width || 0) - (a.width || 0))[0];
+  if (t) return t.url;
+  return e.thumbnail && isCdnUrl(e.thumbnail) ? e.thumbnail : null;
+}
+
+export function buildResult(info, link) {
+  const entries = (info._type === 'playlist' ? info.entries : [info]).filter(Boolean);
+  if (!entries.length) throw new LinkError('Couldn’t find any media in that post.', 404);
+  const first = entries[0];
+  const many = entries.length > 1;
+  let options = [];
+  entries.forEach((e, i) => {
+    const opts = optionsFor(e, many ? `Item ${i + 1} · ` : '');
+    options = options.concat(many ? opts.slice(0, 1) : opts);  // carousels: best of each item
+  });
+  const thumb = bestThumb(first);
+  if (thumb) options.push({ label: 'Cover image', kind: 'image', ext: 'jpg', size: 0, plan: { type: 'direct', url: thumb, headers: {} } });
+  const isYt = link.platform === 'youtube';
+  return {
+    platform: link.platform,
+    type: many ? 'carousel' : link.kind,
+    id: link.id,
+    title: isYt ? first.title : null,
+    author: isYt ? (first.channel || first.uploader) : (first.uploader_id || first.channel || info.uploader_id || first.uploader),
+    caption: isYt ? null : ((first.description || info.description || '').slice(0, 300) || null),
+    duration: first.duration || null,
+    width: first.width || null,
+    height: first.height || null,
+    thumbnail: thumb,
+    options,
+  };
+}
