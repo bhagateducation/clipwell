@@ -4,229 +4,391 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clipwell video downloader</title>
-<meta name="claude:search" content="A design for a social video downloader web tool called Clipwell. Paste a post, reel or story link, pick a quality and get download options, with a demo result card, how-it-works steps, features, FAQ and a developer API outline. Bold tomato-red hero with a phone-shaped preview, similar to common reel saver and video grabber sites.">
+<meta name="claude:search" content="A social video downloader web tool called Clipwell. Paste a post, reel or story link, see the detected type, a preview card in a phone frame and quality options to save, with recent saves, supported formats, how-it-works steps, features, FAQ and a developer API outline. Bold tomato-red hero, similar to common reel saver and video grabber sites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#110d0c);--ink:light-dark(#16110f,#f6eeeb);--soft:light-dark(#fff1ec,#1f1513);
---red:#ff4a2b;--redd:light-dark(#e2381b,#ff6a4f);--deep:#1d0f0b;--mut:light-dark(#6b5a55,#b9a7a1);--line:light-dark(#f0ddd6,#33231f);--card:light-dark(#fff,#1a1210)}
+--bg:light-dark(#ffffff,#110d0c);--ink:light-dark(#16110f,#f6eeeb);--soft:light-dark(#fff3ef,#1d1412);
+--red:#ff4a2b;--red2:#e8341a;--redt:light-dark(#d4300f,#ff7a62);--deep:#1d0f0b;--sun:#ffd54a;
+--mut:light-dark(#6b5a55,#b9a7a1);--line:light-dark(#f0ddd6,#35241f);--card:light-dark(#fff,#1a1210);--card2:light-dark(#fbf6f4,#231916)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,5.4vw,56px);font-weight:700}
-h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
-h3{font-size:20px;margin-bottom:6px}
+h1{font-size:clamp(36px,5.6vw,60px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.01em}
+h3{font-size:19px;margin-bottom:6px}
 a{color:inherit}
-.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px max(5vw,16px);background:var(--red);color:#fff}
-.logo{font-size:24px;font-weight:700;display:flex;align-items:center;gap:8px;margin-right:auto}
-nav a{text-decoration:none;font-weight:500;padding:10px 4px}
-nav a:hover{text-decoration:underline}
-.hero{background:var(--red);color:#fff;padding-top:clamp(16px,3vw,40px)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.lead{font-size:18px;max-width:34em;margin:16px 0 24px;color:#fff3ef}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.head p{margin:0;color:var(--mut);max-width:36em}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;transition:box-shadow .2s}
+nav.up{box-shadow:0 6px 24px #6d150533}
+nav .wrap{display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px)}
+.logo{font-size:24px;font-weight:700;display:flex;align-items:center;gap:8px;margin-right:auto;text-decoration:none}
+nav a.lk{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:10px}
+nav a.lk:hover{background:#ffffff22}
+nav a.pill{background:#fff;color:var(--red2);font-weight:600;text-decoration:none;padding:10px 16px;border-radius:99px;margin-left:6px}
+/* hero */
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-top:clamp(20px,4vw,48px)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:620px;height:620px;right:-160px;top:-180px;background:radial-gradient(circle,#ff7a52 0,#ff4a2b 70%)}
+.hero::after{width:420px;height:420px;left:-180px;bottom:-240px;background:radial-gradient(circle,#e8341a 0,#ff4a2b 70%)}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;background:#ffffff26;border-radius:99px;padding:6px 14px 6px 8px;font-size:14px;font-weight:500;margin-bottom:18px}
+.kick b{background:var(--sun);color:var(--deep);border-radius:99px;padding:2px 10px;font-size:13px}
+.lead{font-size:18px;max-width:34em;margin:16px 0 26px;color:#fff3ef}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tabs button{font:600 15px Inter,sans-serif;border:2px solid #ffffff66;background:transparent;color:#fff;border-radius:99px;padding:0 16px;min-height:44px;cursor:pointer}
+.tabs button{font:600 15px Inter,sans-serif;border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:99px;padding:0 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s}
+.tabs button:hover{background:#ffffff1f}
 .tabs button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
-form{display:flex;gap:8px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 14px 40px #6d150533;flex-wrap:wrap}
-input{flex:1 1 220px;font:16px Inter,sans-serif;border:0;outline:0;padding:0 12px;min-height:52px;color:#16110f;background:transparent}
-.btn{font:600 16px Inter,sans-serif;border:0;border-radius:12px;min-height:52px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.go{background:var(--deep);color:#fff}
-.paste{background:#fff1ec;color:#b0260f}
-.btn:focus-visible,.tabs button:focus-visible,input:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
-form:focus-within{box-shadow:0 0 0 3px #ffd54a,0 14px 40px #6d150533}
-.msg{min-height:24px;margin-top:10px;font-weight:500;color:#fff}
-.note{font-size:13px;color:#ffe2da;margin-top:4px}
-/* result */
-.res{background:var(--card);color:var(--ink);border-radius:24px;padding:16px;box-shadow:0 30px 60px #5a100340;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px}
-.phone{aspect-ratio:9/16;border-radius:18px;overflow:hidden;position:relative;background:#222}
-.phone svg{width:100%;height:100%;display:block}
-.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-a.btn{text-decoration:none}
-.dur{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;font-size:13px;padding:2px 8px;border-radius:99px}
+form{display:flex;gap:8px;align-items:center;background:#fff;border-radius:20px;padding:8px;box-shadow:0 18px 50px #6d150540;flex-wrap:wrap;color:#16110f}
+.field{flex:1 1 260px;display:flex;align-items:center;gap:8px;padding-left:10px;color:#a08a84}
+input{flex:1;font:16px Inter,sans-serif;border:0;outline:0;min-height:52px;color:#16110f;background:transparent}
+input::placeholder{color:#a08a84}
+.chip{font-size:13px;font-weight:600;background:#fff1ec;color:#c0290c;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.x{border:0;background:#f4ebe8;color:#6b5a55;width:32px;height:32px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
+.btn{font:600 16px Inter,sans-serif;border:0;border-radius:14px;min-height:52px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .1s,background .15s}
+.btn:active{transform:scale(.97)}
+.go{background:var(--deep);color:#fff}.go:hover{background:#3a1d15}
+.go[disabled]{opacity:.7;cursor:progress}
+.paste{background:#fff1ec;color:#b0260f}.paste:hover{background:#ffe3da}
+.spin{width:18px;height:18px;border:2.5px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+.busy .spin{display:block}.busy .gol{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+form:focus-within{box-shadow:0 0 0 3px var(--sun),0 18px 50px #6d150540}
+.msg{min-height:26px;margin-top:12px;font-weight:500;display:flex;gap:8px;align-items:center}
+.msg.err{color:#fff;background:#8f1a05;border-radius:12px;padding:8px 12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:#ffe2da}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust svg{width:16px;height:16px}
+.note{font-size:13px;color:#ffd9cf;margin-top:10px}
+/* phone result */
+.stage{position:relative;display:flex;justify-content:center}
+.dev{width:min(100%,370px);background:#120907;border-radius:44px;padding:12px;box-shadow:0 40px 80px #4a0c0255,inset 0 0 0 2px #3a211b}
+.scr{background:var(--card);color:var(--ink);border-radius:34px;overflow:hidden}
+.notch{height:26px;display:flex;justify-content:center;align-items:center;background:var(--card)}
+.notch i{width:90px;height:20px;background:#120907;border-radius:99px}
+.media{position:relative;aspect-ratio:4/4.2;background:#222;overflow:hidden}
+.media svg.scene,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:10px;top:10px;background:#000a;color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
+.dur{position:absolute;right:10px;bottom:10px;background:#000a;color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#fff8}.dots i:first-child{background:#fff}
+.body{padding:14px 16px 18px}
 .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ffb199,#ff4a2b);flex:none}
+.av{width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--sun),var(--red),#ff9a6b,var(--sun));padding:2px;flex:none}
+.av i{display:block;width:100%;height:100%;border-radius:50%;background:#ffb199;border:2px solid var(--card)}
 .who b{display:block;font-size:15px}.who span{font-size:13px;color:var(--mut)}
-.cap{font-size:14px;color:var(--mut);margin:0 0 12px}
-.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:8px}
-.opt div{flex:1;font-size:14px}.opt b{display:block;font-size:15px}
-.opt button{background:var(--red);color:#fff;min-height:44px;padding:0 14px;font-size:15px}
-.opt button.alt{background:var(--soft);color:var(--redd)}
-.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px;display:none}
+.cap{font-size:14px;color:var(--mut);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:8px 8px 8px 10px;margin-bottom:8px}
+.ft{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#ffe5dd;color:#c0290c;flex:none}
+.ft.a{background:#fff3c7;color:#8a6200}.ft.p{background:#e2efff;color:#1b5fb8}
+.opt .t{flex:1;font-size:13px;color:var(--mut)}.opt b{display:block;font-size:15px;color:var(--ink)}
+.opt .btn{min-height:44px;padding:0 14px;font-size:15px;background:var(--red);color:#fff;border-radius:12px}
+.opt .btn.alt{background:var(--soft);color:var(--redt)}
+.opt .btn.ok{background:#1f8a4c;color:#fff}
+.bar{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px;display:none}
 .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .15s}
-.sample{font-size:13px;color:var(--mut);margin-top:6px}
-.loading .res{opacity:.5}
-/* sections */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
-.step{border-top:4px solid var(--red);padding-top:16px}
-.step .n{font:700 44px "Space Grotesk",sans-serif;color:var(--red);line-height:1}
-.step p,.feat p{margin:0;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:4px}
+.lnk{background:none;border:0;color:var(--redt);font:600 13px Inter,sans-serif;cursor:pointer;padding:10px 0}
+.sk .media,.sk .who,.sk .cap,.sk .opt{position:relative;overflow:hidden}
+.sk .media>*,.sk .who>*,.sk .cap,.sk .opt>*{visibility:hidden}
+.sk .media::after,.sk .who::after,.sk .cap::after,.sk .opt::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--card2) 0,var(--line) 50%,var(--card2) 100%);background-size:200% 100%;animation:sh 1.1s linear infinite;border-radius:inherit}
+.sk .cap{min-height:36px;border-radius:8px}
+@keyframes sh{to{background-position:-200% 0}}
+.float{position:absolute;background:#fff;color:var(--deep);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 12px 30px #4a0c0233;display:flex;align-items:center;gap:8px}
+.float small{display:block;font-weight:500;color:#6b5a55;font-size:13px}
+.f1{left:-8px;top:18%}.f2{right:-6px;bottom:16%}
+.f1 svg{color:#1f8a4c}.f2 svg{color:var(--red)}
+/* recent */
+.recent{background:var(--deep);color:#fff;padding-block:22px}
+.recent .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.recent h3{font-size:16px;margin:0}
+.rlist{display:flex;gap:8px;overflow-x:auto;flex:1;scroll-snap-type:x mandatory;padding-bottom:2px}
+.rlist button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff22;color:#fff;border-radius:12px;padding:8px 12px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.rlist button:hover{background:#ffffff24}
+.rlist em{font-style:normal;color:#ffb7a6;font-size:13px}
+.recent .empty{color:#d8c4be;font-size:14px}
+/* types */
+.types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.type{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s,border-color .15s}
+.type:hover{transform:translateY(-3px);border-color:var(--red)}
+.type .ic{width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;margin-bottom:14px}
+.type .ic svg{width:24px;height:24px}
+.type p{margin:0;font-size:14px;color:var(--mut)}
+/* steps */
 .soft{background:var(--soft)}
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px}
-.feat svg{width:36px;height:36px;color:var(--red);margin-bottom:8px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-details{border-bottom:1px solid var(--line);padding:4px 0}
-summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
-details p{margin:0 0 14px;color:var(--mut)}
-pre{background:var(--deep);color:#ffe9e3;border-radius:14px;padding:16px;font-size:13px;line-height:1.5;overflow-x:auto;margin:0}
-.copy{background:var(--red);color:#fff;min-height:40px;font-size:14px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.step{background:var(--card);border-radius:24px;padding:22px;border:1px solid var(--line)}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif;margin-bottom:14px}
+.step p{margin:0;color:var(--mut)}
+.mini{height:120px;border-radius:16px;background:var(--card2);margin-bottom:16px;display:grid;place-items:center;border:1px dashed var(--line)}
+.mini svg{width:100%;height:100%}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.feat{background:var(--bg);padding:26px}
+.feat .ic{color:var(--red);margin-bottom:12px}.feat .ic svg{width:30px;height:30px}
+.feat p{margin:0;color:var(--mut)}
+/* faq + api */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 Inter,sans-serif;color:var(--red);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 16px;color:var(--mut)}
+.code{background:var(--deep);border-radius:18px;overflow:hidden}
+.code .bar2{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #ffffff1a}
+.code .bar2 i{width:10px;height:10px;border-radius:50%;background:#ffffff30}
+.code .bar2 span{margin-left:8px;color:#d8c4be;font-size:13px;flex:1}
+.copy{background:#ffffff1a;color:#fff;min-height:36px;font-size:13px;padding:0 12px;border-radius:9px}
+pre{color:#ffe9e3;padding:16px;font-size:13px;line-height:1.55;overflow-x:auto;margin:0}
+pre .k{color:#ffb199}pre .s{color:#ffe08a}pre .m{color:#9fd8ff}
+.api p{color:var(--mut)}
+/* respect + footer */
 .dark{background:var(--deep);color:#fff}
-.dark p{color:#e8d6d0}
-footer{background:var(--deep);color:#e8d6d0;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
-footer .logo{color:#fff;font-size:20px}
-.legal{max-width:60ch}
-@media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:460px){.res{grid-template-columns:minmax(0,1fr)}.phone{max-width:180px;margin:0 auto}nav .lk{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.respect{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.respect .ic{width:64px;height:64px;border-radius:20px;background:var(--red);display:grid;place-items:center}
+.respect .ic svg{width:32px;height:32px}
+.respect p{color:#e8d6d0;margin:8px 0 0;max-width:62ch}
+footer{background:#140a07;color:#d8c4be;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer .logo{color:#fff;font-size:20px;margin:0}
+footer nav{all:unset;display:flex;gap:4px 18px;flex-wrap:wrap}
+footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
+/* toast */
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 12px 30px #0005;font-weight:500;z-index:50;transition:transform .25s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:980px){.types{grid-template-columns:repeat(3,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.float{display:none}}
+@media(max-width:560px){nav a.lk{display:none}.types{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:minmax(0,1fr)}.respect{grid-template-columns:minmax(0,1fr)}.go{flex:1}.paste{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav>
-  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#fff"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#ff4a2b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</div>
-  <a class="lk" href="#how">How it works</a><a class="lk" href="#faq">FAQ</a><a href="#api">API</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+ <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></symbol>
+ <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+ <symbol id="i-reel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 12 5 3-5 3z"/></symbol>
+ <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+ <symbol id="i-story" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="4"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-hd" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M7 9v6m0-3h4m0-3v6m4-6v6h2a3 3 0 0 0 0-6z"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<nav id="nav">
+ <div class="wrap">
+  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#fff"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#ff4a2b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
+  <a class="lk" href="#types">Formats</a><a class="lk" href="#how">How it works</a><a class="lk" href="#faq">FAQ</a>
+  <a class="pill" href="#api">API</a>
+ </div>
 </nav>
 
-<header class="hero band">
-  <div class="wrap hgrid">
-    <div>
-      <h1>Save reels, videos and photos from a link</h1>
-      <p class="lead">Paste the link to a public post you own or have permission to save. Clipwell finds every file in it and gives you the best quality to download.</p>
-      <div class="tabs" role="group" aria-label="Media type">
-        <button type="button" aria-pressed="false" data-k="Video">Video</button>
-        <button type="button" aria-pressed="true" data-k="Reel">Reels</button>
-        <button type="button" aria-pressed="false" data-k="Photo">Photo</button>
-        <button type="button" aria-pressed="false" data-k="Story">Story</button>
-        <button type="button" aria-pressed="false" data-k="Carousel">Carousel</button>
-      </div>
-      <form id="f" novalidate>
-        <label for="url" class="sr" hidden>Post link</label>
-        <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste a post, reel or story link" value="https://www.instagram.com/reel/C9xY2kLpQ4a/">
-        <button type="button" class="btn paste" id="paste">Paste</button>
-        <button class="btn go" id="go">Download</button>
-      </form>
-      <div class="msg" id="msg" role="status" aria-live="polite"></div>
-      <div class="note" id="note">Design demo: results are simulated until a backend is connected.</div>
+<header class="hero band" id="top">
+ <div class="wrap hgrid">
+  <div>
+   <div class="kick"><b>Free</b>No app, no sign-up, works on any phone</div>
+   <h1>Save reels, videos and photos from a link</h1>
+   <p class="lead">Paste the link to a public post you own or have permission to save. Clipwell finds every file in it and gives you the best quality to download.</p>
+   <div class="tabs" role="group" aria-label="Media type">
+    <button type="button" aria-pressed="false" data-k="Video"><svg class="i"><use href="#i-video"/></svg>Video</button>
+    <button type="button" aria-pressed="true" data-k="Reel"><svg class="i"><use href="#i-reel"/></svg>Reels</button>
+    <button type="button" aria-pressed="false" data-k="Photo"><svg class="i"><use href="#i-photo"/></svg>Photo</button>
+    <button type="button" aria-pressed="false" data-k="Story"><svg class="i"><use href="#i-story"/></svg>Story</button>
+    <button type="button" aria-pressed="false" data-k="Carousel"><svg class="i"><use href="#i-grid"/></svg>Carousel</button>
+   </div>
+   <form id="f" novalidate>
+    <div class="field">
+     <svg class="i"><use href="#i-link"/></svg>
+     <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Post link" placeholder="Paste a post, reel or story link">
+     <span class="chip" id="chip" hidden></span>
+     <button type="button" class="x" id="clear" aria-label="Clear link" hidden><svg class="i" style="width:16px;height:16px"><use href="#i-x"/></svg></button>
     </div>
-
-    <div id="out">
-      <article class="res" aria-label="Result">
-        <div class="phone">
-          <svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient>
-            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6fb0"/><stop offset="1" stop-color="#16324f"/></linearGradient></defs>
-            <rect width="90" height="160" fill="url(#sky)"/>
-            <circle cx="56" cy="70" r="16" fill="#ffe7a8"/>
-            <path d="M0 78 Q20 66 38 76 T90 72 V160 H0Z" fill="#c2452e" opacity=".55"/>
-            <rect y="86" width="90" height="74" fill="url(#sea)"/>
-            <path d="M44 92h24M40 100h32M48 108h16" stroke="#ffe7a8" stroke-width="2" opacity=".7" stroke-linecap="round"/>
-            <path d="M10 160 Q14 120 22 118 Q30 120 34 160Z" fill="#1d0f0b"/>
-            <circle cx="22" cy="112" r="6" fill="#1d0f0b"/>
-            <circle cx="45" cy="80" r="11" fill="#0006"/><path d="M42 74v12l10-6z" fill="#fff"/>
-          </svg>
-          <img id="thumb" alt="" hidden>
-          <span class="dur" id="dur">0:24</span>
-        </div>
-        <div>
-          <div class="who"><span class="av"></span><div><b id="handle">@coastline.daily</b><span id="kind">Reel · 1080 × 1920</span></div></div>
-          <p class="cap" id="cap">Golden hour at the pier, shot on a phone, no filter.</p>
-          <div id="opts"></div>
-          <div class="sample" id="sample">Sample result</div>
-        </div>
-      </article>
-    </div>
+    <button type="button" class="btn paste" id="paste">Paste</button>
+    <button class="btn go" id="go"><span class="spin"></span><span class="gol">Download</span></button>
+   </form>
+   <div class="msg" id="msg" role="status" aria-live="polite"></div>
+   <div class="trust">
+    <span><svg class="i"><use href="#i-hd"/></svg>Up to 1080p</span>
+    <span><svg class="i"><use href="#i-lock"/></svg>No login needed</span>
+    <span><svg class="i"><use href="#i-grid"/></svg>Whole carousels</span>
+   </div>
+   <div class="note" id="note">Design demo: results are simulated until a backend is connected.</div>
   </div>
+
+  <div class="stage">
+   <div class="dev">
+    <div class="scr" id="out">
+     <div class="notch"><i></i></div>
+     <div class="media">
+      <svg class="scene" viewBox="0 0 100 105" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient>
+       <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6fb0"/><stop offset="1" stop-color="#16324f"/></linearGradient></defs>
+       <rect width="100" height="105" fill="url(#sky)"/>
+       <circle cx="64" cy="48" r="15" fill="#ffe7a8"/>
+       <path d="M0 56 Q22 44 42 54 T100 50 V105 H0Z" fill="#c2452e" opacity=".55"/>
+       <rect y="62" width="100" height="43" fill="url(#sea)"/>
+       <path d="M50 68h28M46 76h36M56 84h16" stroke="#ffe7a8" stroke-width="2" opacity=".7" stroke-linecap="round"/>
+       <path d="M4 105 V78 h40 v27" fill="none" stroke="#1d0f0b" stroke-width="2.5"/>
+       <path d="M2 78h44" stroke="#1d0f0b" stroke-width="3"/>
+       <path d="M14 105 Q17 84 24 82 Q31 84 34 105Z" fill="#1d0f0b"/>
+       <circle cx="24" cy="76" r="5.5" fill="#1d0f0b"/>
+       <circle cx="50" cy="46" r="11" fill="#0006"/><path d="M47 40v12l10-6z" fill="#fff"/>
+      </svg>
+      <img id="thumb" alt="" hidden>
+      <span class="tag" id="tag">Reel</span>
+      <span class="dur" id="dur">0:24</span>
+      <div class="dots" id="dots" hidden><i></i><i></i><i></i><i></i></div>
+     </div>
+     <div class="body">
+      <div class="who"><span class="av"><i></i></span><div><b id="handle">@coastline.daily</b><span id="kind">1080 × 1920 · 3 options</span></div></div>
+      <p class="cap" id="cap">Golden hour at the pier, shot on a phone, no filter.</p>
+      <div id="opts"></div>
+      <div class="foot"><span id="sample">Sample result</span><button type="button" class="lnk" id="copycap">Copy caption</button></div>
+     </div>
+    </div>
+   </div>
+   <div class="float f1"><svg class="i"><use href="#i-check"/></svg><div>Link found<small>3 qualities ready</small></div></div>
+   <div class="float f2"><svg class="i"><use href="#i-dl"/></svg><div>HD · MP4<small>1080 × 1920</small></div></div>
+  </div>
+ </div>
 </header>
 
-<section class="band" id="how">
-  <div class="wrap">
-    <h2>Three steps, no app, no sign-up</h2>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Copy the link</h3><p>In the app, tap the share icon on a post, reel or story and choose Copy link.</p></div>
-      <div class="step"><div class="n">2</div><h3>Paste it here</h3><p>Drop the link in the box above, or tap Paste. We detect the media type for you.</p></div>
-      <div class="step"><div class="n">3</div><h3>Pick a quality</h3><p>Choose HD video, a lighter file, audio only or the cover image, then save.</p></div>
-    </div>
-  </div>
+<section class="recent" aria-label="Recent saves">
+ <div class="wrap">
+  <h3><svg class="i" style="vertical-align:-4px;margin-right:6px"><use href="#i-clock"/></svg>Recent links</h3>
+  <div class="rlist" id="rlist"></div>
+  <button type="button" class="lnk" id="rclear" style="color:#ffb7a6">Clear</button>
+ </div>
 </section>
 
-<section class="band soft">
-  <div class="wrap">
-    <h2>Built for quick saves on any device</h2>
-    <div class="feats" id="feats"></div>
-  </div>
+<section class="band" id="types">
+ <div class="wrap">
+  <div class="head"><h2>Everything a post can hold</h2><p>Pick a format to see what you get. Clipwell detects it from the link, so you can just paste.</p></div>
+  <div class="types" id="tlist"></div>
+ </div>
 </section>
 
-<section class="band" id="faq">
-  <div class="wrap two">
-    <div>
-      <h2>Questions people ask</h2>
-      <div id="faqs"></div>
-    </div>
-    <div id="api">
-      <h2>Wire up the backend</h2>
-      <p>The page calls one endpoint. Your server resolves the link and returns the media files; the browser never talks to the platform directly.</p>
-      <button type="button" class="btn copy" id="cp">Copy</button>
-      <pre id="code">POST /api/resolve
-{ "url": "https://www.instagram.com/reel/C9xY2kLpQ4a/" }
+<section class="band soft" id="how">
+ <div class="wrap">
+  <div class="head"><h2>Three steps, about ten seconds</h2><p>Works the same in any browser on a phone, tablet or computer.</p></div>
+  <div class="steps">
+   <div class="step">
+    <div class="mini"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="70" y="10" width="60" height="100" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="78" y="22" width="44" height="40" rx="4" fill="#ffb36b"/><rect x="40" y="70" width="120" height="34" rx="10" fill="var(--deep)"/><circle cx="60" cy="87" r="7" fill="none" stroke="#fff" stroke-width="2"/><rect x="74" y="83" width="64" height="8" rx="4" fill="#fff"/></svg></div>
+    <div class="n">1</div><h3>Copy the link</h3><p>Tap the share icon on a post, reel or story and choose Copy link.</p></div>
+   <div class="step">
+    <div class="mini"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="16" y="42" width="168" height="40" rx="12" fill="var(--card)" stroke="var(--red)" stroke-width="2.5"/><rect x="30" y="58" width="90" height="8" rx="4" fill="var(--line)"/><rect x="130" y="50" width="46" height="24" rx="8" fill="var(--deep)"/><path d="M146 66l4-8 4 8" stroke="#fff" stroke-width="2" fill="none"/></svg></div>
+    <div class="n">2</div><h3>Paste it here</h3><p>Drop the link in the box, tap Paste, or press Ctrl+V anywhere on the page.</p></div>
+   <div class="step">
+    <div class="mini"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="30" y="18" width="140" height="26" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="138" y="22" width="28" height="18" rx="6" fill="var(--red)"/><rect x="30" y="50" width="140" height="26" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="138" y="54" width="28" height="18" rx="6" fill="var(--soft)"/><rect x="30" y="82" width="140" height="26" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="138" y="86" width="28" height="18" rx="6" fill="var(--soft)"/><rect x="40" y="28" width="60" height="6" rx="3" fill="var(--ink)" opacity=".7"/><rect x="40" y="60" width="50" height="6" rx="3" fill="var(--ink)" opacity=".4"/><rect x="40" y="92" width="40" height="6" rx="3" fill="var(--ink)" opacity=".4"/></svg></div>
+    <div class="n">3</div><h3>Pick a quality</h3><p>Choose HD, a lighter file, audio only or the cover image, then save.</p></div>
+  </div>
+ </div>
+</section>
 
-200 OK
+<section class="band">
+ <div class="wrap">
+  <div class="head"><h2>Built for quick saves</h2><p>Fast on slow connections, clear about what you're getting, and private by default.</p></div>
+  <div class="feats" id="feats"></div>
+ </div>
+</section>
+
+<section class="band soft" id="faq">
+ <div class="wrap two">
+  <div>
+   <h2 style="margin-bottom:12px">Questions people ask</h2>
+   <div id="faqs"></div>
+  </div>
+  <div class="api" id="api">
+   <h2 style="margin-bottom:12px">Wire up the backend</h2>
+   <p>The page calls one endpoint. Your server resolves the link and returns the media files, so the browser never talks to the platform directly.</p>
+   <div class="code">
+    <div class="bar2"><i></i><i></i><i></i><span>api.http</span><button type="button" class="btn copy" id="cp">Copy</button></div>
+<pre id="code"><span class="m">POST</span> /api/resolve
+{ <span class="k">"url"</span>: <span class="s">"https://www.instagram.com/reel/C9xY2kLpQ4a/"</span> }
+
+<span class="m">200 OK</span>
 {
-  "type": "reel",
-  "author": "coastline.daily",
-  "caption": "Golden hour at the pier…",
-  "duration": 24,
-  "thumbnail": "/api/file/Xq3…",
-  "media": [
-    { "label": "HD video", "detail": "1080p · MP4", "ext": "mp4", "file": "/api/file/a9F…" },
-    { "label": "Standard", "detail": "720p · MP4 · 3.9 MB", "ext": "mp4", "file": "/api/file/Lr2…" },
-    { "label": "Audio only", "detail": "M4A", "ext": "m4a", "file": "/api/file/k0P…" }
+  <span class="k">"type"</span>: <span class="s">"reel"</span>,
+  <span class="k">"author"</span>: <span class="s">"coastline.daily"</span>,
+  <span class="k">"duration"</span>: 24,
+  <span class="k">"thumbnail"</span>: <span class="s">"/api/file/Xq3…"</span>,
+  <span class="k">"media"</span>: [
+    { <span class="k">"label"</span>: <span class="s">"HD video"</span>, <span class="k">"detail"</span>: <span class="s">"1080p · MP4"</span>, <span class="k">"file"</span>: <span class="s">"/api/file/a9F…"</span> },
+    { <span class="k">"label"</span>: <span class="s">"Audio only"</span>, <span class="k">"detail"</span>: <span class="s">"M4A"</span>, <span class="k">"file"</span>: <span class="s">"/api/file/k0P…"</span> }
   ]
 }
 
-GET /api/file/{token}   → streams the file as a download (links expire after 10 minutes)</pre>
-    </div>
+<span class="m">GET</span> /api/file/{token}   <span class="k"># streams the file, expires in 10 min</span></pre>
+   </div>
   </div>
+ </div>
 </section>
 
 <section class="band dark">
-  <div class="wrap">
-    <h2>Respect creators</h2>
-    <p class="legal">Only save content you own or have the creator's permission to use. Reposting someone's work without credit or permission can break copyright law and the platform's terms. Private accounts are never accessible.</p>
-  </div>
+ <div class="wrap respect">
+  <div class="ic"><svg class="i"><use href="#i-heart"/></svg></div>
+  <div><h2>Respect creators</h2>
+  <p>Only save content you own or have the creator's permission to use. Reposting someone's work without credit or permission can break copyright law and the platform's terms. Private accounts are never accessible.</p></div>
+ </div>
 </section>
 
-<footer class="band">
-  <div class="wrap">
-    <div><div class="logo">Clipwell</div><p>Not affiliated with Instagram or Meta.</p></div>
-    <div><a href="#how">How it works</a> · <a href="#faq">FAQ</a> · <a href="#api">API</a> · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a></div>
-  </div>
+<footer class="band" style="padding-block:28px">
+ <div class="wrap">
+  <div><div class="logo">Clipwell</div><div>Not affiliated with Instagram or Meta.</div></div>
+  <nav aria-label="Footer"><a href="#types">Formats</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#api">API</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav>
+ </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ico={
- bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
- hd:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M7 9v6m0-3h4m0-3v6m4-6v6h2a3 3 0 0 0 0-6z"/>',
- grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
- phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
- lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
- note:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'
-};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,cls='i')=>`<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+
+addEventListener('scroll',()=>$('#nav').classList.toggle('up',scrollY>8),{passive:true});
+
+const types=[
+ ['Video','video','Feed videos in original quality, plus the cover image.'],
+ ['Reel','reel','Reels in HD or a lighter file, or just the audio.'],
+ ['Photo','photo','Single photos at full size.'],
+ ['Story','story','Public stories before they disappear.'],
+ ['Carousel','grid','Every photo and clip in a multi-item post.']
+];
+$('#tlist').innerHTML=types.map(([k,i,d])=>`<button type="button" class="type" data-k="${k}"><div class="ic">${ic(i)}</div><h3>${k==='Reel'?'Reels':k}</h3><p>${d}</p></button>`).join('');
+
 const feats=[
- ['bolt','Fast lookups','Links resolve in a second or two, with results cached briefly so repeat saves are instant.'],
- ['hd','Original quality','Get the highest resolution the post was uploaded in, up to 1080p.'],
- ['grid','Whole carousels','Every photo and clip in a multi-item post, listed so you can save one or all.'],
- ['note','Audio only','Pull the soundtrack of a reel as a small audio file.'],
- ['phone','Works on phones','No app to install. The page fits any screen and saves straight to your device.'],
+ ['bolt','Fast lookups','Links resolve in a second or two, and repeat saves come from a short cache.'],
+ ['hd','Original quality','The highest resolution the post was uploaded in, up to 1080p.'],
+ ['grid','Whole carousels','Every item in a multi-item post, so you can save one or all.'],
+ ['music','Audio only','Pull the soundtrack of a reel as a small audio file.'],
+ ['phone','Made for phones','No app to install. Big buttons, and files save straight to your device.'],
  ['lock','No account, no logs','We never ask for your login and don’t keep the links you paste.']
 ];
-$('#feats').innerHTML=feats.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('#feats').innerHTML=feats.map(([i,t,d])=>`<div class="feat"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const faqs=[
  ['Is it free?','Yes. The tool is free to use with no limit on everyday saves.'],
@@ -238,71 +400,104 @@ const faqs=[
 $('#faqs').innerHTML=faqs.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 const presets={
- Video:{kind:'Video · 1080 × 1350',dur:'1:12',opts:[['HD video','1080p · MP4 · 21.3 MB'],['Standard','720p · MP4 · 9.8 MB'],['Cover image','JPG · 240 KB',1]]},
- Reel:{kind:'Reel · 1080 × 1920',dur:'0:24',opts:[['HD video','1080p · MP4 · 8.4 MB'],['Standard','720p · MP4 · 3.9 MB'],['Audio only','M4A · 0.4 MB',1]]},
- Photo:{kind:'Photo · 1080 × 1350',dur:'Photo',opts:[['Full size','JPG · 1080 × 1350 · 310 KB'],['Small','JPG · 640 × 800 · 96 KB',1]]},
- Story:{kind:'Story · 1080 × 1920',dur:'0:15',opts:[['HD video','1080p · MP4 · 5.1 MB'],['Standard','720p · MP4 · 2.2 MB',1]]},
- Carousel:{kind:'Carousel · 4 items',dur:'1 of 4',opts:[['Download all','ZIP · 4 files · 12.6 MB'],['Item 1','Video · 1080p · 6.2 MB',1],['Item 2','Photo · JPG · 290 KB',1]]}
+ Video:{tag:'Video',dim:'1080 × 1350',dur:'1:12',opts:[['HD video','1080p · MP4 · 21.3 MB','video'],['Standard','720p · MP4 · 9.8 MB','video'],['Cover image','JPG · 240 KB','photo']]},
+ Reel:{tag:'Reel',dim:'1080 × 1920',dur:'0:24',opts:[['HD video','1080p · MP4 · 8.4 MB','video'],['Standard','720p · MP4 · 3.9 MB','video'],['Audio only','M4A · 0.4 MB','music']]},
+ Photo:{tag:'Photo',dim:'1080 × 1350',dur:'',opts:[['Full size','JPG · 1080 × 1350 · 310 KB','photo'],['Small','JPG · 640 × 800 · 96 KB','photo']]},
+ Story:{tag:'Story',dim:'1080 × 1920',dur:'0:15',opts:[['HD video','1080p · MP4 · 5.1 MB','video'],['Standard','720p · MP4 · 2.2 MB','video']]},
+ Carousel:{tag:'Carousel · 4',dim:'4 items',dur:'',opts:[['Item 1','Video · 1080p · 6.2 MB','video'],['Item 2','Photo · JPG · 290 KB','photo'],['Item 3','Photo · JPG · 270 KB','photo']],all:1}
 };
-let kind='Reel';
+const ftc=k=>k==='music'?'ft a':k==='photo'?'ft p':'ft';
+const kindOf=(label,ext)=>/audio|m4a|mp3/i.test(label+ext)?'music':/jpg|jpeg|png|webp|photo|image|cover/i.test(label+ext)?'photo':'video';
+const optRow=(t,d,k,i,action)=>`<div class="opt"><span class="${ftc(k)}">${ic(k)}</span><div class="t"><b>${esc(t)}</b>${esc(d)}<div class="bar" id="b${i}"><i></i></div></div>${action}</div>`;
+
+let kind='Reel',current=null;
+const setTab=k=>{kind=k;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))};
 const render=k=>{
- const p=presets[k];
- $('#kind').textContent=p.kind;$('#dur').textContent=p.dur;
- $('#opts').innerHTML=p.opts.map(([t,d,a],i)=>`<div class="opt"><div><b>${esc(t)}</b>${esc(d)}<div class="bar" id="b${i}"><i></i></div></div><button type="button" class="btn ${a?'alt':''}" data-i="${i}">Save</button></div>`).join('');
+ const p=presets[k];current=null;
+ $('#thumb').hidden=true;$('#tag').textContent=p.tag;$('#dur').textContent=p.dur;$('#dur').hidden=!p.dur;$('#dots').hidden=k!=='Carousel';
+ $('#handle').textContent='@coastline.daily';$('#cap').textContent='Golden hour at the pier, shot on a phone, no filter.';
+ $('#kind').textContent=p.dim+' · '+p.opts.length+' options';$('#sample').textContent='Sample result';
+ $('#opts').innerHTML=(p.all?optRow('Save all','4 files','grid','a',`<button type="button" class="btn" data-i="a">Save all</button>`):'')+
+  p.opts.map(([t,d,ik],i)=>optRow(t,d,ik,i,`<button type="button" class="btn ${i||p.all?'alt':''}" data-i="${i}">Save</button>`)).join('');
 };
 render(kind);
 
-const detect=u=>/\/reel\//.test(u)?'Reel':/\/stories\//.test(u)?'Story':/\/p\//.test(u)?'Video':null;
-const valid=u=>/^https?:\/\/(www\.)?(instagram\.com|instagr\.am)\/(p|reel|reels|tv|stories)\/[\w.\-\/]+/i.test(u.trim());
+const parse=u=>{const m=String(u).trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:instagram\.com|instagr\.am)\/(?:[\w.]+\/)?(p|reels?|tv|stories)\/([\w.-]+)/i);if(!m)return null;const t=m[1].toLowerCase();return{type:t.startsWith('reel')?'Reel':t==='stories'?'Story':'Video',code:m[2]}};
 
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- kind=b.dataset.k;render(kind);
-}));
+const syncField=()=>{
+ const v=$('#url').value.trim(),p=parse(v),c=$('#chip');
+ $('#clear').hidden=!v;
+ if(p){c.textContent=(p.type==='Video'?'Post':p.type)+' detected';c.hidden=false}else c.hidden=true;
+};
+$('#url').addEventListener('input',()=>{syncField();setMsg('')});
+$('#clear').addEventListener('click',()=>{$('#url').value='';syncField();$('#url').focus()});
 
+const setMsg=(m,err)=>{const el=$('#msg');el.className='msg'+(err?' err':'');el.innerHTML=m?(err?ic('alert'):'')+'<span></span>':'';if(m)el.querySelector('span').textContent=m};
+
+let recent=store.get('cw.recent',[]);
+const drawRecent=()=>{
+ $('#rlist').innerHTML=recent.length?recent.map((r,i)=>`<button type="button" data-r="${i}">${ic(r.type==='Story'?'story':r.type==='Reel'?'reel':'video')}<span>${esc(r.author?'@'+r.author:r.code)}</span><em>${esc(r.type)}</em></button>`).join(''):'<span class="empty">Links you look up will show here, on this device only.</span>';
+ $('#rclear').hidden=!recent.length;
+};
+drawRecent();
+const remember=(url,p,author)=>{recent=[{url,type:p.type,code:p.code,author},...recent.filter(r=>r.url!==url)].slice(0,8);store.set('cw.recent',recent);drawRecent()};
+$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#url').value=recent[b.dataset.r].url;syncField();$('#f').requestSubmit();scrollTo({top:0})});
+$('#rclear').addEventListener('click',()=>{recent=[];store.set('cw.recent',recent);drawRecent();toast('Recent links cleared')});
+
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{setTab(b.dataset.k);render(kind)}));
+$('#tlist').addEventListener('click',e=>{const b=e.target.closest('.type');if(!b)return;setTab(b.dataset.k);render(kind);scrollTo({top:0});$('#url').focus()});
+
+const pasteText=t=>{$('#url').value=t.trim();syncField();if(parse(t))$('#f').requestSubmit()};
 $('#paste').addEventListener('click',async()=>{
- try{const t=await navigator.clipboard.readText();if(t){$('#url').value=t;return}}catch(e){}
- $('#url').focus();$('#url').select();$('#msg').textContent='Press Ctrl+V (or long-press, Paste) to paste your link.';
+ try{const t=await navigator.clipboard.readText();if(t){pasteText(t);return}}catch(e){}
+ $('#url').focus();$('#url').select();setMsg('Press Ctrl+V (or long-press, then Paste) to paste your link.');
 });
+$('#url').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text');if(t&&parse(t)){e.preventDefault();pasteText(t)}});
+document.addEventListener('paste',e=>{if(e.target.closest('input,textarea'))return;const t=e.clipboardData?.getData('text');if(t){e.preventDefault();pasteText(t);scrollTo({top:0})}});
 
+const busy=on=>{$('#go').disabled=on;$('#go').classList.toggle('busy',on);$('#out').classList.toggle('sk',on)};
 $('#f').addEventListener('submit',e=>{
  e.preventDefault();
- const u=$('#url').value;
- if(!valid(u)){$('#msg').textContent='That doesn’t look like a post, reel or story link. Copy it from the share menu and try again.';return}
- const d=detect(u);if(d&&d!==kind&&kind!=='Carousel'&&kind!=='Photo'){kind=d;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===d))}
- $('#msg').textContent='Looking up the link…';$('#out').classList.add('loading');$('#go').disabled=true;
- const done=m=>{$('#out').classList.remove('loading');$('#go').disabled=false;$('#msg').textContent=m};
- if(!live){setTimeout(()=>{render(kind);done('Found it. Pick a quality below.')},900);return}
+ const u=$('#url').value.trim(),p=parse(u);
+ if(!u){setMsg('Paste a link first.',1);$('#url').focus();return}
+ if(!p){setMsg('That doesn’t look like a post, reel or story link. Copy it from the share menu and try again.',1);return}
+ if(kind!=='Carousel'&&kind!=='Photo'&&p.type!==kind)setTab(p.type);
+ setMsg('Looking up the link…');busy(true);
+ if(!live){setTimeout(()=>{render(kind);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,'coastline.daily')},900);return}
  fetch('/api/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u})})
   .then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong. Try again.');return j})
-  .then(j=>{renderLive(j);done('Found it. Pick a quality below.')})
-  .catch(err=>done(err.message));
+  .then(j=>{renderLive(j);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,j.author)})
+  .catch(err=>{busy(false);setMsg(err.message,1)});
 });
 
 const fmtDur=s=>s?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'';
 const renderLive=j=>{
+ current=j;
  const t=$('#thumb');if(j.thumbnail){t.src=j.thumbnail+'?inline=1';t.hidden=false}else t.hidden=true;
  const label={reel:'Reel',video:'Video',post:'Post',tv:'Video',story:'Story',carousel:'Carousel',photo:'Photo'}[j.type]||'Post';
- $('#dur').textContent=fmtDur(j.duration)||label;
+ $('#tag').textContent=label;const d=fmtDur(j.duration);$('#dur').textContent=d;$('#dur').hidden=!d;$('#dots').hidden=j.type!=='carousel';
  $('#handle').textContent=j.author?'@'+j.author:'Instagram post';
- $('#kind').textContent=label+' · '+j.media.length+(j.media.length>1?' files':' file');
- $('#cap').textContent=j.caption||'';
- $('#sample').textContent='';
- $('#opts').innerHTML=j.media.map((m,i)=>`<div class="opt"><div><b>${esc(m.label)}</b>${esc(m.detail)}</div><a class="btn ${i?'alt':''}" href="${esc(m.file)}">Save</a></div>`).join('');
+ $('#kind').textContent=j.media.length+(j.media.length>1?' options':' option');
+ $('#cap').textContent=j.caption||'';$('#sample').textContent='';
+ const many=j.media.filter(m=>/^Item /.test(m.label)).length>1;
+ $('#opts').innerHTML=(many?optRow('Save all',j.media.length+' files','grid','a','<button type="button" class="btn" data-all="1">Save all</button>'):'')+
+  j.media.map((m,i)=>optRow(m.label,m.detail,kindOf(m.label,m.ext),i,`<a class="btn ${i||many?'alt':''}" href="${esc(m.file)}" data-ok="${i}">Save</a>`)).join('');
 };
+
+$('#opts').addEventListener('click',e=>{
+ const a=e.target.closest('a[data-ok]');if(a){a.classList.add('ok');a.textContent='Saving';toast('Download started');setTimeout(()=>{a.textContent='Saved'},1500);return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.all&&current){current.media.forEach((m,i)=>setTimeout(()=>{const l=document.createElement('a');l.href=m.file;document.body.append(l);l.click();l.remove()},i*700));toast('Saving '+current.media.length+' files');return}
+ const bar=$('#b'+b.dataset.i);if(!bar)return;const fill=bar.firstElementChild;bar.style.display='block';b.disabled=true;let w=0;
+ const tm=setInterval(()=>{w+=12;fill.style.width=Math.min(w,100)+'%';if(w>=100){clearInterval(tm);b.classList.add('ok');b.textContent='Ready';toast('Demo only: connect the server to save real files')}},90);
+});
+
+$('#copycap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#cap').textContent);toast('Caption copied')}catch(e){toast('Copy isn’t allowed here')}});
+$('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#code').textContent);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Select and copy'}});
 
 let live=false;
 fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){live=true;$('#note').textContent=j.resolvers.length?'Connected to the Clipwell server.':'Server running, but no resolver is configured yet (see README).'}}).catch(()=>{});
-
-$('#opts').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- const bar=$('#b'+b.dataset.i),fill=bar.firstElementChild;bar.style.display='block';b.disabled=true;let w=0;
- const t=setInterval(()=>{w+=12;fill.style.width=Math.min(w,100)+'%';if(w>=100){clearInterval(t);b.textContent='Ready';$('#msg').textContent='Demo only: connect /api/resolve to save real files.'}},90);
-});
-
-$('#cp').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText($('#code').textContent);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Select and copy'}
-});
+syncField();
 }
 </script>
 </body>
