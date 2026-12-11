@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipwell video downloader</title>
+<meta name="claude:search" content="A design for a social video downloader web tool called Clipwell. Paste a post, reel or story link, pick a quality and get download options, with a demo result card, how-it-works steps, features, FAQ and a developer API outline. Bold tomato-red hero with a phone-shaped preview, similar to common reel saver and video grabber sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#110d0c);--ink:light-dark(#16110f,#f6eeeb);--soft:light-dark(#fff1ec,#1f1513);
+--red:#ff4a2b;--redd:light-dark(#e2381b,#ff6a4f);--deep:#1d0f0b;--mut:light-dark(#6b5a55,#b9a7a1);--line:light-dark(#f0ddd6,#33231f);--card:light-dark(#fff,#1a1210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
+h3{font-size:20px;margin-bottom:6px}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px max(5vw,16px);background:var(--red);color:#fff}
+.logo{font-size:24px;font-weight:700;display:flex;align-items:center;gap:8px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:10px 4px}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--red);color:#fff;padding-top:clamp(16px,3vw,40px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:18px;max-width:34em;margin:16px 0 24px;color:#fff3ef}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:600 15px Inter,sans-serif;border:2px solid #ffffff66;background:transparent;color:#fff;border-radius:99px;padding:0 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+form{display:flex;gap:8px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 14px 40px #6d150533;flex-wrap:wrap}
+input{flex:1 1 220px;font:16px Inter,sans-serif;border:0;outline:0;padding:0 12px;min-height:52px;color:#16110f;background:transparent}
+.btn{font:600 16px Inter,sans-serif;border:0;border-radius:12px;min-height:52px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.go{background:var(--deep);color:#fff}
+.paste{background:#fff1ec;color:#b0260f}
+.btn:focus-visible,.tabs button:focus-visible,input:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+form:focus-within{box-shadow:0 0 0 3px #ffd54a,0 14px 40px #6d150533}
+.msg{min-height:24px;margin-top:10px;font-weight:500;color:#fff}
+.note{font-size:13px;color:#ffe2da;margin-top:4px}
+/* result */
+.res{background:var(--card);color:var(--ink);border-radius:24px;padding:16px;box-shadow:0 30px 60px #5a100340;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px}
+.phone{aspect-ratio:9/16;border-radius:18px;overflow:hidden;position:relative;background:#222}
+.phone svg{width:100%;height:100%;display:block}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+a.btn{text-decoration:none}
+.dur{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;font-size:13px;padding:2px 8px;border-radius:99px}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ffb199,#ff4a2b);flex:none}
+.who b{display:block;font-size:15px}.who span{font-size:13px;color:var(--mut)}
+.cap{font-size:14px;color:var(--mut);margin:0 0 12px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:8px}
+.opt div{flex:1;font-size:14px}.opt b{display:block;font-size:15px}
+.opt button{background:var(--red);color:#fff;min-height:44px;padding:0 14px;font-size:15px}
+.opt button.alt{background:var(--soft);color:var(--redd)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .15s}
+.sample{font-size:13px;color:var(--mut);margin-top:6px}
+.loading .res{opacity:.5}
+/* sections */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{border-top:4px solid var(--red);padding-top:16px}
+.step .n{font:700 44px "Space Grotesk",sans-serif;color:var(--red);line-height:1}
+.step p,.feat p{margin:0;color:var(--mut)}
+.soft{background:var(--soft)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px}
+.feat svg{width:36px;height:36px;color:var(--red);margin-bottom:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--mut)}
+pre{background:var(--deep);color:#ffe9e3;border-radius:14px;padding:16px;font-size:13px;line-height:1.5;overflow-x:auto;margin:0}
+.copy{background:var(--red);color:#fff;min-height:40px;font-size:14px;margin-bottom:8px}
+.dark{background:var(--deep);color:#fff}
+.dark p{color:#e8d6d0}
+footer{background:var(--deep);color:#e8d6d0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+footer .logo{color:#fff;font-size:20px}
+.legal{max-width:60ch}
+@media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.res{grid-template-columns:minmax(0,1fr)}.phone{max-width:180px;margin:0 auto}nav .lk{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#fff"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#ff4a2b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</div>
+  <a class="lk" href="#how">How it works</a><a class="lk" href="#faq">FAQ</a><a href="#api">API</a>
+</nav>
+
+<header class="hero band">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Save reels, videos and photos from a link</h1>
+      <p class="lead">Paste the link to a public post you own or have permission to save. Clipwell finds every file in it and gives you the best quality to download.</p>
+      <div class="tabs" role="group" aria-label="Media type">
+        <button type="button" aria-pressed="false" data-k="Video">Video</button>
+        <button type="button" aria-pressed="true" data-k="Reel">Reels</button>
+        <button type="button" aria-pressed="false" data-k="Photo">Photo</button>
+        <button type="button" aria-pressed="false" data-k="Story">Story</button>
+        <button type="button" aria-pressed="false" data-k="Carousel">Carousel</button>
+      </div>
+      <form id="f" novalidate>
+        <label for="url" class="sr" hidden>Post link</label>
+        <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste a post, reel or story link" value="https://www.instagram.com/reel/C9xY2kLpQ4a/">
+        <button type="button" class="btn paste" id="paste">Paste</button>
+        <button class="btn go" id="go">Download</button>
+      </form>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <div class="note" id="note">Design demo: results are simulated until a backend is connected.</div>
+    </div>
+
+    <div id="out">
+      <article class="res" aria-label="Result">
+        <div class="phone">
+          <svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6fb0"/><stop offset="1" stop-color="#16324f"/></linearGradient></defs>
+            <rect width="90" height="160" fill="url(#sky)"/>
+            <circle cx="56" cy="70" r="16" fill="#ffe7a8"/>
+            <path d="M0 78 Q20 66 38 76 T90 72 V160 H0Z" fill="#c2452e" opacity=".55"/>
+            <rect y="86" width="90" height="74" fill="url(#sea)"/>
+            <path d="M44 92h24M40 100h32M48 108h16" stroke="#ffe7a8" stroke-width="2" opacity=".7" stroke-linecap="round"/>
+            <path d="M10 160 Q14 120 22 118 Q30 120 34 160Z" fill="#1d0f0b"/>
+            <circle cx="22" cy="112" r="6" fill="#1d0f0b"/>
+            <circle cx="45" cy="80" r="11" fill="#0006"/><path d="M42 74v12l10-6z" fill="#fff"/>
+          </svg>
+          <img id="thumb" alt="" hidden>
+          <span class="dur" id="dur">0:24</span>
+        </div>
+        <div>
+          <div class="who"><span class="av"></span><div><b id="handle">@coastline.daily</b><span id="kind">Reel · 1080 × 1920</span></div></div>
+          <p class="cap" id="cap">Golden hour at the pier, shot on a phone, no filter.</p>
+          <div id="opts"></div>
+          <div class="sample" id="sample">Sample result</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>Three steps, no app, no sign-up</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Copy the link</h3><p>In the app, tap the share icon on a post, reel or story and choose Copy link.</p></div>
+      <div class="step"><div class="n">2</div><h3>Paste it here</h3><p>Drop the link in the box above, or tap Paste. We detect the media type for you.</p></div>
+      <div class="step"><div class="n">3</div><h3>Pick a quality</h3><p>Choose HD video, a lighter file, audio only or the cover image, then save.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>Built for quick saves on any device</h2>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap two">
+    <div>
+      <h2>Questions people ask</h2>
+      <div id="faqs"></div>
+    </div>
+    <div id="api">
+      <h2>Wire up the backend</h2>
+      <p>The page calls one endpoint. Your server resolves the link and returns the media files; the browser never talks to the platform directly.</p>
+      <button type="button" class="btn copy" id="cp">Copy</button>
+      <pre id="code">POST /api/resolve
+{ "url": "https://www.instagram.com/reel/C9xY2kLpQ4a/" }
+
+200 OK
+{
+  "type": "reel",
+  "author": "coastline.daily",
+  "caption": "Golden hour at the pier…",
+  "duration": 24,
+  "thumbnail": "/api/file/Xq3…",
+  "media": [
+    { "label": "HD video", "detail": "1080p · MP4", "ext": "mp4", "file": "/api/file/a9F…" },
+    { "label": "Standard", "detail": "720p · MP4 · 3.9 MB", "ext": "mp4", "file": "/api/file/Lr2…" },
+    { "label": "Audio only", "detail": "M4A", "ext": "m4a", "file": "/api/file/k0P…" }
+  ]
+}
+
+GET /api/file/{token}   → streams the file as a download (links expire after 10 minutes)</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <h2>Respect creators</h2>
+    <p class="legal">Only save content you own or have the creator's permission to use. Reposting someone's work without credit or permission can break copyright law and the platform's terms. Private accounts are never accessible.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><div class="logo">Clipwell</div><p>Not affiliated with Instagram or Meta.</p></div>
+    <div><a href="#how">How it works</a> · <a href="#faq">FAQ</a> · <a href="#api">API</a> · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico={
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ hd:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M7 9v6m0-3h4m0-3v6m4-6v6h2a3 3 0 0 0 0-6z"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ note:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'
+};
+const feats=[
+ ['bolt','Fast lookups','Links resolve in a second or two, with results cached briefly so repeat saves are instant.'],
+ ['hd','Original quality','Get the highest resolution the post was uploaded in, up to 1080p.'],
+ ['grid','Whole carousels','Every photo and clip in a multi-item post, listed so you can save one or all.'],
+ ['note','Audio only','Pull the soundtrack of a reel as a small audio file.'],
+ ['phone','Works on phones','No app to install. The page fits any screen and saves straight to your device.'],
+ ['lock','No account, no logs','We never ask for your login and don’t keep the links you paste.']
+];
+$('#feats').innerHTML=feats.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const faqs=[
+ ['Is it free?','Yes. The tool is free to use with no limit on everyday saves.'],
+ ['Can I save from a private account?','No. Only public posts can be resolved, and we never ask for login details.'],
+ ['Where do files go on my phone?','On Android they land in Downloads. On iPhone, Safari saves to the Files app under Downloads.'],
+ ['Why did my link fail?','The post may be private, deleted or age-restricted, or the link may be incomplete. Copy it again from the share menu.'],
+ ['Can I repost what I save?','Only with the creator’s permission, and always credit them.']
+];
+$('#faqs').innerHTML=faqs.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const presets={
+ Video:{kind:'Video · 1080 × 1350',dur:'1:12',opts:[['HD video','1080p · MP4 · 21.3 MB'],['Standard','720p · MP4 · 9.8 MB'],['Cover image','JPG · 240 KB',1]]},
+ Reel:{kind:'Reel · 1080 × 1920',dur:'0:24',opts:[['HD video','1080p · MP4 · 8.4 MB'],['Standard','720p · MP4 · 3.9 MB'],['Audio only','M4A · 0.4 MB',1]]},
+ Photo:{kind:'Photo · 1080 × 1350',dur:'Photo',opts:[['Full size','JPG · 1080 × 1350 · 310 KB'],['Small','JPG · 640 × 800 · 96 KB',1]]},
+ Story:{kind:'Story · 1080 × 1920',dur:'0:15',opts:[['HD video','1080p · MP4 · 5.1 MB'],['Standard','720p · MP4 · 2.2 MB',1]]},
+ Carousel:{kind:'Carousel · 4 items',dur:'1 of 4',opts:[['Download all','ZIP · 4 files · 12.6 MB'],['Item 1','Video · 1080p · 6.2 MB',1],['Item 2','Photo · JPG · 290 KB',1]]}
+};
+let kind='Reel';
+const render=k=>{
+ const p=presets[k];
+ $('#kind').textContent=p.kind;$('#dur').textContent=p.dur;
+ $('#opts').innerHTML=p.opts.map(([t,d,a],i)=>`<div class="opt"><div><b>${esc(t)}</b>${esc(d)}<div class="bar" id="b${i}"><i></i></div></div><button type="button" class="btn ${a?'alt':''}" data-i="${i}">Save</button></div>`).join('');
+};
+render(kind);
+
+const detect=u=>/\/reel\//.test(u)?'Reel':/\/stories\//.test(u)?'Story':/\/p\//.test(u)?'Video':null;
+const valid=u=>/^https?:\/\/(www\.)?(instagram\.com|instagr\.am)\/(p|reel|reels|tv|stories)\/[\w.\-\/]+/i.test(u.trim());
+
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ kind=b.dataset.k;render(kind);
+}));
+
+$('#paste').addEventListener('click',async()=>{
+ try{const t=await navigator.clipboard.readText();if(t){$('#url').value=t;return}}catch(e){}
+ $('#url').focus();$('#url').select();$('#msg').textContent='Press Ctrl+V (or long-press, Paste) to paste your link.';
+});
+
+$('#f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const u=$('#url').value;
+ if(!valid(u)){$('#msg').textContent='That doesn’t look like a post, reel or story link. Copy it from the share menu and try again.';return}
+ const d=detect(u);if(d&&d!==kind&&kind!=='Carousel'&&kind!=='Photo'){kind=d;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===d))}
+ $('#msg').textContent='Looking up the link…';$('#out').classList.add('loading');$('#go').disabled=true;
+ const done=m=>{$('#out').classList.remove('loading');$('#go').disabled=false;$('#msg').textContent=m};
+ if(!live){setTimeout(()=>{render(kind);done('Found it. Pick a quality below.')},900);return}
+ fetch('/api/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u})})
+  .then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong. Try again.');return j})
+  .then(j=>{renderLive(j);done('Found it. Pick a quality below.')})
+  .catch(err=>done(err.message));
+});
+
+const fmtDur=s=>s?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'';
+const renderLive=j=>{
+ const t=$('#thumb');if(j.thumbnail){t.src=j.thumbnail+'?inline=1';t.hidden=false}else t.hidden=true;
+ const label={reel:'Reel',video:'Video',post:'Post',tv:'Video',story:'Story',carousel:'Carousel',photo:'Photo'}[j.type]||'Post';
+ $('#dur').textContent=fmtDur(j.duration)||label;
+ $('#handle').textContent=j.author?'@'+j.author:'Instagram post';
+ $('#kind').textContent=label+' · '+j.media.length+(j.media.length>1?' files':' file');
+ $('#cap').textContent=j.caption||'';
+ $('#sample').textContent='';
+ $('#opts').innerHTML=j.media.map((m,i)=>`<div class="opt"><div><b>${esc(m.label)}</b>${esc(m.detail)}</div><a class="btn ${i?'alt':''}" href="${esc(m.file)}">Save</a></div>`).join('');
+};
+
+let live=false;
+fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){live=true;$('#note').textContent=j.resolvers.length?'Connected to the Clipwell server.':'Server running, but no resolver is configured yet (see README).'}}).catch(()=>{});
+
+$('#opts').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const bar=$('#b'+b.dataset.i),fill=bar.firstElementChild;bar.style.display='block';b.disabled=true;let w=0;
+ const t=setInterval(()=>{w+=12;fill.style.width=Math.min(w,100)+'%';if(w>=100){clearInterval(t);b.textContent='Ready';$('#msg').textContent='Demo only: connect /api/resolve to save real files.'}},90);
+});
+
+$('#cp').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('#code').textContent);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Select and copy'}
+});
+}
+</script>
+</body>
+</html>
