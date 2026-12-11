@@ -51,6 +51,12 @@ Built-in safeguards:
 
 ## Known limits
 
+- **YouTube on Hostinger shared hosting (tested 2026-12-12):** yt-dlp and ffmpeg run
+  fine there (check `/api/health?debug=1`), but YouTube answers the server's IP with
+  "Failed to extract any player response". The same video works from a home
+  connection. Fixes: a cookies file from a throwaway account (below), a VPS with a
+  cleaner IP, or a proxy.
+
 - YouTube and Instagram often block requests from hosting providers' IP addresses
   ("Sign in to confirm you're not a bot", "login required"). If that happens, export
   cookies from a **throwaway** account in Netscape format and point
