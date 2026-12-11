@@ -1,22 +1,14 @@
 // Run yt-dlp to read a post's formats, then turn them into download options:
 // every available resolution (merged with the best audio), audio only, and the cover image.
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { ytdlp } from './bins.js';
 import { LinkError, isCdnUrl } from './links.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-
-export function ytdlpPath() {
-  if (process.env.YTDLP_PATH) return process.env.YTDLP_PATH;
-  const local = path.join(ROOT, 'bin', process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp');
-  return existsSync(local) ? local : 'yt-dlp';
-}
-
-function run(bin, args, timeout = 90_000) {
+function run(args, timeout = 90_000) {
+  const tool = ytdlp();
+  if (!tool) return Promise.reject(new LinkError('yt-dlp is not available on the server. See README.', 500));
   return new Promise((resolve, reject) => {
-    const p = spawn(bin, args, { windowsHide: true });
+    const p = spawn(tool.cmd, [...tool.pre, ...args], { windowsHide: true });
     let out = '', err = '';
     const t = setTimeout(() => { p.kill('SIGKILL'); reject(new LinkError('The lookup took too long. Try again.', 504)); }, timeout);
     p.stdout.on('data', d => { out += d; });
@@ -41,7 +33,7 @@ export async function extract(link) {
   if (cookies) args.push('--cookies', cookies);
   if (link.platform === 'youtube') args.push('--no-playlist');
   args.push(link.url);
-  const info = JSON.parse(await run(ytdlpPath(), args));
+  const info = JSON.parse(await run(args));
   return buildResult(info, link);
 }
 

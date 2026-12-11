@@ -1,19 +1,10 @@
 // Chunked downloading from the CDN, and on-the-fly merging of video + audio with ffmpeg.
 import { spawn } from 'node:child_process';
-import { createRequire } from 'node:module';
 import { Readable } from 'node:stream';
+import { ffmpeg } from './bins.js';
 import { isCdnUrl } from './links.js';
 
 export const CHUNK = Number(process.env.CHUNK_MB || 8) * 1024 * 1024;
-
-// Loaded synchronously: hosts like Hostinger start the app with require(), which
-// cannot load ES modules that use top-level await.
-let ffmpegStatic = null;
-try { ffmpegStatic = createRequire(import.meta.url)('ffmpeg-static'); } catch { /* optional */ }
-
-export function ffmpegPath() {
-  return process.env.FFMPEG_PATH || ffmpegStatic || 'ffmpeg';
-}
 
 async function fetchRange(url, headers, start, end, signal) {
   if (!isCdnUrl(url)) throw new Error('blocked host');
@@ -89,12 +80,15 @@ export async function sendDirect(req, res, src, { filename, disposition, type })
 
 /** Merge a video-only and an audio-only stream into one MP4 while it downloads. */
 export async function sendMerged(req, res, plan, { filename, disposition, estimate }) {
+  if (!ffmpeg()) throw new Error('ffmpeg is not available');
   const ac = new AbortController();
   const [v, a] = await Promise.all([
     openChunked(plan.video.url, plan.video.headers, { signal: ac.signal }),
     openChunked(plan.audio.url, plan.audio.headers, { signal: ac.signal }),
   ]);
-  const ff = spawn(ffmpegPath(), [
+  const bin = ffmpeg();
+  if (!bin) throw new Error('ffmpeg is not available');
+  const ff = spawn(bin, [
     '-hide_banner', '-loglevel', 'error',
     '-i', 'pipe:3', '-i', 'pipe:4',
     '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy',

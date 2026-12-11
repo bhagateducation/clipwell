@@ -5,6 +5,7 @@ import express from 'express';
 import { LinkError, parseLink } from './links.js';
 import { extract as realExtract, fmtSize } from './extract.js';
 import { sendDirect, sendMerged } from './stream.js';
+import { ffmpeg, toolStatus } from './bins.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -47,7 +48,7 @@ export function createApp({ extract = realExtract, ttl = Number(process.env.CACH
     return `/api/file/${t}`;
   };
 
-  app.get('/api/health', (req, res) => res.json({ ok: true, platforms: Object.keys(enabled).filter(k => enabled[k]) }));
+  app.get('/api/health', (req, res) => res.json({ ok: true, platforms: Object.keys(enabled).filter(k => enabled[k]), tools: toolStatus() }));
 
   app.post('/api/resolve', async (req, res) => {
     if (limited(req)) return res.status(429).json({ error: 'Too many requests. Try again in a minute.' });
@@ -63,6 +64,8 @@ export function createApp({ extract = realExtract, ttl = Number(process.env.CACH
       console.error(e);
       return res.status(500).json({ error: 'Something went wrong. Try again.' });
     }
+    // Without ffmpeg, video+audio tracks can't be merged: offer only single-file options.
+    if (!ffmpeg()) r.options = r.options.filter(o => o.plan.type !== 'merge');
     if (!r.options.length) return res.status(404).json({ error: 'Couldn’t find downloadable media in that link.' });
     const stem = safe(r.title || `${r.author || r.platform}_${r.id}`);
     const body = {
