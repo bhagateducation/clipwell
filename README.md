@@ -70,7 +70,7 @@ Built-in safeguards:
 - YouTube and Instagram often block requests from hosting providers' IP addresses
   ("Sign in to confirm you're not a bot", "login required"). If that happens, export
   cookies from a **throwaway** account in Netscape format and upload them at
-  `/admin` (see "Cookies" below), or point `YTDLP_COOKIES_YOUTUBE` /
+  `/admin` (see "Cookies" above), or point `YTDLP_COOKIES_YOUTUBE` /
   `YTDLP_COOKIES_INSTAGRAM` at the file. Never commit cookie files.
 - Instagram photo-only posts aren't supported by yt-dlp.
 - Keep yt-dlp current: reinstall, or rerun `node scripts/get-ytdlp.mjs`, when sites change.
