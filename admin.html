@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <title>Clipwell admin · Cookies</title>
 <style>
 :root{color-scheme:light dark;
@@ -50,6 +52,26 @@ code{font:13px ui-monospace,Consolas,monospace;background:var(--soft);padding:1p
  code{font-size:11px}
  summary{font-size:12px}
 }
+/* Soft theme */
+:root{color-scheme:light;--bg:#f7f7fb;--ink:#141631;--soft:#eef2ff;--red:#2563eb;--redt:#2563eb;--ok:#15803d;--mut:#5d6079;--line:#e8e8f1;--card:#fff;--card2:#fff;
+--pill:0 1px 2px rgba(20,22,49,.06),0 6px 16px -6px rgba(20,22,49,.14);--glow:0 30px 60px -30px rgba(124,58,237,.3),0 10px 24px -16px rgba(20,22,49,.16);
+--gb:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#c7d7fe,#e9d5ff 55%,#fbcfe8) border-box}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg)}
+button,input,textarea{font-family:Poppins,system-ui,sans-serif}
+h1,h2{font-family:Poppins,system-ui,sans-serif;font-weight:600}
+h1{text-align:center}main>p.mut{text-align:center}
+a{color:#2563eb}
+.card{border:1px solid transparent;background:var(--gb);border-radius:24px;box-shadow:var(--glow)}
+input[type=password],textarea{background:#fff;border:1px solid var(--line);border-radius:14px}
+input[type=password]:focus,textarea:focus{outline:none;border-color:#a5b8fd;box-shadow:0 0 0 3px #e0e7ff}
+button{background:linear-gradient(135deg,#4f8cff,#1d4ed8);color:#fff;border:0;border-radius:999px;box-shadow:0 10px 20px -10px rgba(37,99,235,.7);transition:transform .18s,box-shadow .18s}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--pill)}
+@media(hover:hover){button:not(:disabled):hover{transform:translateY(-2px)}}
+.pill{background:#f1f2f7;color:var(--mut);border-radius:999px}
+.pill.on{background:linear-gradient(135deg,#34d399,#15803d);color:#fff}
+.msg.err{color:#be123c}.msg.ok{color:#15803d}
+code{background:#eef2ff;color:#3730a3;border-radius:6px}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
 </style>
 </head>
 <body>

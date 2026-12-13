@@ -8,7 +8,7 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&
 <title>Clipwell video downloader</title>
 <meta name="claude:search" content="A video downloader web tool called Clipwell for Instagram and YouTube. Paste a reel, post, story, YouTube video or Shorts link and see every available quality up to 4K with estimated file sizes, then save one, with recent links, formats and FAQ. Bold tomato-red hero with a phone-frame preview, similar to common video saver sites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#110d0c);--ink:light-dark(#16110f,#f6eeeb);--soft:light-dark(#fff3ef,#1d1412);
@@ -291,6 +291,149 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
 }
 @media(max-width:360px){.types,.feats{grid-template-columns:minmax(0,1fr)}.trust span:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+/* ==== Soft theme: white pills, gradient round icons, soft glow cards ==== */
+:root,:root[data-theme]{color-scheme:light;
+--bg:#f7f7fb;--ink:#141631;--soft:#f3f1fb;--mut:#5d6079;--line:#e8e8f1;--card:#fff;--card2:#fff;
+--red:#2563eb;--red2:#1d4ed8;--redt:#2563eb;--deep:#141631;--sun:#f59e0b;
+--g-blue:linear-gradient(135deg,#4f8cff,#1d4ed8);--g-green:linear-gradient(135deg,#34d399,#15803d);
+--g-indigo:linear-gradient(135deg,#8b8cff,#4f46e5);--g-orange:linear-gradient(135deg,#fb923c,#ea580c);
+--g-purple:linear-gradient(135deg,#c084fc,#9333ea);--g-pink:linear-gradient(135deg,#f472b6,#db2777);
+--g-teal:linear-gradient(135deg,#2dd4bf,#0f766e);--g-amber:linear-gradient(135deg,#fbbf24,#d97706);
+--pill:0 1px 2px rgba(20,22,49,.06),0 6px 16px -6px rgba(20,22,49,.14);
+--pillu:0 2px 4px rgba(20,22,49,.06),0 14px 28px -10px rgba(20,22,49,.22);
+--glow:0 40px 80px -30px rgba(124,58,237,.35),0 12px 30px -18px rgba(20,22,49,.18);
+--gb:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#c7d7fe,#e9d5ff 55%,#fbcfe8) border-box}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea,.btn,.lnk,.tabs button,.rlist button{font-family:Poppins,system-ui,sans-serif}
+h1,h2,h3,.logo,.ttl,.step .n{font-family:Poppins,system-ui,sans-serif;font-weight:600}
+h1{font-weight:700;letter-spacing:-.02em}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+/* gradient round icon, used everywhere */
+.gi,.type .ic,.feat .ic,.ft,.step .n,.respect .ic{display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--g-blue);box-shadow:inset 0 -2px 4px rgba(0,0,0,.15),0 6px 14px -6px rgba(37,99,235,.55)}
+/* pressable pills: lift and the shadow grows */
+.btn,.tabs button,.type,.rlist button,.opt,.step,.feat,nav a.pill{transition:transform .18s,box-shadow .18s}
+@media(hover:hover){.tabs button:hover,.type:hover,.rlist button:hover,.opt:hover,.btn:hover,nav a.pill:hover{transform:translateY(-2px);box-shadow:var(--pillu)}}
+.btn:active,.tabs button:active,.type:active,.rlist button:active{transform:translateY(0);box-shadow:var(--pill)}
+/* nav */
+nav{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
+nav.up{box-shadow:0 8px 24px -16px rgba(20,22,49,.25)}
+nav a.lk:hover{background:var(--soft)}
+nav a.pill{background:var(--g-blue);color:#fff;border:0;border-radius:999px;box-shadow:0 8px 18px -8px rgba(37,99,235,.6)}
+/* hero: light, faint grid */
+.hero{color:var(--ink);background:
+ linear-gradient(rgba(99,102,241,.06) 1px,transparent 1px) 0 0/32px 32px,
+ linear-gradient(90deg,rgba(99,102,241,.06) 1px,transparent 1px) 0 0/32px 32px,
+ linear-gradient(180deg,#fbf9ff,#f7f7fb)}
+.hero::before{background:radial-gradient(circle,rgba(167,139,250,.28),transparent 65%);width:560px;height:560px;right:-160px;top:-160px}
+.hero::after{background:radial-gradient(circle,rgba(244,114,182,.16),transparent 65%)}
+.kick{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:var(--pill)}
+.kick b{background:var(--g-green);color:#fff;border-radius:999px}
+.lead{color:var(--mut)}
+.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:var(--pill);padding-left:6px}
+.tabs button svg.i{width:30px;height:30px;padding:7px;border-radius:50%;color:#fff;background:var(--g-indigo);stroke-width:2.2}
+.tabs button[data-k=youtube] svg.i{background:var(--g-pink)}
+.tabs button:hover{background:#fff}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#a5b8fd;box-shadow:0 0 0 3px #e0e7ff,var(--pill)}
+form{border:1px solid transparent;background:var(--gb);border-radius:26px;box-shadow:var(--glow);color:var(--ink)}
+form:focus-within{box-shadow:0 0 0 4px #e0e7ff,var(--glow)}
+.field{color:#8a8ca3}input{color:var(--ink)}input::placeholder{color:#8a8ca3}
+.chip{background:#eef2ff;color:#3730a3;border-radius:999px}
+.x{background:#f1f2f7;color:var(--mut);border-radius:50%}
+.btn{border-radius:999px}
+.go{background:var(--g-blue);color:#fff;box-shadow:0 10px 22px -10px rgba(37,99,235,.7)}.go:hover{background:var(--g-blue)}
+.paste{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--pill)}.paste:hover{background:#fff}
+.msg{color:var(--ink)}
+.msg.err{background:#fff1f2;color:#9f1239;border:1px solid #fecdd3;border-radius:14px}
+.trust{color:var(--mut)}.trust svg{color:#4f46e5}
+.note{color:var(--mut)}
+/* result card */
+.float{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:var(--pillu)}
+.float small{color:var(--mut)}.f1 svg{color:#16a34a}.f2 svg{color:#2563eb}
+.dev{background:none;padding:0;box-shadow:none;border-radius:28px}
+.scr{border:1px solid transparent;background:var(--gb);border-radius:28px;box-shadow:var(--glow);overflow:hidden}
+.notch{display:none}
+.media{margin:10px 10px 0;border-radius:20px;overflow:hidden}
+.tag,.dur{background:rgba(20,22,49,.7);backdrop-filter:blur(6px);border-radius:999px}
+.av{background:var(--g-pink)}.av.yt{background:var(--g-orange)}.av i{border-color:#fff}
+.opt{background:#fff;border:1px solid #eef0f6;border-radius:999px;box-shadow:var(--pill);padding:6px 6px 6px 6px}
+.ft{width:40px;height:40px;background:var(--g-blue)}
+.ft.a{background:var(--g-orange);box-shadow:inset 0 -2px 4px rgba(0,0,0,.15),0 6px 14px -6px rgba(234,88,12,.55)}
+.ft.p{background:var(--g-pink);box-shadow:inset 0 -2px 4px rgba(0,0,0,.15),0 6px 14px -6px rgba(219,39,119,.55)}
+.opt b{color:var(--ink);font-weight:600}
+.opt .btn{background:var(--g-blue);color:#fff;border-radius:999px;box-shadow:0 8px 16px -8px rgba(37,99,235,.7)}
+.opt .btn.alt{background:#eef2ff;color:#1d4ed8;box-shadow:none}
+.opt .btn.ok{background:var(--g-green);color:#fff}
+.q{background:#eef2ff;color:#3730a3;border-radius:999px;padding:1px 8px}
+.q.k4{background:var(--g-pink);color:#fff}.q.best{background:var(--g-green);color:#fff}
+.grp{color:var(--mut)}
+.bar{background:#eef2ff;border-radius:99px}.bar i{background:var(--g-blue)}
+.lnk{color:#2563eb}
+.sk .media::after,.sk .who::after,.sk .cap::after,.sk .opt::after{background:linear-gradient(90deg,#f3f4f8 0,#e9e9f3 50%,#f3f4f8 100%);background-size:200% 100%;animation:sh 1.1s linear infinite}
+/* recent */
+.recent{background:#fff;color:var(--ink);border-block:1px solid var(--line)}
+.rlist button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:var(--pill)}
+.rlist button svg.i{color:#db2777}
+.rlist em{color:#4f46e5;background:#eef2ff;padding:0 8px;border-radius:999px;white-space:nowrap;flex:none}
+.recent .empty{color:var(--mut)}#rclear{color:#2563eb!important}
+/* formats: white pills with gradient icons, like the reference list */
+.type{background:#fff;border:1px solid #eef0f6;border-radius:999px;box-shadow:var(--pill);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;padding:10px 22px 10px 10px}
+.type .ic{width:50px;height:50px;margin:0;grid-row:span 2}
+.type .ic svg{width:22px;height:22px}
+.type h3{margin:0}
+.type p{color:var(--mut)}
+.type:hover{border-color:#e0e3f0}
+.type:nth-child(6n+2) .ic,.feat:nth-child(6n+2) .ic,.step:nth-child(3n+2) .n{background:var(--g-green)}
+.type:nth-child(6n+3) .ic,.feat:nth-child(6n+3) .ic,.step:nth-child(3n) .n{background:var(--g-purple)}
+.type:nth-child(6n+4) .ic,.feat:nth-child(6n+4) .ic{background:var(--g-orange)}
+.type:nth-child(6n+5) .ic,.feat:nth-child(6n+5) .ic{background:var(--g-pink)}
+.type:nth-child(6n) .ic,.feat:nth-child(6n) .ic{background:var(--g-teal)}
+/* steps, features, faq */
+.soft{background:var(--bg)}
+.step{background:var(--gb);border:1px solid transparent;border-radius:24px;box-shadow:var(--pill)}
+.step .n{border-radius:50%}
+.mini{background:#fafaff;border:1px dashed #dfe2f0;border-radius:18px}
+.feats{background:none;border:0;gap:14px;overflow:visible}
+.feat{background:#fff;border:1px solid #eef0f6;border-radius:22px;box-shadow:var(--pill)}
+.feat .ic{width:46px;height:46px}.feat .ic svg{width:22px;height:22px}
+.type p,.step p,.feat p,.head p,details p{color:var(--mut)}
+details{background:#fff;border:1px solid #eef0f6;border-radius:18px;box-shadow:var(--pill);padding:0 18px;margin-bottom:10px}
+summary::after{content:"+";color:#fff;background:var(--g-blue);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font:600 16px/1 Poppins,sans-serif;flex:none}
+/* creators + footer */
+.dark{background:var(--bg);color:var(--ink)}
+.respect{background:var(--gb);border:1px solid transparent;border-radius:28px;box-shadow:var(--glow);padding:24px}
+.respect .ic{background:var(--g-pink);border-radius:50%}
+.respect p{color:var(--mut)}
+footer{background:#fff;color:var(--mut);border-top:1px solid var(--line)}
+footer .logo{color:var(--ink)}footer a:hover{color:#2563eb}
+.toast{background:#141631;color:#fff;border-radius:999px;box-shadow:var(--pillu)}
+@media(max-width:860px){.float{display:none}}
+@media(max-width:640px){
+ form{border-radius:20px}
+ .tabs button{padding-left:4px}
+ .tabs button svg.i{width:26px;height:26px;padding:6px}
+ .scr{border-radius:22px}.media{margin:8px 8px 0;border-radius:16px}
+ .opt{padding:5px}.ft{width:32px;height:32px}.ft svg.i{width:15px;height:15px}
+ .grp{text-transform:none;letter-spacing:0}
+ .type{border-radius:999px;padding:6px 14px 6px 6px;gap:0 10px}
+ .type .ic{width:36px;height:36px}.type .ic svg{width:17px;height:17px}
+ .step{border-radius:18px}.step .n{width:30px;height:30px}
+ .feats{gap:8px}.feat{border-radius:16px}.feat .ic{width:32px;height:32px;margin-bottom:6px}.feat .ic svg{width:16px;height:16px}
+ details{padding:0 12px;border-radius:14px;margin-bottom:8px}
+ summary::after{width:20px;height:20px;font-size:14px}
+ .respect{padding:14px;border-radius:20px}
+ .respect .ic{width:36px;height:36px}
+ /* centred headings on mobile */
+ .hgrid>div:first-child{text-align:center}
+ .kick{margin-inline:auto}
+ .lead{margin-inline:auto}
+ .trust{justify-content:center}
+ .msg{justify-content:center;text-align:center}
+ .head{align-items:center;text-align:center}
+ .head p{margin-inline:auto}
+ #faq h2{text-align:center}
+}
+@media(max-width:400px){.types{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.btn,.tabs button,.type,.rlist button,.opt,.step,.feat{transition:none}}
 </style>
 </head>
 <body>
@@ -317,7 +460,7 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
 
 <nav id="nav">
  <div class="wrap">
-  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#fff"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#ff4a2b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
+  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="url(#lgo)"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
   <a class="lk" href="#types">Formats</a><a class="lk" href="#how">How it works</a><a class="lk" href="#faq">FAQ</a>
   <a class="pill" href="#top">Download</a>
  </div>
@@ -378,7 +521,7 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
      </div>
      <div class="body">
       <p class="ttl" id="ttl" hidden></p>
-      <div class="who"><span class="av" id="av"><i></i></span><div><b id="handle">@coastline.daily</b><span id="kind">1080 × 1920 · 3 options</span></div></div>
+      <div class="who"><span class="av" id="av"><i></i></span><div><b id="handle">@coastline.daily</b><span id="kind">1080 × 1920, 3 options</span></div></div>
       <p class="cap" id="cap">Golden hour at the pier, shot on a phone, no filter.</p>
       <div id="opts"></div>
       <div class="foot"><span id="sample">Sample result</span><button type="button" class="lnk" id="copycap">Copy text</button></div>
@@ -529,7 +672,7 @@ const row=(o,i,best,real)=>{
  const tags=(best?'<span class="q best">Best</span>':'')+(badge?`<span class="q ${/K$/.test(badge)?'k4':''}">${badge}</span>`:'');
  const bits=[o.fps>30?o.fps+' fps':'',o.kind==='audio'&&o.abr?o.abr+' kbps':'',(o.ext||'').toUpperCase(),o.sizeText?(o.merged?'~':'')+o.sizeText:''].filter(Boolean);
  const act=real?`<a class="btn ${best?'':'alt'}" href="${esc(o.file)}" data-i="${i}">Save</a>`:`<button type="button" class="btn ${best?'':'alt'}" data-i="${i}">Save</button>`;
- return `<div class="opt"><span class="${ftc(o.kind)}">${ic(icon(o.kind))}</span><div class="t"><b>${esc(name)}${tags}</b>${bits.map(b=>`<span>${esc(b)}</span>`).join(' · ')}<div class="bar" id="b${i}"><i></i></div></div>${act}</div>`;
+ return `<div class="opt"><span class="${ftc(o.kind)}">${ic(icon(o.kind))}</span><div class="t"><b>${esc(name)}${tags}</b>${bits.map(b=>`<span>${esc(b)}</span>`).join(', ')}<div class="bar" id="b${i}"><i></i></div></div>${act}</div>`;
 };
 
 const show=(j,real=false)=>{
@@ -543,7 +686,7 @@ const show=(j,real=false)=>{
  $('#av').classList.toggle('yt',yt);
  $('#handle').textContent=j.author?(yt?j.author:'@'+j.author):(yt?'YouTube':'Instagram post');
  const vids=j.options.filter(o=>o.kind==='video');
- $('#kind').textContent=[j.width&&j.height?`${j.width} × ${j.height}`:'',vids.length?vids.length+(vids.length>1?' video qualities':' video quality'):''].filter(Boolean).join(' · ');
+ $('#kind').textContent=[j.width&&j.height?`${j.width} × ${j.height}`:'',vids.length?vids.length+(vids.length>1?' video qualities':' video quality'):''].filter(Boolean).join(', ');
  $('#cap').textContent=j.caption||'';$('#cap').hidden=!j.caption;
  $('#sample').textContent=real?'~ sizes are estimates':'Sample result';
  const groups=[['video','Video'],['audio','Audio'],['image','Image']];

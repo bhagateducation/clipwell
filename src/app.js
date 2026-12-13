@@ -41,7 +41,11 @@ export function createApp({ extract = realExtract, adminToken, pageSecret, ttl =
   const safe = s => String(s || 'clipwell').normalize('NFKD').replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'clipwell';
   const asciiName = (name) => {
     const dot = name.lastIndexOf('.');
-    return dot > 0 ? `${safe(name.slice(0, dot))}.${safe(name.slice(dot + 1))}` : safe(name);
+    if (dot <= 0) return safe(name);
+    // Keep a quality suffix such as _1080p or _audio when the title is cut short.
+    const stem = name.slice(0, dot), m = /_(\d+p|audio|cover)$/.exec(stem);
+    const base = m ? `${safe(stem.slice(0, m.index)).slice(0, 60)}_${m[1]}` : safe(stem);
+    return `${base}.${safe(name.slice(dot + 1))}`;
   };
   const disposition = (kind) => (name) => `${kind}; filename="${asciiName(name)}"; filename*=UTF-8''${encodeURIComponent(name)}`;
   const register = (option, filename) => {
