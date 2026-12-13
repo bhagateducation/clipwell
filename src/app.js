@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { LinkError, parseLink } from './links.js';
 import { extract as realExtract, fmtSize } from './extract.js';
-import { sendDirect, sendMerged } from './stream.js';
+import { sendDirect, sendHls, sendMerged } from './stream.js';
 import { ffmpeg, toolStatus } from './bins.js';
 import { PLATFORMS, cookieInfo, deleteCookies, saveCookies, sharedSecret } from './cookies.js';
 
@@ -103,7 +103,7 @@ export function createApp({ extract = realExtract, adminToken, pageSecret, ttl =
       return res.status(500).json({ error: 'Something went wrong. Try again.' });
     }
     // Without ffmpeg, video+audio tracks can't be merged: offer only single-file options.
-    if (!ffmpeg()) r.options = r.options.filter(o => o.plan.type !== 'merge');
+    if (!ffmpeg()) r.options = r.options.filter(o => o.plan.type !== 'merge' && o.plan.type !== 'hls');
     if (!r.options.length) return res.status(404).json({ error: 'Couldn’t find downloadable media in that link.' });
     const stem = safe(r.title || `${r.author || r.platform}_${r.id}`);
     const body = {
@@ -115,7 +115,7 @@ export function createApp({ extract = realExtract, adminToken, pageSecret, ttl =
         return {
           label: o.label, kind: o.kind, ext: o.ext, size: o.size || null, sizeText: fmtSize(o.size),
           fps: o.fps || null, height: o.height || null, codec: o.codec || null, abr: o.abr || null,
-          merged: o.plan.type === 'merge',
+          merged: o.plan.type === 'merge' || o.plan.type === 'hls',
           file: register(o, `${stem}${res ? '_' + res : o.kind === 'audio' ? '_audio' : o.kind === 'image' ? '_cover' : ''}.${o.ext}`),
         };
       }),
@@ -130,7 +130,8 @@ export function createApp({ extract = realExtract, adminToken, pageSecret, ttl =
     const disp = disposition(req.query.inline ? 'inline' : 'attachment');
     const { option, filename } = f;
     try {
-      if (option.plan.type === 'merge') await sendMerged(req, res, option.plan, { filename, disposition: disp, estimate: option.size });
+      if (option.plan.type === 'hls') sendHls(req, res, option.plan, { filename, disposition: disp, estimate: option.size });
+      else if (option.plan.type === 'merge') await sendMerged(req, res, option.plan, { filename, disposition: disp, estimate: option.size });
       else await sendDirect(req, res, option.plan, { filename, disposition: disp, type: option.kind === 'image' ? 'image/jpeg' : null });
     } catch (e) {
       console.error('download failed:', e.message);

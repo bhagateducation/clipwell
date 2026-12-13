@@ -121,3 +121,22 @@ test('API rate-limits per client', async () => {
     assert.deepEqual(codes, [422, 422, 429]);
   });
 });
+
+test('YouTube with only HLS above 360p: HLS fills the missing heights and gives audio', () => {
+  const cdn = 'https://rr1---sn-x.googlevideo.com/videoplayback?id=1';
+  const m3u8 = 'https://manifest.googlevideo.com/api/manifest/hls_playlist/id/1/file/index.m3u8';
+  const info = {
+    id: 'aqz-KE-bpKQ', title: 'T', duration: 100, extractor_key: 'Youtube', webpage_url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+    formats: [
+      { format_id: '18', protocol: 'https', url: cdn, ext: 'mp4', vcodec: 'avc1', acodec: 'mp4a.40.2', width: 640, height: 360, tbr: 500 },
+      { format_id: '93', protocol: 'm3u8_native', url: m3u8, ext: 'mp4', vcodec: 'avc1', acodec: 'mp4a.40.2', width: 640, height: 360, tbr: 800 },
+      { format_id: '300', protocol: 'm3u8_native', url: m3u8, ext: 'mp4', vcodec: 'avc1', acodec: 'mp4a.40.2', width: 1280, height: 720, tbr: 3800, fps: 60 },
+    ],
+  };
+  const r = buildResult(info, parseLink('https://youtu.be/aqz-KE-bpKQ'));
+  const v = r.options.filter(o => o.kind === 'video');
+  assert.deepEqual(v.map(o => [o.height, o.plan.type]), [[720, 'hls'], [360, 'direct']]);
+  const a = r.options.find(o => o.kind === 'audio');
+  assert.equal(a.plan.type, 'hls');
+  assert.equal(a.plan.audioOnly, true);
+});

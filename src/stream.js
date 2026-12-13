@@ -141,3 +141,38 @@ export async function sendMerged(req, res, plan, { filename, disposition, estima
   if (estimate) res.setHeader('X-Estimated-Size', String(estimate));
   ff.stdout.pipe(res, { end: false });
 }
+
+// HLS (m3u8): ffmpeg reads the playlist and its segments itself and writes a fragmented MP4,
+// or just the audio as M4A. There is no length up front, so the response cannot be ranged.
+export function sendHls(req, res, plan, { filename, disposition, estimate }) {
+  const bin = ffmpeg();
+  if (!bin) throw new Error('ffmpeg is not available');
+  const h = { ...(plan.headers || {}) };
+  const ua = h['User-Agent'] || h['user-agent'];
+  delete h['User-Agent']; delete h['user-agent'];
+  const extra = Object.entries(h).map(([k, v]) => `${k}: ${v}\r\n`).join('');
+  const ff = spawn(bin, [
+    '-hide_banner', '-loglevel', 'error',
+    '-protocol_whitelist', 'https,tls,tcp,crypto',
+    ...(ua ? ['-user_agent', ua] : []), ...(extra ? ['-headers', extra] : []),
+    '-i', plan.url,
+    ...(plan.audioOnly ? ['-map', '0:a:0', '-vn'] : ['-map', '0:v:0', '-map', '0:a:0?']),
+    '-c', 'copy', '-bsf:a', 'aac_adtstoasc',
+    '-movflags', 'frag_keyframe+empty_moov+default_base_moof',
+    '-f', plan.audioOnly ? 'ipod' : 'mp4', 'pipe:1',
+  ], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+  let err = '';
+  ff.stderr.on('data', d => { err += d; });
+  res.on('close', () => { if (!res.writableEnded) ff.kill('SIGKILL'); });
+  ff.on('error', () => { if (!res.headersSent) res.status(500).json({ error: 'ffmpeg is not available on the server.' }); });
+  ff.on('close', code => {
+    if (code === 0) return res.end();
+    if (!res.destroyed) console.error('hls failed:', `ffmpeg exit ${code}: ${err.slice(-400)}`);
+    res.destroy();
+  });
+  res.setHeader('Content-Type', plan.audioOnly ? 'audio/mp4' : 'video/mp4');
+  res.setHeader('Content-Disposition', disposition(filename));
+  res.setHeader('Accept-Ranges', 'none');
+  if (estimate) res.setHeader('X-Estimated-Size', String(estimate));
+  ff.stdout.pipe(res, { end: false });
+}

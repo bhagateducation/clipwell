@@ -34,7 +34,10 @@ export async function extract(link) {
   const cookies = cookiePath(link.platform);
   if (cookies) args.push('--cookies', cookies);
   // YouTube's player challenges need a JavaScript runtime: use the Node running this server.
-  if (link.platform === 'youtube') args.push('--no-playlist', '--js-runtimes', `node:${process.execPath}`);
+  if (link.platform === 'youtube') args.push('--no-playlist', '--js-runtimes', `node:${process.execPath}`,
+    // With cookies YouTube forces SABR on the web clients, so they return no links. The embedded and
+    // mobile web clients still do (HLS up to 1080p), and yt-dlp merges every client's formats.
+    '--extractor-args', 'youtube:player_client=default,web_embedded,mweb');
   args.push(link.url);
   const info = JSON.parse(await run(args));
   return buildResult(info, link);
@@ -44,6 +47,8 @@ export async function extract(link) {
 const hasV = f => f.vcodec && f.vcodec !== 'none';
 const hasA = f => (f.acodec && f.acodec !== 'none') || (f.acodec == null && hasV(f) && !/dash/i.test(f.format_id || ''));
 const direct = f => /^https?$/.test(f.protocol || 'https') && f.url && isCdnUrl(f.url) && f.ext !== 'mhtml';
+// HLS playlists with video and audio together; ffmpeg turns them into an MP4 while streaming.
+const hls = f => /^m3u8/.test(f.protocol || '') && f.url && isCdnUrl(f.url) && hasV(f) && f.acodec && f.acodec !== 'none';
 const shortSide = f => (f.width && f.height ? Math.min(f.width, f.height) : f.height || 0);
 
 export function sizeOf(f, duration) {
@@ -104,6 +109,26 @@ export function optionsFor(e, prefix = '') {
       out.push({ label, kind: 'video', ext: muxed.ext || 'mp4', size: sizeOf(muxed, dur), fps, height: h, codec: (muxed.vcodec || '').split('.')[0],
         plan: { type: 'direct', ...src(muxed) } });
     }
+  }
+  // Heights that have no direct link but do have an HLS stream (YouTube with cookies).
+  const have = new Set(out.map(o => o.height));
+  const streams = (e.formats || []).filter(hls);
+  const hlsBy = new Map();
+  for (const f of streams) {
+    const h = shortSide(f);
+    if (h && !have.has(h) && (f.tbr || 0) >= (hlsBy.get(h)?.tbr || 0)) hlsBy.set(h, f);
+  }
+  for (const [h, f] of hlsBy) {
+    const q = qualityName(h);
+    out.push({ label: `${prefix}${h}p${q ? ' ' + q : ''}`, kind: 'video', ext: 'mp4', size: sizeOf(f, dur), fps: f.fps, height: h,
+      codec: (f.vcodec || '').split('.')[0], plan: { type: 'hls', ...src(f) } });
+  }
+  out.sort((a, b) => (b.height || 0) - (a.height || 0));
+  if (!audio && !prefix && streams.length) {
+    // No separate audio track: take the sound from the smallest stream with full AAC audio.
+    const f = streams.filter(f => /mp4a\.40\.2/.test(f.acodec)).sort((a, b) => (a.tbr || 0) - (b.tbr || 0))[0] || streams[0];
+    out.push({ label: 'Audio only', kind: 'audio', ext: 'm4a', size: dur ? Math.round(128000 / 8 * dur) : 0, abr: 128,
+      plan: { type: 'hls', audioOnly: true, ...src(f) } });
   }
   if (audio && !prefix) {
     out.push({ label: 'Audio only', kind: 'audio', ext: audio.ext === 'webm' ? 'webm' : 'm4a', size: sizeOf(audio, dur),
