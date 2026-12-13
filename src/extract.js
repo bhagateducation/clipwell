@@ -19,8 +19,13 @@ function run(args, timeout = 90_000) {
   });
 }
 
+// Lines from yt-dlp's verbose log that say why a client gave no formats.
+const WHY = /skipp|sabr|po token|\[jsc\]|\[pot\]|player api|player_client|challenge|missing a url|only images|error|warning/i;
+
 function explain(stderr) {
-  console.error('yt-dlp failed:', stderr.trim().split('\n').slice(-4).join(' | ').slice(0, 800));
+  const lines = stderr.trim().split('\n');
+  const why = lines.filter(l => WHY.test(l) && !/command-line config|--cookies/i.test(l)).slice(-12);
+  console.error('yt-dlp failed:', (why.length ? why : lines.slice(-4)).join(' | ').slice(0, 2500));
   const s = stderr.toLowerCase();
   if (/private|login|log in|sign in|cookies|rate-limit|not a bot/.test(s))
     return new LinkError('The site asked for a login or blocked the server. The post may be private, or the server needs cookies (see README).', 502);
@@ -30,8 +35,20 @@ function explain(stderr) {
 }
 
 export async function extract(link) {
-  const args = ['-J', '--no-warnings', '--no-progress'];
   const cookies = cookiePath(link.platform);
+  try {
+    return await lookup(link, cookies);
+  } catch (e) {
+    // With cookies YouTube can hide every download link (SABR). Try once more without them.
+    if (!cookies || link.platform !== 'youtube' || !/couldn’t read/i.test(e.message)) throw e;
+    console.error('retrying without cookies');
+    return await lookup(link, null);
+  }
+}
+
+async function lookup(link, cookies) {
+  // YouTube runs verbose so a failure logs which clients were skipped and why.
+  const args = ['-J', '--no-progress', link.platform === 'youtube' ? '-v' : '--no-warnings'];
   if (cookies) args.push('--cookies', cookies);
   // YouTube's player challenges need a JavaScript runtime: use the Node running this server.
   if (link.platform === 'youtube') args.push('--no-playlist', '--js-runtimes', `node:${process.execPath}`,
