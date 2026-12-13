@@ -466,6 +466,57 @@ footer .logo{color:var(--ink)}
 }
 @media(max-width:400px){.types{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.btn,.tabs button,.type,.rlist button,.opt,.step,.feat{transition:none}}
+
+/* ==== Results open in a bottom sheet (phone and PC) */
+.hgrid{grid-template-columns:minmax(0,1fr);max-width:780px;margin-inline:auto;text-align:center}
+.hgrid .kick,.hgrid .lead{margin-inline:auto}
+.hgrid .tabs,.hgrid .trust,.hgrid .msg{justify-content:center}
+body.lock{overflow:hidden}
+#stage{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);text-align:left;animation:cwfade .2s ease}
+#stage[hidden]{display:none}
+#stage .float{display:none}
+#stage .dev{width:min(100%,560px);max-height:min(90vh,860px);display:flex;padding:0;background:none;box-shadow:none;border-radius:24px 24px 0 0;animation:cwup .3s cubic-bezier(.2,.8,.2,1)}
+#stage .scr{width:100%;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:24px 24px 0 0;background:#fff;box-shadow:0 -24px 60px -12px rgba(15,23,42,.4)}
+.shead{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px 10px 18px;background:#fff;border-bottom:1px solid #eef0f6}
+.shead::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:#d9dce6}
+.shead b{font-size:15px;font-weight:600;color:var(--ink)}
+.sclose{width:36px;height:36px;flex:none;border-radius:999px;border:0;background:#f1f3f9;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.sclose:hover{background:#e6e9f3}
+#stage .media{aspect-ratio:auto;height:200px;margin:12px 12px 0}
+#stage .media img{object-fit:contain}
+#stage #opts{max-height:none;overflow:visible}
+.proc{margin:2px 0 12px;padding:12px 14px;border-radius:16px;background:#f6f7fb;border:1px solid #eef0f6}
+.proc ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.proc li{display:flex;align-items:center;gap:10px;font-size:13px;color:#9aa0b2}
+.proc li i{width:18px;height:18px;flex:none;border-radius:99px;border:2px solid #d9dce6;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;line-height:1}
+.proc li.on{color:var(--ink);font-weight:500}
+.proc li.on i{border-color:#2563eb;border-right-color:transparent;animation:cwspin .8s linear infinite}
+.proc li.done{color:#15803d}
+.proc li.done i{background:#16a34a;border-color:#16a34a}
+.proc li.done i::after{content:"✓"}
+.proc li.fail{color:#dc2626;font-weight:500}
+.proc li.fail i{background:#dc2626;border-color:#dc2626}
+.proc li.fail i::after{content:"!"}
+.proc li em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;font-size:12px;color:#9aa0b2;font-weight:400}
+.dlp{margin-top:12px;padding-top:12px;border-top:1px dashed #dfe2ec}
+.dlt{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:13px;color:#475069}
+.dlt b{color:var(--ink);font-weight:600}
+.dlt span{font-variant-numeric:tabular-nums}
+.dlp.ok .dlt span{color:#15803d}.dlp.err .dlt span{color:#dc2626}
+.dlp .bar{display:block;height:8px;margin-top:8px}
+.dlp.ok .bar i{background:var(--g-green)}
+.dlp .lnk{margin-top:8px}
+.scr.failed .media,.scr.failed .who,.scr.failed .cap,.scr.failed #opts,.scr.failed .foot,.scr.failed .ttl{display:none}
+.opt .btn.wait{opacity:.45;pointer-events:none}
+@keyframes cwup{from{transform:translateY(48px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes cwfade{from{opacity:0}}
+@keyframes cwspin{to{transform:rotate(360deg)}}
+@media(max-width:640px){
+ #stage .dev{max-height:92vh}
+ #stage .media{height:150px;margin:8px 8px 0}
+ .shead{padding:12px 10px 8px 14px}.shead b{font-size:14px}
+ .proc{padding:10px 12px}.proc li{font-size:12px}.dlt{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -520,13 +571,14 @@ footer .logo{color:var(--ink)}
     <span><svg class="i"><use href="#i-dl"/></svg>Size shown before you save</span>
     <span><svg class="i"><use href="#i-bolt"/></svg>Fast chunked downloads</span>
    </div>
-   <div class="note" id="note">Design demo: results are simulated until a backend is connected.</div>
+   <div class="note" id="note" hidden>Design demo: results are simulated until a backend is connected.</div>
   </div>
 
   <div class="stage" id="stage" hidden>
    <div class="dev">
     <div class="scr" id="out">
      <div class="notch"><i></i></div>
+     <div class="shead"><b id="stitle">Getting your video</b><button type="button" class="sclose" id="sclose" aria-label="Close"><svg class="i" style="width:16px;height:16px"><use href="#i-x"/></svg></button></div>
      <div class="media">
       <svg class="scene" viewBox="0 0 100 105" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient>
@@ -551,6 +603,9 @@ footer .logo{color:var(--ink)}
       <p class="ttl" id="ttl" hidden></p>
       <div class="who"><span class="av" id="av"><i></i></span><div><b id="handle">@coastline.daily</b><span id="kind">1080 × 1920, 3 options</span></div></div>
       <p class="cap" id="cap">Golden hour at the pier, shot on a phone, no filter.</p>
+      <div class="proc" id="proc"><ol id="steps"></ol>
+       <div class="dlp" id="dlp" hidden><div class="dlt"><b id="dlname"></b><span id="dlstat"></span></div><div class="bar"><i id="dlbar"></i></div><button type="button" class="lnk" id="dlcancel">Cancel download</button></div>
+      </div>
       <div id="opts"></div>
       <div class="foot"><span id="sample">Sample result</span><button type="button" class="lnk" id="copycap">Copy text</button></div>
      </div>
@@ -694,7 +749,8 @@ const parse=u=>{
  return null;
 };
 
-let platform='instagram',current=null,live=false;
+// A page served by the Clipwell server carries a token, so it is live without waiting for /api/health.
+let platform='instagram',current=null,live=!!document.querySelector('meta[name=cw-token]');
 const holder={instagram:'Paste an Instagram reel, post or story link',youtube:'Paste a YouTube video or Shorts link'};
 const setPlatform=p=>{platform=p;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===p));$('#url').placeholder=holder[p]};
 
@@ -746,7 +802,63 @@ const summary=j=>{
  const q=top.height?top.height+'p':top.label;
  return 'Found '+v.length+(v.length>1?' qualities':' quality')+', up to '+q+(top.sizeText?' ('+(top.merged?'~':'')+top.sizeText+')':'')+'. Pick one below.';
 };
-const reveal=()=>{const s=$('#stage');const was=s.hidden;s.hidden=false;if(was&&matchMedia('(max-width:860px)').matches)requestAnimationFrame(()=>s.scrollIntoView({behavior:'smooth',block:'start'}))};
+const reveal=()=>{const s=$('#stage');if(s.hidden){s.hidden=false;document.body.classList.add('lock');$('#out').scrollTop=0;$('#sclose').focus({preventScroll:true})}};
+const closeSheet=()=>{if($('#stage').hidden)return;$('#stage').hidden=true;document.body.classList.remove('lock');$('#go').focus({preventScroll:true})};
+$('#sclose').addEventListener('click',closeSheet);
+$('#stage').addEventListener('click',e=>{if(e.target===$('#stage'))closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+// Live steps of the lookup, with a running timer on the one in progress.
+const STEPS=['Checking the link','Reading the post from Instagram','Finding every quality and its file size','Ready to save'];
+let stepAt=0,stepTm=null,stepIdx=-1;
+const steps=(n,fail,last)=>{
+ stepIdx=n;clearInterval(stepTm);
+ $('#steps').innerHTML=STEPS.slice(0,fail?n+1:STEPS.length).map((s,i)=>{const t=i===n&&fail?fail:i===STEPS.length-1&&last?last:s;return `<li class="${i===n&&fail?'fail':i<n?'done':i===n?'on':''}"><i></i><span>${esc(t)}</span>${i===n&&!fail?'<em id="tick"></em>':''}</li>`}).join('');
+ if(n<STEPS.length&&!fail)stepTm=setInterval(()=>{const k=$('#tick');if(k)k.textContent=((performance.now()-stepAt)/1000).toFixed(1)+'s'},100);
+};
+const mb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const dlState=(t,cls)=>{$('#dlstat').textContent=t;$('#dlp').className='dlp'+(cls?' '+cls:'')};
+let dl=null;
+// Download inside the page so the progress can be shown, then hand the file to the browser.
+async function save(o,btn){
+ if(dl){toast('Wait for the current download to finish, or cancel it.');return}
+ const ac=new AbortController();dl=ac;
+ const bar=$('#dlbar');bar.style.width='0';$('#dlp').hidden=false;$('#dlcancel').hidden=false;
+ $('#dlname').textContent='Saving '+o.label+(o.ext?' ('+o.ext.toUpperCase()+')':'');
+ $$('#opts .btn').forEach(b=>b.classList.add('wait'));btn.classList.remove('wait');btn.textContent='Saving…';
+ dlState(o.merged?'Joining video and audio on the server…':'Connecting to Instagram…');
+ $('#dlp').scrollIntoView({block:'nearest',behavior:'smooth'});
+ const t0=performance.now();let got=0;
+ try{
+  const r=await fetch(o.file,{signal:ac.signal});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||'The download failed. Try again.')}
+  if(!r.body){location.href=o.file;dlState('Download started in your browser.','ok');btn.textContent='Started';return}
+  const len=Number(r.headers.get('content-length'))||0,total=len||Number(r.headers.get('x-estimated-size'))||o.size||0;
+  const cd=r.headers.get('content-disposition')||'';
+  const name=decodeURIComponent((cd.match(/filename\*=UTF-8''([^;]+)/i)||[])[1]||'')||(cd.match(/filename="?([^";]+)/i)||[])[1]||('clipwell.'+(o.ext||'mp4'));
+  const reader=r.body.getReader(),parts=[];let last=0;
+  for(;;){
+   const {done,value}=await reader.read();if(done)break;
+   parts.push(value);got+=value.length;
+   const now=performance.now();
+   if(now-last>120){last=now;
+    const pct=total?Math.min(99,got/total*100):null,sp=got/Math.max(.2,(now-t0)/1000);
+    bar.style.width=(pct!=null?pct:Math.min(95,got/1048576*4))+'%';
+    dlState(mb(got)+(total?' of '+(len?'':'~')+mb(total):'')+(pct!=null?' · '+Math.round(pct)+'%':'')+' · '+mb(sp)+'/s');
+   }
+  }
+  bar.style.width='100%';
+  const url=URL.createObjectURL(new Blob(parts,{type:r.headers.get('content-type')||''}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  dlState('Saved '+mb(got)+' in '+((performance.now()-t0)/1000).toFixed(0)+'s, check your Downloads','ok');
+  btn.classList.add('ok');btn.textContent='Saved';toast('Saved: '+name);
+ }catch(e){
+  if(e.name==='AbortError'){dlState('Download cancelled.');bar.style.width='0'}
+  else dlState(e.message||'The download failed. Try again.','err');
+  btn.textContent='Save';
+ }finally{dl=null;$('#dlcancel').hidden=true;$$('#opts .btn').forEach(b=>b.classList.remove('wait'))}
+}
+$('#dlcancel').addEventListener('click',()=>dl&&dl.abort());
 
 const syncField=()=>{
  const v=$('#url').value.trim(),p=parse(v),c=$('#chip');
@@ -764,13 +876,14 @@ const drawRecent=()=>{
 };
 drawRecent();
 const remember=(url,p,label)=>{recent=[{url,platform:p.platform,type:p.type,code:p.code,label:label?String(label).slice(0,40):null},...recent.filter(r=>r.url!==url)].slice(0,8);store.set('cw.recent',recent);drawRecent()};
-$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#url').value=recent[b.dataset.r].url;syncField();$('#f').requestSubmit();scrollTo({top:0})});
+$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#url').value=recent[b.dataset.r].url;syncField();setMsg(ready);scrollTo({top:0})});
 $('#rclear').addEventListener('click',()=>{recent=[];store.set('cw.recent',recent);drawRecent();toast('Recent links cleared')});
 
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{setPlatform(b.dataset.k);$('#url').focus()}));
 $('#tlist').addEventListener('click',e=>{const b=e.target.closest('.type');if(!b)return;setPlatform(b.dataset.p);scrollTo({top:0});$('#url').focus()});
 
-const pasteText=t=>{$('#url').value=t.trim();syncField();if(parse(t))$('#f').requestSubmit()};
+const ready='Link ready. Tap Download to see every quality.';
+const pasteText=t=>{$('#url').value=t.trim();syncField();if(parse(t))setMsg(ready)};
 $('#paste').addEventListener('click',async()=>{
  try{const t=await navigator.clipboard.readText();if(t){pasteText(t);return}}catch(e){}
  $('#url').focus();$('#url').select();setMsg('Press Ctrl+V (or long-press, then Paste) to paste your link.');
@@ -786,13 +899,17 @@ $('#f').addEventListener('submit',e=>{
  if(p&&p.platform==='youtube'){setMsg('This site saves Instagram posts only. Paste an Instagram reel, post or story link.',1);return}
  if(!p){setMsg('That doesn’t look like an Instagram link. Tap Share, then Copy link, and paste it here.',1);return}
  setPlatform(p.platform);
- setMsg('Finding every available quality…');busy(true);
+ if(dl){reveal();toast('A download is still running.');return}
+ setMsg('');busy(true);
  if(!current)show(demo[p.platform]); // gives the loading skeleton its shape
- reveal();
- if(!live){setTimeout(()=>{show(demo[p.platform]);busy(false);setMsg(summary(demo[p.platform]));remember(u,p,demo[p.platform].title||demo[p.platform].author)},900);return}
+ $('#out').classList.remove('failed');$('#dlp').hidden=true;$('#stitle').textContent='Getting your video';
+ stepAt=performance.now();steps(0);reveal();
+ setTimeout(()=>{if(stepIdx===0){stepAt=performance.now();steps(1)}},350);
+ setTimeout(()=>{if(stepIdx===1){stepAt=performance.now();steps(2)}},2600);
+ if(!live){setTimeout(()=>{show(demo[p.platform]);busy(false);steps(STEPS.length,null,summary(demo[p.platform]));$('#stitle').textContent='Choose a quality';setMsg(summary(demo[p.platform]));remember(u,p,demo[p.platform].title||demo[p.platform].author)},900);return}
  resolve(u)
-  .then(j=>{show(j,true);busy(false);setMsg(summary(j));remember(u,p,j.title||j.author)})
-  .catch(err=>{busy(false);setMsg(err.message,1);if(!current?.real){current=null;$('#stage').hidden=true}});
+  .then(j=>{show(j,true);busy(false);steps(STEPS.length,null,summary(j));$('#stitle').textContent='Choose a quality';setMsg(summary(j));remember(u,p,j.title||j.author)})
+  .catch(err=>{busy(false);const n=Math.max(1,stepIdx);steps(n,err.message);$('#stitle').textContent='Couldn’t get this link';$('#out').classList.add('failed');setMsg(err.message,1)});
 });
 
 // The server only answers this site's own pages: each page carries a short-lived token.
@@ -811,8 +928,7 @@ async function resolve(u,retry=true){
 
 $('#opts').addEventListener('click',e=>{
  const a=e.target.closest('a[data-i]');
- if(a){const o=current.options[a.dataset.i];a.classList.add('ok');a.textContent='Started';
-  toast(o.merged?`Merging video and audio as it downloads${o.sizeText?' (about '+o.sizeText+')':''}. Keep this tab open.`:'Download started');return}
+ if(a){e.preventDefault();save(current.options[a.dataset.i],a);return}
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.all&&current?.real){const items=current.options.filter(o=>/^Item /.test(o.label));items.forEach((m,i)=>setTimeout(()=>{const l=document.createElement('a');l.href=m.file;document.body.append(l);l.click();l.remove()},i*800));toast('Saving '+items.length+' files');return}
  const bar=$('#b'+b.dataset.i);if(!bar)return;const fill=bar.firstElementChild;bar.style.display='block';b.disabled=true;let w=0;
@@ -821,7 +937,7 @@ $('#opts').addEventListener('click',e=>{
 
 $('#copycap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(current?.title||current?.caption||'');toast('Copied')}catch(e){toast('Copy isn’t allowed here')}});
 
-fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){live=true;$('#note').hidden=true}}).catch(()=>{});
+if(!live)fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok)live=true;else $('#note').hidden=false}).catch(()=>{$('#note').hidden=false});
 syncField();
 }
 </script>

@@ -28,7 +28,7 @@ function explain(stderr) {
   console.error('yt-dlp failed:', (why.length ? why : lines.slice(-4)).join(' | ').slice(0, 2500));
   const s = stderr.toLowerCase();
   if (/private|login|log in|sign in|cookies|rate-limit|not a bot/.test(s))
-    return new LinkError('The site asked for a login or blocked the server. The post may be private, or the server needs cookies (see README).', 502);
+    return new LinkError('Instagram didn’t share this post. It may be private or deleted, or Instagram is busy. Check the link and try again in a few minutes.', 502);
   if (/no video|there is no video/.test(s)) return new LinkError('This post has no video to save.', 404);
   if (/unavailable|removed|does not exist|not found|404/.test(s)) return new LinkError('That video is unavailable. It may be private or deleted.', 404);
   return new LinkError('Couldn’t read that link. Try again in a moment.', 502);
