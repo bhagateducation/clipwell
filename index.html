@@ -291,6 +291,13 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
 }
 @media(max-width:360px){.types,.feats{grid-template-columns:minmax(0,1fr)}.trust span:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+/* hero before a result: one centred column */
+.hgrid:has(#stage[hidden]){grid-template-columns:minmax(0,1fr);max-width:780px;margin-inline:auto;text-align:center}
+.hgrid:has(#stage[hidden]) .kick,.hgrid:has(#stage[hidden]) .lead{margin-inline:auto}
+.hgrid:has(#stage[hidden]) .tabs,.hgrid:has(#stage[hidden]) .trust,.hgrid:has(#stage[hidden]) .msg{justify-content:center}
+#stage{scroll-margin-top:70px}
+.media.real .scene{display:none}
+.media.real{background:linear-gradient(135deg,#eef2ff,#fce7f3)}
 /* footer */
 .foot2{padding-block:32px 24px}
 .foot2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:start}
@@ -520,7 +527,7 @@ footer .logo{color:var(--ink)}
    <div class="note" id="note">Design demo: results are simulated until a backend is connected.</div>
   </div>
 
-  <div class="stage">
+  <div class="stage" id="stage" hidden>
    <div class="dev">
     <div class="scr" id="out">
      <div class="notch"><i></i></div>
@@ -559,7 +566,7 @@ footer .logo{color:var(--ink)}
  </div>
 </header>
 
-<section class="recent" aria-label="Recent saves">
+<section class="recent" id="recent" aria-label="Recent saves" hidden>
  <div class="wrap">
   <h3><svg class="i" style="vertical-align:-4px;margin-right:6px"><use href="#i-clock"/></svg>Recent links</h3>
   <div class="rlist" id="rlist"></div>
@@ -692,7 +699,7 @@ const parse=u=>{
 
 let platform='instagram',current=null,live=false;
 const holder={instagram:'Paste an Instagram reel, post or story link',youtube:'Paste a YouTube video or Shorts link'};
-const setPlatform=(p,redraw=true)=>{platform=p;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===p));$('#url').placeholder=holder[p];if(redraw&&!current?.real)show(demo[p])};
+const setPlatform=p=>{platform=p;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===p));$('#url').placeholder=holder[p]};
 
 const fmtDur=s=>{if(!s)return'';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 const typeName=j=>j.platform==='youtube'?(j.type==='short'?'Short':'YouTube'):({reel:'Reel',video:'Video',post:'Post',story:'Story',carousel:'Carousel'}[j.type]||'Post');
@@ -711,7 +718,7 @@ const row=(o,i,best,real)=>{
 const show=(j,real=false)=>{
  current={...j,real};
  const yt=j.platform==='youtube',wide=(j.width&&j.height)?j.width>j.height:yt&&j.type!=='short';
- $('.media').classList.toggle('wide',wide);
+ $('.media').classList.toggle('wide',wide);$('.media').classList.toggle('real',real);
  const t=$('#thumb');if(real&&j.thumbnail){t.src=j.thumbnail+'?inline=1';t.hidden=false}else t.hidden=true;
  $('#tag').textContent=typeName(j);
  const d=fmtDur(j.duration);$('#dur').textContent=d;$('#dur').hidden=!d;$('#dots').hidden=j.type!=='carousel';
@@ -735,12 +742,19 @@ const show=(j,real=false)=>{
  $('#fl1').textContent=vids.length+(vids.length>1?' qualities ready':' quality ready');
  $('#fl2').innerHTML=top?`${esc(top.label)}<small>${esc((top.merged?'~':'')+(top.sizeText||'MP4'))}</small>`:'Ready<small>&nbsp;</small>';
 };
-show(demo.instagram);
+// One line that says how many qualities there are and the biggest file, before anyone scrolls.
+const summary=j=>{
+ const v=j.options.filter(o=>o.kind==='video'),top=v[0];
+ if(!top)return j.options.length?'Found it. Pick what to save below.':'Found it.';
+ const q=top.height?top.height+'p':top.label;
+ return 'Found '+v.length+(v.length>1?' qualities':' quality')+', up to '+q+(top.sizeText?' ('+(top.merged?'~':'')+top.sizeText+')':'')+'. Pick one below.';
+};
+const reveal=()=>{const s=$('#stage');const was=s.hidden;s.hidden=false;if(was&&matchMedia('(max-width:860px)').matches)requestAnimationFrame(()=>s.scrollIntoView({behavior:'smooth',block:'start'}))};
 
 const syncField=()=>{
  const v=$('#url').value.trim(),p=parse(v),c=$('#chip');
  $('#clear').hidden=!v;
- if(p){c.textContent=p.type+' detected';c.hidden=false;if(p.platform!==platform)setPlatform(p.platform,false)}else c.hidden=true;
+ if(p){c.textContent=p.type+' detected';c.hidden=false;if(p.platform!==platform)setPlatform(p.platform)}else c.hidden=true;
 };
 const setMsg=(m,err)=>{const el=$('#msg');el.className='msg'+(err?' err':'');el.innerHTML=m?(err?ic('alert'):'')+'<span></span>':'';if(m)el.querySelector('span').textContent=m};
 $('#url').addEventListener('input',()=>{syncField();setMsg('')});
@@ -749,15 +763,15 @@ $('#clear').addEventListener('click',()=>{$('#url').value='';syncField();$('#url
 let recent=store.get('cw.recent',[]);
 const drawRecent=()=>{
  $('#rlist').innerHTML=recent.length?recent.map((r,i)=>`<button type="button" data-r="${i}">${ic(r.platform==='youtube'?'play':r.type==='Story'?'story':'reel')}<span>${esc(r.label||r.code)}</span><em>${esc(r.type)}</em></button>`).join(''):'<span class="empty">Links you look up will show here, on this device only.</span>';
- $('#rclear').hidden=!recent.length;
+ $('#rclear').hidden=!recent.length;$('#recent').hidden=!recent.length;
 };
 drawRecent();
 const remember=(url,p,label)=>{recent=[{url,platform:p.platform,type:p.type,code:p.code,label:label?String(label).slice(0,40):null},...recent.filter(r=>r.url!==url)].slice(0,8);store.set('cw.recent',recent);drawRecent()};
 $('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#url').value=recent[b.dataset.r].url;syncField();$('#f').requestSubmit();scrollTo({top:0})});
 $('#rclear').addEventListener('click',()=>{recent=[];store.set('cw.recent',recent);drawRecent();toast('Recent links cleared')});
 
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{current=null;setPlatform(b.dataset.k);$('#url').focus()}));
-$('#tlist').addEventListener('click',e=>{const b=e.target.closest('.type');if(!b)return;current=null;setPlatform(b.dataset.p);scrollTo({top:0});$('#url').focus()});
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{setPlatform(b.dataset.k);$('#url').focus()}));
+$('#tlist').addEventListener('click',e=>{const b=e.target.closest('.type');if(!b)return;setPlatform(b.dataset.p);scrollTo({top:0});$('#url').focus()});
 
 const pasteText=t=>{$('#url').value=t.trim();syncField();if(parse(t))$('#f').requestSubmit()};
 $('#paste').addEventListener('click',async()=>{
@@ -773,12 +787,14 @@ $('#f').addEventListener('submit',e=>{
  const u=$('#url').value.trim(),p=parse(u);
  if(!u){setMsg('Paste a link first.',1);$('#url').focus();return}
  if(!p){setMsg('That doesn’t look like an Instagram or YouTube video link. Copy it from the share menu and try again.',1);return}
- setPlatform(p.platform,false);
+ setPlatform(p.platform);
  setMsg('Finding every available quality…');busy(true);
- if(!live){setTimeout(()=>{show(demo[p.platform]);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,demo[p.platform].title||demo[p.platform].author)},900);return}
+ if(!current)show(demo[p.platform]); // gives the loading skeleton its shape
+ reveal();
+ if(!live){setTimeout(()=>{show(demo[p.platform]);busy(false);setMsg(summary(demo[p.platform]));remember(u,p,demo[p.platform].title||demo[p.platform].author)},900);return}
  resolve(u)
-  .then(j=>{show(j,true);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,j.title||j.author)})
-  .catch(err=>{busy(false);setMsg(err.message,1)});
+  .then(j=>{show(j,true);busy(false);setMsg(summary(j));remember(u,p,j.title||j.author)})
+  .catch(err=>{busy(false);setMsg(err.message,1);if(!current?.real){current=null;$('#stage').hidden=true}});
 });
 
 // The server only answers this site's own pages: each page carries a short-lived token.
@@ -807,7 +823,7 @@ $('#opts').addEventListener('click',e=>{
 
 $('#copycap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(current?.title||current?.caption||'');toast('Copied')}catch(e){toast('Copy isn’t allowed here')}});
 
-fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){live=true;$('#note').textContent='Connected: '+(j.platforms||[]).map(p=>p==='youtube'?'YouTube':'Instagram').join(' and ')+' downloads are on.'}}).catch(()=>{});
+fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){live=true;$('#note').hidden=true}}).catch(()=>{});
 syncField();
 }
 </script>
