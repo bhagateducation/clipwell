@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -6,11 +7,11 @@ import { LinkError, parseLink } from './links.js';
 import { extract as realExtract, fmtSize } from './extract.js';
 import { sendDirect, sendMerged } from './stream.js';
 import { ffmpeg, toolStatus } from './bins.js';
-import { PLATFORMS, cookieInfo, deleteCookies, saveCookies } from './cookies.js';
+import { PLATFORMS, cookieInfo, deleteCookies, saveCookies, sharedSecret } from './cookies.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-export function createApp({ extract = realExtract, adminToken, ttl = Number(process.env.CACHE_TTL || 1800), rate = Number(process.env.RATE_LIMIT_PER_MIN || 20) } = {}) {
+export function createApp({ extract = realExtract, adminToken, pageSecret, ttl = Number(process.env.CACHE_TTL || 1800), rate = Number(process.env.RATE_LIMIT_PER_MIN || 20) } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -49,9 +50,40 @@ export function createApp({ extract = realExtract, adminToken, ttl = Number(proc
     return `/api/file/${t}`;
   };
 
-  app.get('/api/health', (req, res) => res.json({ ok: true, platforms: Object.keys(enabled).filter(k => enabled[k]), tools: toolStatus(req.query.debug === '1') }));
+  // ---- Private API: only this site's own pages may call /api/resolve. ----
+  // Each served page carries a signed token (valid PAGE_TOKEN_HOURS); browsers on
+  // other sites are also refused by their Sec-Fetch-Site header.
+  let secret = pageSecret || process.env.PAGE_SECRET;
+  if (!secret) { try { secret = sharedSecret(); } catch { secret = crypto.randomBytes(32).toString('hex'); } }
+  const tokenHours = Number(process.env.PAGE_TOKEN_HOURS || 12);
+  const sign = (ts) => crypto.createHmac('sha256', secret).update('cw1.' + ts).digest('base64url').slice(0, 32);
+  const pageToken = () => { const ts = Date.now().toString(36); return `${ts}.${sign(ts)}`; };
+  const tokenOk = (t) => {
+    const [ts, mac] = String(t || '').split('.');
+    if (!ts || !mac || mac.length !== 32) return false;
+    const age = Date.now() - parseInt(ts, 36);
+    if (!(age >= -60_000 && age < tokenHours * 3600_000)) return false;
+    return crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(sign(ts)));
+  };
+  const ownPage = (req, res, next) => {
+    const site = req.get('sec-fetch-site');
+    if (site && site !== 'same-origin') return res.status(403).json({ error: 'This service has no public API.', code: 'origin' });
+    if (!tokenOk(req.get('x-clipwell-token'))) return res.status(403).json({ error: 'This page is out of date. Reload it and try again.', code: 'token' });
+    next();
+  };
+  const isAdmin = (req) => {
+    const want = adminToken ?? process.env.ADMIN_TOKEN ?? '';
+    const got = String(req.get('authorization') || '').replace(/^Bearer\s+/i, '');
+    if (want.length < 16 || !got) return false;
+    return crypto.timingSafeEqual(crypto.createHash('sha256').update(got).digest(), crypto.createHash('sha256').update(want).digest());
+  };
 
-  app.post('/api/resolve', async (req, res) => {
+  app.get('/api/health', (req, res) => {
+    const tools = toolStatus(req.query.debug === '1' && isAdmin(req));
+    res.json({ ok: true, platforms: Object.keys(enabled).filter(k => enabled[k]), tools: { ytdlp: tools.ytdlp !== 'missing', ffmpeg: tools.ffmpeg === 'ok', ...(tools.attempts ? tools : {}) } });
+  });
+
+  app.post('/api/resolve', ownPage, async (req, res) => {
     if (limited(req)) return res.status(429).json({ error: 'Too many requests. Try again in a minute.' });
     let link;
     try { link = parseLink(req.body?.url); } catch (e) { return res.status(e.status || 422).json({ error: e.message }); }
@@ -142,7 +174,12 @@ export function createApp({ extract = realExtract, adminToken, ttl = Number(proc
     res.sendFile(path.join(ROOT, 'admin.html'));
   });
 
-  app.get('/', (req, res) => res.sendFile(path.join(ROOT, 'index.html')));
+  let page;
+  app.get('/', (req, res) => {
+    page ??= fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.send(page.replace('</head>', `<meta name="cw-token" content="${pageToken()}">\n</head>`));
+  });
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
   return app;
 }

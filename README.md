@@ -41,6 +41,10 @@ The server listens on `PORT`, which Hostinger sets for you.
     download. Nothing is re-encoded and nothing is written to disk. The final size
     isn't known in advance, so it's sent as `X-Estimated-Size`.
 - `GET /api/health` lists the platforms that are turned on.
+- **The API is private.** `/api/resolve` only answers this site's own pages: each
+  served page carries a signed token (valid `PAGE_TOKEN_HOURS`, default 12) and
+  requests from other sites' pages are refused. The signing key is created once
+  next to the cookies folder, or set it with `PAGE_SECRET`.
 
 Built-in safeguards:
 - Only instagram.com and youtube.com/youtu.be links are accepted.
@@ -62,7 +66,7 @@ Built-in safeguards:
 ## Known limits
 
 - **YouTube on Hostinger shared hosting (tested 2026-12-12):** yt-dlp and ffmpeg run
-  fine there (check `/api/health?debug=1`), but YouTube answers the server's IP with
+  fine there (check `/api/health?debug=1` with the admin token as `Authorization: Bearer …`), but YouTube answers the server's IP with
   "Failed to extract any player response". The same video works from a home
   connection. Fixes: a cookies file from a throwaway account (below), a VPS with a
   cleaner IP, or a proxy.

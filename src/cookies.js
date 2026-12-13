@@ -1,6 +1,7 @@
 // Cookies files for yt-dlp, one per platform. Uploaded files live outside the app
 // folder (so a redeploy keeps them, and the web server never serves them), mode 600.
 // YTDLP_COOKIES_YOUTUBE / YTDLP_COOKIES_INSTAGRAM, when set, take precedence.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -20,6 +21,15 @@ function cookieDir() {
   throw new Error('No writable folder for cookies. Set COOKIES_DIR.');
 }
 const stored = (p) => path.join(cookieDir(), `${p}.txt`);
+
+/** A random secret kept next to the cookies, so every app process (and restart) shares it. */
+export function sharedSecret() {
+  const f = path.join(path.dirname(cookieDir()), 'page-secret');
+  try { const s = fs.readFileSync(f, 'utf8').trim(); if (s.length >= 32) return s; } catch { /* create */ }
+  const s = crypto.randomBytes(32).toString('hex');
+  try { fs.writeFileSync(f, s, { mode: 0o600, flag: 'wx' }); return s; }
+  catch { return fs.readFileSync(f, 'utf8').trim(); } // another process wrote it first
+}
 
 /** Path to pass to yt-dlp --cookies, or null. */
 export function cookiePath(platform) {

@@ -84,7 +84,22 @@ async function withServer(opts, fn) {
   const base = `http://127.0.0.1:${server.address().port}`;
   try { await fn(base); } finally { server.close(); }
 }
-const post = (base, url) => fetch(base + '/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+const tokenFor = async (base) => ((await (await fetch(base + '/')).text()).match(/name="cw-token" content="([^"]+)"/) || [])[1];
+const post = async (base, url, headers = {}) => fetch(base + '/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Clipwell-Token': await tokenFor(base), ...headers }, body: JSON.stringify({ url }) });
+
+test('resolve is private to the site’s own pages', async () => {
+  await withServer({ pageSecret: 'test-secret', extract: async (link) => buildResult(ytInfo, link) }, async (base) => {
+    const raw = (h) => fetch(base + '/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify({ url: 'https://youtu.be/dQw4w9WgXcQ' }) });
+    assert.equal((await raw({})).status, 403);
+    assert.equal((await raw({ 'X-Clipwell-Token': 'abc.def' })).status, 403);
+    const old = (Date.now() - 13 * 3600_000).toString(36);
+    assert.equal((await raw({ 'X-Clipwell-Token': `${old}.${'x'.repeat(32)}` })).status, 403);
+    assert.equal((await post(base, 'https://youtu.be/dQw4w9WgXcQ', { 'Sec-Fetch-Site': 'cross-site' })).status, 403);
+    assert.equal((await post(base, 'https://youtu.be/dQw4w9WgXcQ', { 'Sec-Fetch-Site': 'same-origin' })).status, 200);
+    const health = await (await fetch(base + '/api/health?debug=1')).json();
+    assert.equal(health.tools.attempts, undefined);
+  });
+});
 
 test('API resolves a link and hides CDN URLs behind tokens', async () => {
   await withServer({ extract: async (link) => buildResult(ytInfo, link) }, async (base) => {

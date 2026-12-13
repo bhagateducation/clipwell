@@ -6,7 +6,7 @@
 <script>/* iOS zooms into inputs under 16px; this stops that (pinch zoom still works on iOS). */
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1';</script>
 <title>Clipwell video downloader</title>
-<meta name="claude:search" content="A video downloader web tool called Clipwell for Instagram and YouTube. Paste a reel, post, story, YouTube video or Shorts link and see every available quality up to 4K with estimated file sizes, then save one, with recent links, formats, FAQ and an API outline. Bold tomato-red hero with a phone-frame preview, similar to common video saver sites.">
+<meta name="claude:search" content="A video downloader web tool called Clipwell for Instagram and YouTube. Paste a reel, post, story, YouTube video or Shorts link and see every available quality up to 4K with estimated file sizes, then save one, with recent links, formats and FAQ. Bold tomato-red hero with a phone-frame preview, similar to common video saver sites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -148,7 +148,8 @@ form:focus-within{box-shadow:0 0 0 3px var(--sun),0 18px 50px #6d150540}
 .feat{background:var(--bg);padding:26px}
 .feat .ic{color:var(--red);margin-bottom:12px}.feat .ic svg{width:30px;height:30px}
 .feat p{margin:0;color:var(--mut)}
-/* faq + api */
+/* faq */
+.faqw{max-width:820px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
@@ -156,14 +157,6 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:400 26px/1 Inter,sans-serif;color:var(--red);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 16px;color:var(--mut)}
-.code{background:var(--deep);border-radius:18px;overflow:hidden}
-.code .bar2{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #ffffff1a}
-.code .bar2 i{width:10px;height:10px;border-radius:50%;background:#ffffff30}
-.code .bar2 span{margin-left:8px;color:#d8c4be;font-size:13px;flex:1}
-.copy{background:#ffffff1a;color:#fff;min-height:36px;font-size:13px;padding:0 12px;border-radius:9px}
-pre{color:#ffe9e3;padding:16px;font-size:13px;line-height:1.55;overflow-x:auto;margin:0}
-pre .k{color:#ffb199}pre .s{color:#ffe08a}pre .m{color:#9fd8ff}
-.api p{color:var(--mut)}
 /* respect + footer */
 .dark{background:var(--deep);color:#fff}
 .respect{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
@@ -278,19 +271,12 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
  .feat{padding:10px}
  .feat .ic{margin-bottom:4px}.feat .ic svg{width:18px;height:18px}
  .feat p{font-size:11px;line-height:1.4}
- /* faq + api */
+ /* faq */
  .two{gap:20px}
  .two h2{margin-bottom:6px!important}
  summary{font-size:13px;padding:10px 0;min-height:40px;gap:10px}
  summary::after{font-size:14px;font-weight:600}
  details p{font-size:12px;margin-bottom:10px}
- .api p{font-size:12px}
- .code{border-radius:12px}
- .code .bar2{padding:6px 8px}
- .code .bar2 i{width:8px;height:8px}
- .code .bar2 span{font-size:11px}
- .copy{min-height:28px;font-size:11px;padding:0 10px}
- pre{font-size:11px;padding:10px;line-height:1.5}
  /* respect + footer */
  .respect{gap:10px;grid-template-columns:auto minmax(0,1fr);align-items:start}
  .respect .ic{width:36px;height:36px;border-radius:10px}
@@ -333,7 +319,7 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
  <div class="wrap">
   <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#fff"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#ff4a2b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
   <a class="lk" href="#types">Formats</a><a class="lk" href="#how">How it works</a><a class="lk" href="#faq">FAQ</a>
-  <a class="pill" href="#api">API</a>
+  <a class="pill" href="#top">Download</a>
  </div>
 </nav>
 
@@ -445,33 +431,10 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
 </section>
 
 <section class="band soft" id="faq">
- <div class="wrap two">
+ <div class="wrap faqw">
   <div>
    <h2 style="margin-bottom:12px">Questions people ask</h2>
    <div id="faqs"></div>
-  </div>
-  <div class="api" id="api">
-   <h2 style="margin-bottom:12px">Wire up the backend</h2>
-   <p>The page calls one endpoint. Your server resolves the link and returns the media files, so the browser never talks to the platform directly.</p>
-   <div class="code">
-    <div class="bar2"><i></i><i></i><i></i><span>api.http</span><button type="button" class="btn copy" id="cp">Copy</button></div>
-<pre id="code"><span class="m">POST</span> /api/resolve
-{ <span class="k">"url"</span>: <span class="s">"https://youtu.be/aqz-KE-bpKQ"</span> }
-
-<span class="m">200 OK</span>
-{
-  <span class="k">"platform"</span>: <span class="s">"youtube"</span>,
-  <span class="k">"title"</span>: <span class="s">"Big Buck Bunny 60fps 4K"</span>,
-  <span class="k">"duration"</span>: 635,
-  <span class="k">"options"</span>: [
-    { <span class="k">"label"</span>: <span class="s">"2160p 4K"</span>, <span class="k">"fps"</span>: 60, <span class="k">"sizeText"</span>: <span class="s">"1.38 GB"</span>, <span class="k">"merged"</span>: true, <span class="k">"file"</span>: <span class="s">"/api/file/a9F…"</span> },
-    { <span class="k">"label"</span>: <span class="s">"1080p Full HD"</span>, <span class="k">"fps"</span>: 60, <span class="k">"sizeText"</span>: <span class="s">"278.9 MB"</span>, <span class="k">"merged"</span>: true, <span class="k">"file"</span>: <span class="s">"/api/file/Lr2…"</span> },
-    { <span class="k">"label"</span>: <span class="s">"Audio only"</span>, <span class="k">"sizeText"</span>: <span class="s">"9.8 MB"</span>, <span class="k">"file"</span>: <span class="s">"/api/file/k0P…"</span> }
-  ]
-}
-
-<span class="m">GET</span> /api/file/{token}   <span class="k"># chunked stream, Range supported, expires in 30 min</span></pre>
-   </div>
   </div>
  </div>
 </section>
@@ -487,7 +450,7 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
 <footer class="band" style="padding-block:28px">
  <div class="wrap">
   <div><div class="logo">Clipwell</div><div>Not affiliated with Instagram or Meta.</div></div>
-  <nav aria-label="Footer"><a href="#types">Formats</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#api">API</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav>
+  <nav aria-label="Footer"><a href="#types">Formats</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav>
  </div>
 </footer>
 
@@ -637,11 +600,24 @@ $('#f').addEventListener('submit',e=>{
  setPlatform(p.platform,false);
  setMsg('Finding every available quality…');busy(true);
  if(!live){setTimeout(()=>{show(demo[p.platform]);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,demo[p.platform].title||demo[p.platform].author)},900);return}
- fetch('/api/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u})})
-  .then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong. Try again.');return j})
+ resolve(u)
   .then(j=>{show(j,true);busy(false);setMsg('Found it. Pick a quality below.');remember(u,p,j.title||j.author)})
   .catch(err=>{busy(false);setMsg(err.message,1)});
 });
+
+// The server only answers this site's own pages: each page carries a short-lived token.
+let pageTok=document.querySelector('meta[name=cw-token]')?.content||'';
+async function resolve(u,retry=true){
+ const r=await fetch('/api/resolve',{method:'POST',headers:{'Content-Type':'application/json','X-Clipwell-Token':pageTok},body:JSON.stringify({url:u})});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===403&&j.code==='token'&&retry){
+  const html=await fetch('/',{cache:'no-store'}).then(x=>x.text()).catch(()=>'');
+  pageTok=(html.match(/name="cw-token" content="([^"]+)"/)||[])[1]||'';
+  return resolve(u,false);
+ }
+ if(!r.ok)throw new Error(j.error||'Something went wrong. Try again.');
+ return j;
+}
 
 $('#opts').addEventListener('click',e=>{
  const a=e.target.closest('a[data-i]');
@@ -654,7 +630,6 @@ $('#opts').addEventListener('click',e=>{
 });
 
 $('#copycap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(current?.title||current?.caption||'');toast('Copied')}catch(e){toast('Copy isn’t allowed here')}});
-$('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#code').textContent);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Select and copy'}});
 
 fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){live=true;$('#note').textContent='Connected: '+(j.platforms||[]).map(p=>p==='youtube'?'YouTube':'Instagram').join(' and ')+' downloads are on.'}}).catch(()=>{});
 syncField();
