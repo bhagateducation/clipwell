@@ -1,7 +1,10 @@
 # Clipwell
 
-A web tool that saves Instagram and YouTube videos from a link. It lists every quality
-the video has, up to 4K or 8K at 60 fps, with an estimated file size for each.
+A web tool that saves Instagram reels, videos and photos from a link. It lists every
+quality the post has, with an estimated file size for each.
+
+YouTube support is in the code but **off by default** (`ENABLE_YOUTUBE=1` turns it on).
+It only works from a server whose IP YouTube accepts; see "Known limits".
 One HTML page (`index.html`) and a small Node.js server (`server.js`, `src/`).
 
 ## Run it
@@ -68,8 +71,11 @@ Built-in safeguards:
 - **YouTube on Hostinger shared hosting (tested 2026-12-12):** yt-dlp and ffmpeg run
   fine there (check `/api/health?debug=1` with the admin token as `Authorization: Bearer …`), but YouTube answers the server's IP with
   "Failed to extract any player response". The same video works from a home
-  connection. Fixes: a cookies file from a throwaway account (below), a VPS with a
-  cleaner IP, or a proxy.
+  connection. Retested 2026-12-13 with a cookies file: the block turns into 403s on
+  the mweb and embedded clients, and SABR-only streaming (no download URLs) on the
+  web clients. A bgutil PO token provider was tried too: it generates tokens, but
+  YouTube still forces SABR, so it does not help. That is why YouTube is off by
+  default. What would work: a home connection or residential proxy; a VPS may.
 
 - YouTube and Instagram often block requests from hosting providers' IP addresses
   ("Sign in to confirm you're not a bot", "login required"). If that happens, export

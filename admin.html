@@ -77,7 +77,7 @@ code{background:#eef2ff;color:#3730a3;border-radius:6px}
 <body>
 <main>
   <h1>Cookies for the server</h1>
-  <p class="mut">YouTube and Instagram sometimes block this server. A cookies file from a signed-in account lets it through. <a href="/">Back to Clipwell</a></p>
+  <p class="mut">Instagram sometimes blocks this server. A cookies file from a signed-in account lets it through. <a href="/">Back to Clipwell</a></p>
 
   <section class="card" id="login">
     <label for="tok">Admin token</label>
@@ -175,7 +175,10 @@ async function load() {
     const j = await api('GET', '/api/admin/cookies');
     sessionStorage.setItem('cw.admin', token);
     $('#login').hidden = true; $('#panel').hidden = false;
-    j.cookies.forEach(render);
+    // Only show the platforms this server has turned on (YouTube is off by default).
+    const on = await fetch('/api/health').then(r => r.json()).then(h => h.platforms || []).catch(() => ['instagram', 'youtube']);
+    document.querySelectorAll('.plat').forEach(s => { s.hidden = !on.includes(s.dataset.p); });
+    j.cookies.filter(c => on.includes(c.platform)).forEach(render);
   } catch (e) { lock(e.message); }
 }
 function lock(why) {

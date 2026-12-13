@@ -11,7 +11,7 @@ import { PLATFORMS, cookieInfo, deleteCookies, saveCookies, sharedSecret } from 
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-export function createApp({ extract = realExtract, adminToken, pageSecret, ttl = Number(process.env.CACHE_TTL || 1800), rate = Number(process.env.RATE_LIMIT_PER_MIN || 20) } = {}) {
+export function createApp({ extract = realExtract, platforms, adminToken, pageSecret, ttl = Number(process.env.CACHE_TTL || 1800), rate = Number(process.env.RATE_LIMIT_PER_MIN || 20) } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -20,9 +20,10 @@ export function createApp({ extract = realExtract, adminToken, pageSecret, ttl =
   const results = new Map();  // link url -> {exp, body}
   const files = new Map();    // token -> {exp, option, filename}
   const hits = new Map();
-  const enabled = {
+  // YouTube is off unless ENABLE_YOUTUBE=1: it blocks shared-hosting IPs (see README).
+  const enabled = platforms || {
     instagram: process.env.ENABLE_INSTAGRAM !== '0',
-    youtube: process.env.ENABLE_YOUTUBE !== '0',
+    youtube: process.env.ENABLE_YOUTUBE === '1',
   };
 
   const sweep = () => {
@@ -92,7 +93,7 @@ export function createApp({ extract = realExtract, adminToken, pageSecret, ttl =
     if (limited(req)) return res.status(429).json({ error: 'Too many requests. Try again in a minute.' });
     let link;
     try { link = parseLink(req.body?.url); } catch (e) { return res.status(e.status || 422).json({ error: e.message }); }
-    if (!enabled[link.platform]) return res.status(403).json({ error: `${link.platform === 'youtube' ? 'YouTube' : 'Instagram'} downloads are turned off on this server.` });
+    if (!enabled[link.platform]) return res.status(403).json({ error: link.platform === 'youtube' ? 'This site saves Instagram posts only. Paste an Instagram link.' : 'Instagram downloads are turned off on this server.' });
     const hit = results.get(link.url);
     if (hit && hit.exp > Date.now()) return res.json(hit.body);
     let r;

@@ -79,7 +79,7 @@ test('parses Range headers', () => {
 });
 
 async function withServer(opts, fn) {
-  const server = createApp(opts).listen(0);
+  const server = createApp({ platforms: { instagram: true, youtube: true }, ...opts }).listen(0);
   await new Promise(r => server.once('listening', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   try { await fn(base); } finally { server.close(); }
@@ -139,4 +139,17 @@ test('YouTube with only HLS above 360p: HLS fills the missing heights and gives 
   const a = r.options.find(o => o.kind === 'audio');
   assert.equal(a.plan.type, 'hls');
   assert.equal(a.plan.audioOnly, true);
+});
+
+test('YouTube is off unless ENABLE_YOUTUBE=1', async () => {
+  const saved = process.env.ENABLE_YOUTUBE;
+  delete process.env.ENABLE_YOUTUBE;
+  try {
+    await withServer({ platforms: undefined, pageSecret: 'test-secret', extract: async () => { throw new Error('must not be called'); } }, async (base) => {
+      const r = await post(base, 'https://youtu.be/dQw4w9WgXcQ');
+      assert.equal(r.status, 403);
+      assert.match((await r.json()).error, /Instagram posts only/);
+      assert.deepEqual((await (await fetch(base + '/api/health')).json()).platforms, ['instagram']);
+    });
+  } finally { if (saved !== undefined) process.env.ENABLE_YOUTUBE = saved; }
 });

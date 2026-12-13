@@ -6,7 +6,7 @@
 <script>/* iOS zooms into inputs under 16px; this stops that (pinch zoom still works on iOS). */
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1';</script>
 <title>Clipwell video downloader</title>
-<meta name="claude:search" content="A video downloader web tool called Clipwell for Instagram and YouTube. Paste a reel, post, story, YouTube video or Shorts link and see every available quality up to 4K with estimated file sizes, then save one, with recent links, formats and FAQ. Bold tomato-red hero with a phone-frame preview, similar to common video saver sites.">
+<meta name="claude:search" content="Clipwell, an Instagram downloader. Paste a reel, post, story or carousel link and see every available quality with its file size, then save the video, the audio or the photo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -502,12 +502,8 @@ footer .logo{color:var(--ink)}
  <div class="wrap hgrid">
   <div>
    <div class="kick"><b>Free</b>No app, no sign-up, works on any phone</div>
-   <h1>Save Instagram and YouTube videos in full quality</h1>
-   <p class="lead">Paste a link to a video you own or have permission to save. Clipwell lists every quality it has, up to 4K, with the file size, so you pick exactly what you download.</p>
-   <div class="tabs" role="group" aria-label="Platform">
-    <button type="button" aria-pressed="true" data-k="instagram"><svg class="i"><use href="#i-reel"/></svg>Instagram</button>
-    <button type="button" aria-pressed="false" data-k="youtube"><svg class="i"><use href="#i-play"/></svg>YouTube</button>
-   </div>
+   <h1>Save Instagram reels, videos and photos in full quality</h1>
+   <p class="lead">Paste a link to a video you own or have permission to save. Clipwell lists every quality it has, with the file size, so you pick exactly what you download.</p>
    <form id="f" novalidate>
     <div class="field">
      <svg class="i"><use href="#i-link"/></svg>
@@ -520,7 +516,7 @@ footer .logo{color:var(--ink)}
    </form>
    <div class="msg" id="msg" role="status" aria-live="polite"></div>
    <div class="trust">
-    <span><svg class="i"><use href="#i-hd"/></svg>Every quality up to 4K</span>
+    <span><svg class="i"><use href="#i-hd"/></svg>Original quality</span>
     <span><svg class="i"><use href="#i-dl"/></svg>Size shown before you save</span>
     <span><svg class="i"><use href="#i-bolt"/></svg>Fast chunked downloads</span>
    </div>
@@ -576,7 +572,7 @@ footer .logo{color:var(--ink)}
 
 <section class="band" id="types">
  <div class="wrap">
-  <div class="head"><h2>Instagram and YouTube, every format</h2><p>Paste any of these and Clipwell detects what it is. Tap a card to switch the link box to that site.</p></div>
+  <div class="head"><h2>Every Instagram format</h2><p>Paste any of these and Clipwell works out what it is.</p></div>
   <div class="types" id="tlist"></div>
  </div>
 </section>
@@ -626,14 +622,14 @@ footer .logo{color:var(--ink)}
  <div class="wrap">
   <div class="fbrand">
    <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lgo2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="url(#lgo2)"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
-   <p>Save Instagram and YouTube videos in the quality you pick.</p>
+   <p>Save Instagram reels, videos and photos in the quality you pick.</p>
   </div>
   <nav aria-label="Footer"><a href="#top">Download</a><a href="#types">Formats</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
   <div class="legal">
-   <details id="terms"><summary>Terms</summary><p>Only save videos you own or have permission to use. Clipwell is provided as is, with no guarantee that a link will work, and it may stop working when Instagram or YouTube change their sites.</p></details>
+   <details id="terms"><summary>Terms</summary><p>Only save videos you own or have permission to use. Clipwell is provided as is, with no guarantee that a link will work, and it may stop working when Instagram changes its site.</p></details>
    <details id="privacy"><summary>Privacy</summary><p>No account and no tracking. A link you paste is kept in the server's memory for up to 30 minutes so repeat lookups are fast, and your IP address for about a minute to limit abuse. Nothing is written to disk. Your recent links are stored only in this browser.</p></details>
   </div>
-  <p class="fine">Not affiliated with Instagram, Meta, YouTube or Google.</p>
+  <p class="fine">Not affiliated with Instagram or Meta.</p>
  </div>
 </footer>
 
@@ -654,15 +650,15 @@ const types=[
  ['instagram','Posts and videos','video','Feed videos in original quality, plus the cover image.'],
  ['instagram','Stories','story','Public stories before they disappear.'],
  ['instagram','Carousels','grid','The best version of every clip in a multi-item post.'],
- ['youtube','YouTube videos','play','Every resolution up to 4K or 8K at 60 fps, merged with the best audio.'],
- ['youtube','Shorts','phone','Vertical Shorts in their full quality.']
+ ['instagram','Photos','photo','Full-size photos from single posts and carousels.'],
+ ['instagram','Audio','music','Just the sound of a reel, as a small M4A file.']
 ];
 $('#tlist').innerHTML=types.map(([p,t,i,d])=>`<button type="button" class="type" data-p="${p}"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${d}</p></button>`).join('');
 
 const feats=[
- ['hd','Maximum quality','Every resolution the source has, up to 4K and 8K at 60 fps, with the best audio track merged in.'],
+ ['hd','Original quality','The highest resolution Instagram has for the post, usually 1080p, with the sound included.'],
  ['dl','Size before you save','Each option shows its file size, so you know what you’re downloading before you tap.'],
- ['bolt','Chunked downloads','Files come down in small ranged chunks. That’s faster on YouTube, and single files can resume if cut off.'],
+ ['bolt','Fast downloads','Files come straight from Instagram’s servers in small chunks, and can resume if cut off.'],
  ['music','Audio only','The best audio track on its own, as a small file.'],
  ['phone','Made for phones','No app to install. Big buttons, and files save straight to your device.'],
  ['lock','No account, no logs','We never ask for your login and don’t keep the links you paste.']
@@ -671,10 +667,11 @@ $('#feats').innerHTML=feats.map(([i,t,d])=>`<div class="feat"><div class="ic">${
 
 const faqs=[
  ['Is it free?','Yes. The tool is free to use with no limit on everyday saves.'],
- ['What is the highest quality I can get?','Whatever the video was uploaded in. YouTube often has 1440p, 4K and sometimes 8K at 60 fps. Instagram serves up to 1080p. Every quality the source has is listed, highest first.'],
- ['Why is the size marked with ~?','High resolutions are stored as separate video and audio tracks that are merged while you download, so the exact size is known only at the end. The estimate is usually within a few percent.'],
- ['Can I resume a download that stopped?','Yes for audio, images and qualities that are a single file. Merged high-resolution videos restart from the beginning.'],
- ['Can I save from a private account?','No. Only public posts and videos can be read, and we never ask for login details.'],
+ ['What is the highest quality I can get?','Whatever Instagram stores for that post, usually 1080p. Every quality it has is listed, highest first.'],
+ ['Why is the size marked with ~?','Some videos are stored as separate video and audio tracks that are joined while you download, so the exact size is known only at the end. The estimate is usually within a few percent.'],
+ ['Can I resume a download that stopped?','Yes for audio, photos and videos that are a single file. Videos joined from two tracks restart from the beginning.'],
+ ['Can I save from a private account?','No. Only public posts can be read, and we never ask for your login details.'],
+ ['Can I save YouTube videos?','No. Clipwell saves Instagram posts only.'],
  ['Where do files go on my phone?','On Android they land in Downloads. On iPhone, Safari saves to the Files app under Downloads.'],
  ['Can I repost what I save?','Only with the creator’s permission, and always credit them.']
 ];
@@ -754,13 +751,13 @@ const reveal=()=>{const s=$('#stage');const was=s.hidden;s.hidden=false;if(was&&
 const syncField=()=>{
  const v=$('#url').value.trim(),p=parse(v),c=$('#chip');
  $('#clear').hidden=!v;
- if(p){c.textContent=p.type+' detected';c.hidden=false;if(p.platform!==platform)setPlatform(p.platform)}else c.hidden=true;
+ if(p&&p.platform==='instagram'){c.textContent=p.type+' detected';c.hidden=false}else c.hidden=true;
 };
 const setMsg=(m,err)=>{const el=$('#msg');el.className='msg'+(err?' err':'');el.innerHTML=m?(err?ic('alert'):'')+'<span></span>':'';if(m)el.querySelector('span').textContent=m};
 $('#url').addEventListener('input',()=>{syncField();setMsg('')});
 $('#clear').addEventListener('click',()=>{$('#url').value='';syncField();$('#url').focus()});
 
-let recent=store.get('cw.recent',[]);
+let recent=store.get('cw.recent',[]).filter(r=>r.platform!=='youtube');
 const drawRecent=()=>{
  $('#rlist').innerHTML=recent.length?recent.map((r,i)=>`<button type="button" data-r="${i}">${ic(r.platform==='youtube'?'play':r.type==='Story'?'story':'reel')}<span>${esc(r.label||r.code)}</span><em>${esc(r.type)}</em></button>`).join(''):'<span class="empty">Links you look up will show here, on this device only.</span>';
  $('#rclear').hidden=!recent.length;$('#recent').hidden=!recent.length;
@@ -786,7 +783,8 @@ $('#f').addEventListener('submit',e=>{
  e.preventDefault();
  const u=$('#url').value.trim(),p=parse(u);
  if(!u){setMsg('Paste a link first.',1);$('#url').focus();return}
- if(!p){setMsg('That doesn’t look like an Instagram or YouTube video link. Copy it from the share menu and try again.',1);return}
+ if(p&&p.platform==='youtube'){setMsg('This site saves Instagram posts only. Paste an Instagram reel, post or story link.',1);return}
+ if(!p){setMsg('That doesn’t look like an Instagram link. Tap Share, then Copy link, and paste it here.',1);return}
  setPlatform(p.platform);
  setMsg('Finding every available quality…');busy(true);
  if(!current)show(demo[p.platform]); // gives the loading skeleton its shape
