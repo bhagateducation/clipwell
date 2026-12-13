@@ -133,7 +133,7 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
     try {
       if (option.plan.type === 'hls') sendHls(req, res, option.plan, { filename, disposition: disp, estimate: option.size });
       else if (option.plan.type === 'merge') await sendMerged(req, res, option.plan, { filename, disposition: disp, estimate: option.size });
-      else await sendDirect(req, res, option.plan, { filename, disposition: disp, type: option.kind === 'image' ? 'image/jpeg' : null });
+      else await sendDirect(req, res, option.plan, { filename, disposition: disp, type: option.kind === 'image' ? 'image/jpeg' : option.kind === 'audio' && option.ext === 'm4a' ? 'audio/mp4' : null });
     } catch (e) {
       console.error('download failed:', e.message);
       if (!res.headersSent) res.status(502).json({ error: 'The file host refused the download. Paste the link again.' });

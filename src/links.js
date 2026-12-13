@@ -20,11 +20,11 @@ export function parseLink(raw) {
   const host = u.hostname.toLowerCase();
 
   if (IG_HOSTS.has(host)) {
-    let m = u.pathname.match(/^\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)\/?$/);
+    let m = u.pathname.match(/^\/(?:([\w.]+)\/)?(p|reels?|tv)\/([\w-]+)\/?$/);
     if (m) {
-      const kind = m[1].startsWith('reel') ? 'reel' : m[1] === 'tv' ? 'video' : 'post';
-      const path = kind === 'reel' ? 'reel' : m[1] === 'tv' ? 'tv' : 'p';
-      return { platform: 'instagram', kind, id: m[2], url: `https://www.instagram.com/${path}/${m[2]}/` };
+      const kind = m[2].startsWith('reel') ? 'reel' : m[2] === 'tv' ? 'video' : 'post';
+      const path = kind === 'reel' ? 'reel' : m[2] === 'tv' ? 'tv' : 'p';
+      return { platform: 'instagram', kind, id: m[3], user: m[1] || null, url: `https://www.instagram.com/${path}/${m[3]}/` };
     }
     m = u.pathname.match(/^\/stories\/([\w.]+)\/(\d+)\/?$/);
     if (m) return { platform: 'instagram', kind: 'story', id: m[2], url: `https://www.instagram.com/stories/${m[1]}/${m[2]}/` };

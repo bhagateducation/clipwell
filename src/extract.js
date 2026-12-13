@@ -57,7 +57,33 @@ async function lookup(link, cookies) {
     '--extractor-args', 'youtube:player_client=default,web_embedded,mweb');
   args.push(link.url);
   const info = JSON.parse(await run(args));
-  return buildResult(info, link);
+  const result = buildResult(info, link);
+  await fillSizes(result.options);
+  return result;
+}
+
+/** Total bytes of a CDN file, from a one-byte range request; 0 if it can't be told quickly. */
+export async function remoteSize(s, timeout = 4000) {
+  if (!s?.url || !isCdnUrl(s.url)) return 0;
+  try {
+    const r = await fetch(s.url, { headers: { ...(s.headers || {}), Range: 'bytes=0-0' }, signal: AbortSignal.timeout(timeout) });
+    r.body?.cancel().catch(() => {});
+    if (!isCdnUrl(r.url)) return 0;
+    const m = /\/(\d+)\s*$/.exec(r.headers.get('content-range') || '');
+    return m ? Number(m[1]) : r.status === 200 ? Number(r.headers.get('content-length')) || 0 : 0;
+  } catch { return 0; }
+}
+
+/** Fill in sizes the site didn't give (Instagram rarely does), all at once. */
+export async function fillSizes(options) {
+  await Promise.all(options.filter(o => !o.size && o.plan).map(async o => {
+    const p = o.plan;
+    if (p.type === 'direct') o.size = await remoteSize(p);
+    else if (p.type === 'merge') {
+      const [v, a] = await Promise.all([remoteSize(p.video), remoteSize(p.audio)]);
+      if (v) o.size = v + a;
+    }
+  }));
 }
 
 // ---------------------------------------------------------------- format selection
@@ -110,7 +136,7 @@ export function optionsFor(e, prefix = '') {
     if (!h) continue;
     (byHeight.get(h) || byHeight.set(h, []).get(h)).push(f);
   }
-  const score = f => (f.tbr || 0) + (/^avc|^h264/.test(f.vcodec || '') ? 1 : 0) + (f.fps || 0) / 100;
+  const score = f => (/^avc|^h264/.test(f.vcodec || '') ? 1e6 : 0) + (f.tbr || 0) + (f.fps || 0) / 100;
   for (const h of [...byHeight.keys()].sort((a, b) => b - a)) {
     const list = byHeight.get(h);
     const muxed = list.filter(hasA).sort((a, b) => score(b) - score(a))[0];
@@ -118,7 +144,9 @@ export function optionsFor(e, prefix = '') {
     const fps = (vonly || muxed).fps;
     const q = qualityName(h);
     const label = `${prefix}${h}p${q ? ' ' + q : ''}`;
-    if (vonly && audio && (!muxed || (vonly.tbr || 0) > (muxed.tbr || 0) * 1.1)) {
+    const avc = f => /^avc|^h264/.test(f.vcodec || '');
+    const better = !muxed || (avc(vonly || {}) && !avc(muxed)) || (avc(vonly || {}) === avc(muxed) && (vonly?.tbr || 0) > (muxed.tbr || 0) * 1.1);
+    if (vonly && audio && better) {
       const size = sizeOf(vonly, dur) + sizeOf(audio, dur);
       out.push({ label, kind: 'video', ext: 'mp4', size, fps, height: h, codec: (vonly.vcodec || '').split('.')[0],
         plan: { type: 'merge', video: src(vonly), audio: src(audio) } });
@@ -159,9 +187,17 @@ export function optionsFor(e, prefix = '') {
 
 function bestThumb(e) {
   const t = (e.thumbnails || []).filter(t => t.url && isCdnUrl(t.url) && !/\.webp/i.test(t.url))
-    .sort((a, b) => (b.preference ?? 0) - (a.preference ?? 0) || (b.width || 0) - (a.width || 0))[0];
+    .sort((a, b) => {
+      const pref = (b.preference ?? 0) - (a.preference ?? 0), area = t => (t.width || 0) * (t.height || t.width || 0);
+      return a.width && b.width ? area(b) - area(a) || pref : pref || (b.width || 0) - (a.width || 0);
+    })[0];
   if (t) return t.url;
   return e.thumbnail && isCdnUrl(e.thumbnail) ? e.thumbnail : null;
+}
+
+const handle = v => (typeof v === 'string' && /^[\w.]+$/.test(v) && !/^\d+$/.test(v) ? v : null);
+function igName(first, info, link) {
+  return handle(first.channel) || handle(info.channel) || handle(first.uploader_id) || link.user || first.uploader || null;
 }
 
 export function buildResult(info, link) {
@@ -177,16 +213,18 @@ export function buildResult(info, link) {
   const thumb = bestThumb(first);
   if (thumb) options.push({ label: 'Cover image', kind: 'image', ext: 'jpg', size: 0, plan: { type: 'direct', url: thumb, headers: {} } });
   const isYt = link.platform === 'youtube';
+  // Instagram often leaves out the size: take it from the largest video format.
+  const big = (first.formats || []).filter(f => hasV(f) && f.width && f.height).sort((a, b) => b.width * b.height - a.width * a.height)[0] || {};
   return {
     platform: link.platform,
     type: many ? 'carousel' : link.kind,
     id: link.id,
     title: isYt ? first.title : null,
-    author: isYt ? (first.channel || first.uploader) : (first.uploader_id || first.channel || info.uploader_id || first.uploader),
+    author: isYt ? (first.channel || first.uploader) : igName(first, info, link),
     caption: isYt ? null : ((first.description || info.description || '').slice(0, 300) || null),
     duration: first.duration || null,
-    width: first.width || null,
-    height: first.height || null,
+    width: first.width || big.width || null,
+    height: first.height || big.height || null,
     thumbnail: thumb,
     options,
   };

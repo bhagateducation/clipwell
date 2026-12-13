@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseLink, isCdnUrl, LinkError } from '../src/links.js';
-import { buildResult, fmtSize } from '../src/extract.js';
+import { buildResult, fillSizes, fmtSize } from '../src/extract.js';
 import { parseRange } from '../src/stream.js';
 import { createApp } from '../src/app.js';
 
@@ -152,4 +152,41 @@ test('YouTube is off unless ENABLE_YOUTUBE=1', async () => {
       assert.deepEqual((await (await fetch(base + '/api/health')).json()).platforms, ['instagram']);
     });
   } finally { if (saved !== undefined) process.env.ENABLE_YOUTUBE = saved; }
+});
+
+test('Instagram: H.264 over VP9, @username not the numeric id, largest cover', () => {
+  const cdn = 'https://scontent.cdninstagram.com/v/';
+  const info = {
+    id: 'DfUcq9aRcm4', uploader_id: '41522031845', uploader: 'Dr Ramniwas', description: 'hi',
+    thumbnails: [
+      { url: cdn + 'square.jpg', width: 540, height: 540, preference: 1 },
+      { url: cdn + 'full.jpg', width: 1080, height: 1920, preference: 0 },
+    ],
+    formats: [
+      { format_id: 'dash-v-vp9', url: cdn + 'v9', protocol: 'https', ext: 'mp4', vcodec: 'vp09.00.40.08', acodec: 'none', width: 1080, height: 1920, tbr: 900 },
+      { format_id: 'dash-v-avc', url: cdn + 'avc', protocol: 'https', ext: 'mp4', vcodec: 'avc1.640028', acodec: 'none', width: 1080, height: 1920, tbr: 700 },
+      { format_id: 'dash-a', url: cdn + 'a', protocol: 'https', ext: 'm4a', vcodec: 'none', acodec: 'mp4a.40.2', abr: 64 },
+    ],
+  };
+  const r = buildResult(info, parseLink('https://www.instagram.com/dr_ramniwas_bijarniya/reel/DfUcq9aRcm4/'));
+  assert.equal(r.author, 'dr_ramniwas_bijarniya');
+  assert.equal(r.options[0].codec, 'avc1');
+  assert.equal(r.options[0].plan.video.url, cdn + 'avc');
+  assert.equal(r.thumbnail, cdn + 'full.jpg');
+  assert.deepEqual([r.width, r.height], [1080, 1920]);
+});
+
+test('missing sizes are read from the CDN', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, o) => ({ url, status: 206, body: null,
+    headers: new Headers({ 'content-range': `bytes 0-0/${url.endsWith('v') ? 5_000_000 : 700_000}` }), o });
+  try {
+    const opts = [
+      { size: 0, plan: { type: 'merge', video: { url: 'https://x.cdninstagram.com/v' }, audio: { url: 'https://x.cdninstagram.com/a' } } },
+      { size: 0, plan: { type: 'direct', url: 'https://evil.example.com/a' } },
+    ];
+    await fillSizes(opts);
+    assert.equal(opts[0].size, 5_700_000);
+    assert.equal(opts[1].size, 0);
+  } finally { globalThis.fetch = realFetch; }
 });
