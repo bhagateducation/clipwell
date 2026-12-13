@@ -28,6 +28,7 @@ export function createApp({ extract = realExtract, adminToken, pageSecret, ttl =
   const sweep = () => {
     const now = Date.now();
     for (const m of [results, files]) for (const [k, v] of m) if (v.exp < now) m.delete(k);
+    for (const [ip, q] of hits) if (!q.length || now - q[q.length - 1] > 60_000) hits.delete(ip);
   };
   setInterval(sweep, 60_000).unref();
 

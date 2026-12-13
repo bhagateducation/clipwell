@@ -291,6 +291,27 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
 }
 @media(max-width:360px){.types,.feats{grid-template-columns:minmax(0,1fr)}.trust span:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+/* footer */
+.foot2{padding-block:32px 24px}
+.foot2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:start}
+.fbrand .logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin:0}
+.fbrand p{margin:6px 0 0}
+.foot2 nav{all:unset;display:flex;flex-wrap:wrap;gap:8px}
+.foot2 nav a{padding:6px 14px;border-radius:999px}
+.legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.legal details{flex:1 1 260px;margin:0}
+.legal summary{padding:10px 0}
+.fine{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:640px){
+ .foot2{padding-block:20px 16px}
+ .foot2 .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:12px}
+ .fbrand p{font-size:12px}
+ .foot2 nav{justify-content:center;gap:6px}
+ .foot2 nav a{font-size:12px;padding:5px 12px}
+ .legal{width:100%;text-align:left}
+ .legal summary{padding:8px 0}
+ .fine{width:100%;font-size:11px;padding-top:10px}
+}
 /* ==== Soft theme: white pills, gradient round icons, soft glow cards ==== */
 :root,:root[data-theme]{color-scheme:light;
 --bg:#f7f7fb;--ink:#141631;--soft:#f3f1fb;--mut:#5d6079;--line:#e8e8f1;--card:#fff;--card2:#fff;
@@ -404,7 +425,10 @@ summary::after{content:"+";color:#fff;background:var(--g-blue);border-radius:50%
 .respect .ic{background:var(--g-pink);border-radius:50%}
 .respect p{color:var(--mut)}
 footer{background:#fff;color:var(--mut);border-top:1px solid var(--line)}
-footer .logo{color:var(--ink)}footer a:hover{color:#2563eb}
+footer .logo{color:var(--ink)}
+.foot2 nav a{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--pill);text-decoration:none;transition:transform .18s,box-shadow .18s}
+@media(hover:hover){.foot2 nav a:hover{transform:translateY(-2px);box-shadow:var(--pillu);color:#2563eb}}
+.legal details{box-shadow:none;background:var(--bg)}
 .toast{background:#141631;color:#fff;border-radius:999px;box-shadow:var(--pillu)}
 @media(max-width:860px){.float{display:none}}
 @media(max-width:640px){
@@ -590,10 +614,18 @@ footer .logo{color:var(--ink)}footer a:hover{color:#2563eb}
  </div>
 </section>
 
-<footer class="band" style="padding-block:28px">
+<footer class="band foot2">
  <div class="wrap">
-  <div><div class="logo">Clipwell</div><div>Not affiliated with Instagram or Meta.</div></div>
-  <nav aria-label="Footer"><a href="#types">Formats</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav>
+  <div class="fbrand">
+   <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lgo2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="url(#lgo2)"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
+   <p>Save Instagram and YouTube videos in the quality you pick.</p>
+  </div>
+  <nav aria-label="Footer"><a href="#top">Download</a><a href="#types">Formats</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+  <div class="legal">
+   <details id="terms"><summary>Terms</summary><p>Only save videos you own or have permission to use. Clipwell is provided as is, with no guarantee that a link will work, and it may stop working when Instagram or YouTube change their sites.</p></details>
+   <details id="privacy"><summary>Privacy</summary><p>No account and no tracking. A link you paste is kept in the server's memory for up to 30 minutes so repeat lookups are fast, and your IP address for about a minute to limit abuse. Nothing is written to disk. Your recent links are stored only in this browser.</p></details>
+  </div>
+  <p class="fine">Not affiliated with Instagram, Meta, YouTube or Google.</p>
  </div>
 </footer>
 
