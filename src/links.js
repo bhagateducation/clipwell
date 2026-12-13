@@ -50,6 +50,6 @@ export function isCdnUrl(url) {
   try {
     const u = new URL(url);
     const host = u.hostname.toLowerCase();
-    return u.protocol === 'https:' && CDN_SUFFIXES.some(s => host.endsWith(s));
+    return u.protocol === 'https:' && !u.port && !u.username && !u.password && CDN_SUFFIXES.some(s => host.endsWith(s));
   } catch { return false; }
 }

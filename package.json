@@ -1,7 +1,7 @@
 {
   "name": "clipwell",
   "version": "2.0.0",
-  "description": "Save Instagram and YouTube videos in every available quality, from a link.",
+  "description": "Save Instagram reels, videos and photos in every available quality, from a link.",
   "type": "module",
   "main": "server.js",
   "private": true,

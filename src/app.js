@@ -15,7 +15,29 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '4kb' }));
+
+  // ---- Security headers on every response; HTML pages add a CSP with a per-request nonce. ----
+  app.use((req, res, next) => {
+    res.set({
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer',
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Cross-Origin-Resource-Policy': 'same-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+      'X-DNS-Prefetch-Control': 'off',
+    });
+    if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    next();
+  });
+  const csp = (nonce) => [
+    "default-src 'self'", `script-src 'nonce-${nonce}' 'strict-dynamic'`, "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com", "img-src 'self' data: blob:", "media-src 'self' blob:", "connect-src 'self'",
+    "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'", "manifest-src 'self'",
+  ].join('; ');
+  const withNonce = (html, nonce) => html.replace(/<script(?=[\s>])/g, `<script nonce="${nonce}"`);
+
+  app.use(express.json({ limit: '4kb', strict: true, type: 'application/json' }));
 
   const results = new Map();  // link url -> {exp, body}
   const files = new Map();    // token -> {exp, option, filename}
@@ -26,19 +48,30 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
     youtube: process.env.ENABLE_YOUTUBE === '1',
   };
 
+  const MAX_FILES = 20_000, MAX_RESULTS = 2_000;
+  const cap = (m, max) => { while (m.size > max) m.delete(m.keys().next().value); };  // oldest first
   const sweep = () => {
     const now = Date.now();
     for (const m of [results, files]) for (const [k, v] of m) if (v.exp < now) m.delete(k);
-    for (const [ip, q] of hits) if (!q.length || now - q[q.length - 1] > 60_000) hits.delete(ip);
+    for (const m of [hits, dlHits]) for (const [ip, q] of m) if (!q.length || now - q[q.length - 1] > 60_000) m.delete(ip);
+    for (const [ip, q] of fails) if (!q.length || now - q[q.length - 1] > 15 * 60_000) fails.delete(ip);
   };
   setInterval(sweep, 60_000).unref();
 
-  const limited = (req) => {
+  const limitIn = (map, max) => (req) => {
     const ip = req.ip || '?', now = Date.now();
-    const q = (hits.get(ip) || []).filter(t => now - t < 60_000);
-    q.push(now); hits.set(ip, q);
-    return q.length > rate;
+    const q = (map.get(ip) || []).filter(t => now - t < 60_000);
+    q.push(now); map.set(ip, q);
+    return q.length > max;
   };
+  const limited = limitIn(hits, rate);
+  // Downloads: at most DL_PER_MIN starts a minute and DL_PARALLEL at once per IP, and
+  // MERGE_MAX ffmpeg processes on the whole server, so nobody can tie up its CPU or bandwidth.
+  const dlHits = new Map(), active = new Map();
+  const dlLimited = limitIn(dlHits, Number(process.env.DL_PER_MIN || 30));
+  const DL_PARALLEL = Number(process.env.DL_PARALLEL || 4), MERGE_MAX = Number(process.env.MERGE_MAX || 6);
+  let merging = 0;
+  const fails = new Map();
 
   const safe = s => String(s || 'clipwell').normalize('NFKD').replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'clipwell';
   const asciiName = (name) => {
@@ -53,6 +86,7 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
   const register = (option, filename) => {
     const t = crypto.randomBytes(16).toString('base64url');
     files.set(t, { exp: Date.now() + ttl * 1000, option, filename });
+    cap(files, MAX_FILES);
     return `/api/file/${t}`;
   };
 
@@ -62,19 +96,21 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
   let secret = pageSecret || process.env.PAGE_SECRET;
   if (!secret) { try { secret = sharedSecret(); } catch { secret = crypto.randomBytes(32).toString('hex'); } }
   const tokenHours = Number(process.env.PAGE_TOKEN_HOURS || 12);
-  const sign = (ts) => crypto.createHmac('sha256', secret).update('cw1.' + ts).digest('base64url').slice(0, 32);
-  const pageToken = () => { const ts = Date.now().toString(36); return `${ts}.${sign(ts)}`; };
-  const tokenOk = (t) => {
-    const [ts, mac] = String(t || '').split('.');
-    if (!ts || !mac || mac.length !== 32) return false;
+  // The token is tied to the visitor's IP, so one copied from a page can't be reused elsewhere.
+  const sign = (ts, ip) => crypto.createHmac('sha256', secret).update(`cw2.${ts}.${ip || '?'}`).digest('base64url').slice(0, 32);
+  const pageToken = (ip) => { const ts = Date.now().toString(36); return `${ts}.${sign(ts, ip)}`; };
+  const tokenOk = (t, ip) => {
+    const [ts, mac, extra] = String(t || '').slice(0, 80).split('.');
+    if (!ts || !mac || extra !== undefined || mac.length !== 32 || !/^[0-9a-z]{1,12}$/.test(ts)) return false;
     const age = Date.now() - parseInt(ts, 36);
     if (!(age >= -60_000 && age < tokenHours * 3600_000)) return false;
-    return crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(sign(ts)));
+    const want = Buffer.from(sign(ts, ip)), got = Buffer.from(mac);
+    return got.length === want.length && crypto.timingSafeEqual(got, want);
   };
   const ownPage = (req, res, next) => {
     const site = req.get('sec-fetch-site');
     if (site && site !== 'same-origin') return res.status(403).json({ error: 'This service has no public API.', code: 'origin' });
-    if (!tokenOk(req.get('x-clipwell-token'))) return res.status(403).json({ error: 'This page is out of date. Reload it and try again.', code: 'token' });
+    if (!tokenOk(req.get('x-clipwell-token'), req.ip)) return res.status(403).json({ error: 'This page is out of date. Reload it and try again.', code: 'token' });
     next();
   };
   const isAdmin = (req) => {
@@ -90,9 +126,12 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
   });
 
   app.post('/api/resolve', ownPage, async (req, res) => {
+    res.set('Cache-Control', 'no-store');
     if (limited(req)) return res.status(429).json({ error: 'Too many requests. Try again in a minute.' });
+    const url = req.body?.url;
+    if (typeof url !== 'string' || !url.trim()) return res.status(422).json({ error: 'Paste a link first.' });
     let link;
-    try { link = parseLink(req.body?.url); } catch (e) { return res.status(e.status || 422).json({ error: e.message }); }
+    try { link = parseLink(url); } catch (e) { return res.status(e.status || 422).json({ error: e.message }); }
     if (!enabled[link.platform]) return res.status(403).json({ error: link.platform === 'youtube' ? 'This site saves Instagram posts only. Paste an Instagram link.' : 'Instagram downloads are turned off on this server.' });
     const hit = results.get(link.url);
     if (hit && hit.exp > Date.now()) return res.json(hit.body);
@@ -122,18 +161,31 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
       }),
     };
     results.set(link.url, { exp: Date.now() + Math.min(ttl, 1800) * 1000, body });
+    cap(results, MAX_RESULTS);
     res.json(body);
   });
 
+  const TYPES = { video: { mp4: 'video/mp4', webm: 'video/webm' }, audio: { m4a: 'audio/mp4', mp4: 'audio/mp4', webm: 'audio/webm' }, image: { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' } };
   app.get('/api/file/:token', async (req, res) => {
-    const f = files.get(req.params.token);
+    res.set('Cache-Control', 'private, no-store');
+    const tok = req.params.token;
+    const f = /^[\w-]{22}$/.test(tok) ? files.get(tok) : null;
     if (!f || f.exp < Date.now()) return res.status(410).json({ error: 'This download link expired. Paste the link again.' });
-    const disp = disposition(req.query.inline ? 'inline' : 'attachment');
     const { option, filename } = f;
+    const ip = req.ip || '?', heavy = option.plan.type === 'merge' || option.plan.type === 'hls';
+    if (dlLimited(req)) return res.status(429).json({ error: 'Too many downloads. Wait a minute and try again.' });
+    if ((active.get(ip) || 0) >= DL_PARALLEL) return res.status(429).json({ error: 'Too many downloads at once. Let one finish first.' });
+    if (heavy && merging >= MERGE_MAX) return res.status(503).json({ error: 'The server is busy. Try again in a minute.' });
+    active.set(ip, (active.get(ip) || 0) + 1);
+    if (heavy) merging++;
+    res.once('close', () => { const n = (active.get(ip) || 1) - 1; n ? active.set(ip, n) : active.delete(ip); if (heavy) merging--; });
+    // Images may be shown on the page; everything else always downloads.
+    const disp = disposition(req.query.inline === '1' && option.kind === 'image' ? 'inline' : 'attachment');
+    const type = TYPES[option.kind]?.[option.ext] || 'application/octet-stream';
     try {
       if (option.plan.type === 'hls') sendHls(req, res, option.plan, { filename, disposition: disp, estimate: option.size });
       else if (option.plan.type === 'merge') await sendMerged(req, res, option.plan, { filename, disposition: disp, estimate: option.size });
-      else await sendDirect(req, res, option.plan, { filename, disposition: disp, type: option.kind === 'image' ? 'image/jpeg' : option.kind === 'audio' && option.ext === 'm4a' ? 'audio/mp4' : null });
+      else await sendDirect(req, res, option.plan, { filename, disposition: disp, type });
     } catch (e) {
       console.error('download failed:', e.message);
       if (!res.headersSent) res.status(502).json({ error: 'The file host refused the download. Paste the link again.' });
@@ -142,7 +194,6 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
   });
 
   // ---- Admin: cookies upload. Off unless ADMIN_TOKEN (16+ characters) is set. ----
-  const fails = new Map();
   const admin = (req, res, next) => {
     res.set('Cache-Control', 'no-store');
     const want = adminToken ?? process.env.ADMIN_TOKEN ?? '';
@@ -150,7 +201,7 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
     const ip = req.ip || '?', now = Date.now();
     const recent = (fails.get(ip) || []).filter(t => now - t < 15 * 60_000);
     if (recent.length >= 10) return res.status(429).json({ error: 'Too many wrong tokens. Wait 15 minutes.' });
-    const got = String(req.get('authorization') || '').replace(/^Bearer\s+/i, '');
+    const got = String(req.get('authorization') || '').replace(/^Bearer\s+/i, '').slice(0, 512);
     const a = crypto.createHash('sha256').update(got).digest(), b = crypto.createHash('sha256').update(want).digest();
     if (!got || !crypto.timingSafeEqual(a, b)) {
       recent.push(now); fails.set(ip, recent);
@@ -176,17 +227,44 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
     clearCache(p);
     res.json(deleteCookies(p));
   });
+  let adminPage, page;
+  const nonce = () => crypto.randomBytes(16).toString('base64');
   app.get('/admin', (req, res) => {
-    res.set({ 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' });
-    res.sendFile(path.join(ROOT, 'admin.html'));
+    adminPage ??= fs.readFileSync(path.join(ROOT, 'admin.html'), 'utf8');
+    const n = nonce();
+    res.set({ 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store', 'Content-Security-Policy': csp(n) });
+    res.send(withNonce(adminPage, n));
   });
 
-  let page;
+  // The site's own address, for canonical links and the sitemap (SITE_URL overrides it).
+  const origin = (req) => (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
   app.get('/', (req, res) => {
     page ??= fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-    res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-    res.send(page.replace('</head>', `<meta name="cw-token" content="${pageToken()}">\n</head>`));
+    const n = nonce(), o = origin(req);
+    res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': csp(n) });
+    res.send(withNonce(page.replaceAll('{{ORIGIN}}', o), n)
+      .replace('</head>', `<meta name="cw-token" content="${pageToken(req.ip)}">\n</head>`));
+  });
+  app.get('/robots.txt', (req, res) => {
+    res.type('text/plain').set('Cache-Control', 'public, max-age=86400')
+      .send(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\n\nSitemap: ${origin(req)}/sitemap.xml\n`);
+  });
+  app.get('/sitemap.xml', (req, res) => {
+    res.type('application/xml').set('Cache-Control', 'public, max-age=86400')
+      .send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${origin(req)}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n`);
+  });
+  app.get(['/favicon.ico', '/favicon.svg'], (req, res) => {
+    res.type('image/svg+xml').set('Cache-Control', 'public, max-age=604800')
+      .send('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="url(#g)"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
   });
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
+  // Bad JSON, oversized bodies and anything unexpected: a short JSON error, never a stack trace.
+  // eslint-disable-next-line no-unused-vars
+  app.use((err, req, res, next) => {
+    const status = err.status || err.statusCode || 500;
+    if (status >= 500) console.error(err);
+    res.status(status >= 400 && status < 600 ? status : 500)
+      .json({ error: status === 413 ? 'That request is too large.' : status < 500 ? 'That request isn’t valid.' : 'Something went wrong. Try again.' });
+  });
   return app;
 }
