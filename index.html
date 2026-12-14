@@ -2,610 +2,460 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<script>/* iOS zooms into inputs under 16px; this stops that (pinch zoom still works on iOS). */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1';</script>
-<title>Instagram Downloader: Save Reels, Videos and Photos in HD | Clipwell</title>
-<meta name="description" content="Free Instagram downloader. Paste a reel, post, story or carousel link and save the video in HD, the sound as M4A or the photo, with the file size shown before you download. No app and no login.">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* iOS zooms into inputs under 16px; this stops that. Also marks the page as JS-enabled for scroll animations. */
+document.documentElement.classList.add('js');
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover';</script>
+<title>Instagram Video Downloader – Download Reels, Stories &amp; Photos in HD | Clipwell</title>
+<meta name="description" content="Free Instagram video downloader. Download Instagram reels, videos, stories, photos and reel audio in HD 1080p online. No app, no login. Works on iPhone, Android and PC.">
+<meta name="keywords" content="instagram video downloader, instagram reels downloader, insta video download, ig downloader, instagram story downloader, instagram photo downloader, download instagram video, instagram reel download, instagram audio downloader, save instagram reels">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="{{ORIGIN}}/">
-<meta name="theme-color" content="#2563eb">
+<link rel="alternate" hreflang="en" href="{{ORIGIN}}/">
+<link rel="alternate" hreflang="x-default" href="{{ORIGIN}}/">
+<meta name="theme-color" content="#7c3aed">
 <meta name="format-detection" content="telephone=no">
+<meta name="application-name" content="Clipwell">
+<meta name="apple-mobile-web-app-title" content="Clipwell">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clipwell">
-<meta property="og:title" content="Instagram Downloader: Save Reels, Videos and Photos in HD">
-<meta property="og:description" content="Free Instagram downloader. Paste a reel, post, story or carousel link and save the video in HD, the sound as M4A or the photo, with the file size shown before you download. No app and no login.">
+<meta property="og:title" content="Instagram Video Downloader – Download Reels, Stories &amp; Photos in HD">
+<meta property="og:description" content="Paste an Instagram link and download the reel, video, story, photo or audio in HD. Free, no app, no login.">
 <meta property="og:url" content="{{ORIGIN}}/">
+<meta property="og:image" content="{{ORIGIN}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clipwell Instagram Video Downloader">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Instagram Downloader: Save Reels, Videos and Photos in HD">
-<meta name="twitter:description" content="Free Instagram downloader. Paste a reel, post, story or carousel link and save the video in HD, the sound as M4A or the photo, with the file size shown before you download. No app and no login.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Clipwell","url":"{{ORIGIN}}/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Free Instagram downloader. Paste a reel, post, story or carousel link and save the video in HD, the sound as M4A or the photo, with the file size shown before you download. No app and no login.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Original quality","Size before you save","Live progress","Audio only","Made for phones","No account, no tracking"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I download an Instagram reel?","acceptedAnswer":{"@type":"Answer","text":"Open the reel in Instagram, tap Share, then Copy link. Paste the link into the box at the top of this page, tap Download and pick a quality."}},{"@type":"Question","name":"Is Clipwell free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free to use, with no sign-up and no limit on everyday saves."}},{"@type":"Question","name":"What is the highest quality I can get?","acceptedAnswer":{"@type":"Answer","text":"Whatever Instagram stores for that post, usually 1080p. Every quality it has is listed with its file size, highest first."}},{"@type":"Question","name":"Do I need to log in or install an app?","acceptedAnswer":{"@type":"Answer","text":"No. Clipwell works in any browser on a phone, tablet or computer, and never asks for your Instagram login."}},{"@type":"Question","name":"Why is the size marked with ~?","acceptedAnswer":{"@type":"Answer","text":"Some videos are stored as separate video and audio tracks that are joined while you download, so the exact size is known only at the end. The estimate is usually within a few percent."}},{"@type":"Question","name":"Can I save from a private account?","acceptedAnswer":{"@type":"Answer","text":"No. Only public posts, reels and stories can be read."}},{"@type":"Question","name":"Where do files go on my phone?","acceptedAnswer":{"@type":"Answer","text":"On Android they land in Downloads. On iPhone, Safari saves them to the Files app under Downloads."}},{"@type":"Question","name":"Can I save YouTube videos?","acceptedAnswer":{"@type":"Answer","text":"No. Clipwell saves Instagram posts only."}},{"@type":"Question","name":"Can I repost what I save?","acceptedAnswer":{"@type":"Answer","text":"Only with the creator’s permission, and always credit them."}}]}]}</script>
-<meta name="claude:search" content="Clipwell, an Instagram downloader. Paste a reel, post, story or carousel link and see every available quality with its file size, then save the video, the audio or the photo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Instagram Video Downloader – Download Reels, Stories &amp; Photos in HD">
+<meta name="twitter:description" content="Paste an Instagram link and download the reel, video, story, photo or audio in HD. Free, no app, no login.">
+<meta name="twitter:image" content="{{ORIGIN}}/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"{{ORIGIN}}/#website","url":"{{ORIGIN}}/","name":"Clipwell","alternateName":["Clipwell Instagram Video Downloader","Clipwell IG Downloader"],"inLanguage":"en"},
+{"@type":"WebApplication","@id":"{{ORIGIN}}/#app","name":"Clipwell – Instagram Video Downloader","alternateName":["Instagram Reels Downloader","Instagram Story Downloader","Instagram Photo Downloader","Insta Video Download"],"url":"{{ORIGIN}}/","applicationCategory":"MultimediaApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"description":"Free online Instagram video downloader. Download Instagram reels, videos, stories, photos, carousels and reel audio in HD, with the file size shown before you save. No app and no login.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Download Instagram reels in HD 1080p","Instagram story downloader","Instagram photo and carousel downloader","Instagram reel audio downloader (M4A)","File size shown before download","Live download progress","Works on iPhone, Android, Windows and Mac","No login, no app, no watermark added"]},
+{"@type":"HowTo","name":"How to download Instagram videos and reels","description":"Download any public Instagram reel, video, story or photo in three steps.","totalTime":"PT15S","tool":[{"@type":"HowToTool","name":"A web browser"}],"step":[{"@type":"HowToStep","position":1,"name":"Copy the Instagram link","text":"Open the reel, post or story in Instagram, tap the Share icon and choose Copy link."},{"@type":"HowToStep","position":2,"name":"Paste the link into Clipwell","text":"Paste the link into the box at the top of this page and tap Download."},{"@type":"HowToStep","position":3,"name":"Pick a quality and save","text":"Choose HD video, a lighter file, audio only or the photo. The file saves to your device."}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I download an Instagram video or reel?","acceptedAnswer":{"@type":"Answer","text":"Open the reel or video in Instagram, tap Share, then Copy link. Paste the link into the box at the top of Clipwell, tap Download and pick a quality. The file saves straight to your device."}},
+{"@type":"Question","name":"Is this Instagram video downloader free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clipwell is free to use, with no sign-up and no limit on everyday downloads."}},
+{"@type":"Question","name":"Can I download Instagram reels in HD?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clipwell lists every quality Instagram stores for the reel, usually up to 1080p Full HD, with the file size, highest first."}},
+{"@type":"Question","name":"How do I download Instagram videos on iPhone?","acceptedAnswer":{"@type":"Answer","text":"Copy the link in Instagram, open Clipwell in Safari, paste the link and tap Download. Safari saves the video to the Files app under Downloads; from there you can save it to Photos."}},
+{"@type":"Question","name":"How do I download Instagram videos on Android?","acceptedAnswer":{"@type":"Answer","text":"Copy the link in the Instagram app, open Clipwell in Chrome, paste it and tap Download. The video lands in your Downloads folder and appears in your gallery."}},
+{"@type":"Question","name":"Can I download Instagram stories?","acceptedAnswer":{"@type":"Answer","text":"Yes, public stories. Copy the story link and paste it into Clipwell before the story expires after 24 hours."}},
+{"@type":"Question","name":"Can I download only the audio of a reel?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every reel and video has an Audio only option that saves just the sound as a small M4A file."}},
+{"@type":"Question","name":"Do I need to log in or install an app?","acceptedAnswer":{"@type":"Answer","text":"No. Clipwell works in any browser on a phone, tablet or computer, and never asks for your Instagram login."}},
+{"@type":"Question","name":"Does Clipwell add a watermark?","acceptedAnswer":{"@type":"Answer","text":"No. Clipwell does not add any watermark or logo. You get the file as Instagram stores it."}},
+{"@type":"Question","name":"Can I download from a private Instagram account?","acceptedAnswer":{"@type":"Answer","text":"No. Only public posts, reels and stories can be downloaded."}},
+{"@type":"Question","name":"Why is the file size marked with ~?","acceptedAnswer":{"@type":"Answer","text":"Some HD videos are stored as separate video and audio tracks that are joined while you download, so the exact size is known only at the end. The estimate is usually within a few percent."}},
+{"@type":"Question","name":"Can I repost what I download?","acceptedAnswer":{"@type":"Answer","text":"Only with the creator’s permission, and always credit them."}}]}]}</script>
+<meta name="claude:search" content="Clipwell, a free Instagram video downloader. Paste a reel, post, story or carousel link and see every available quality with its file size, then save the video, the audio or the photo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#110d0c);--ink:light-dark(#16110f,#f6eeeb);--soft:light-dark(#fff3ef,#1d1412);
---red:#ff4a2b;--red2:#e8341a;--redt:light-dark(#d4300f,#ff7a62);--deep:#1d0f0b;--sun:#ffd54a;
---mut:light-dark(#6b5a55,#b9a7a1);--line:light-dark(#f0ddd6,#35241f);--card:light-dark(#fff,#1a1210);--card2:light-dark(#fbf6f4,#231916)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+ --bg:#fbfaff;--ink:#0f1222;--mut:#5b6078;--mut2:#8a8fa8;--line:#ebe9f5;--card:#fff;--soft:#f5f3ff;
+ --v:#7c3aed;--p:#db2777;--o:#f97316;--ok:#16a34a;--bad:#dc2626;
+ --brand:linear-gradient(120deg,#7c3aed 0%,#c026d3 38%,#db2777 66%,#f97316 100%);
+ --brand-soft:linear-gradient(120deg,#f3e8ff,#fce7f3 55%,#ffedd5);
+ --sh1:0 1px 2px rgba(15,18,34,.05),0 4px 14px -6px rgba(15,18,34,.10);
+ --sh2:0 2px 6px rgba(15,18,34,.05),0 18px 40px -18px rgba(76,29,149,.28);
+ --sh3:0 40px 90px -30px rgba(124,58,237,.38),0 14px 34px -18px rgba(15,18,34,.22);
+ --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.32,.64,1);
+ --r:22px;--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(36px,5.6vw,60px);font-weight:700;letter-spacing:-.02em}
-h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.01em}
-h3{font-size:19px;margin-bottom:6px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.025em;font-weight:800}
+h3{font-weight:700;letter-spacing:-.01em}
+p{margin:0}
 a{color:inherit}
+button,input{font:inherit;color:inherit}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
-.head p{margin:0;color:var(--mut);max-width:36em}
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;transition:box-shadow .2s}
-nav.up{box-shadow:0 6px 24px #6d150533}
-nav .wrap{display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px)}
-.logo{font-size:24px;font-weight:700;display:flex;align-items:center;gap:8px;margin-right:auto;text-decoration:none}
-nav a.lk{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:10px}
-nav a.lk:hover{background:#ffffff22}
-nav a.pill{background:#fff;color:var(--red2);font-weight:600;text-decoration:none;padding:10px 16px;border-radius:99px;margin-left:6px}
-/* hero */
-.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-top:clamp(20px,4vw,48px)}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.hero::before{width:620px;height:620px;right:-160px;top:-180px;background:radial-gradient(circle,#ff7a52 0,#ff4a2b 70%)}
-.hero::after{width:420px;height:420px;left:-180px;bottom:-240px;background:radial-gradient(circle,#e8341a 0,#ff4a2b 70%)}
-.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.kick{display:inline-flex;align-items:center;gap:8px;background:#ffffff26;border-radius:99px;padding:6px 14px 6px 8px;font-size:14px;font-weight:500;margin-bottom:18px}
-.kick b{background:var(--sun);color:var(--deep);border-radius:99px;padding:2px 10px;font-size:13px}
-.lead{font-size:18px;max-width:34em;margin:16px 0 26px;color:#fff3ef}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tabs button{font:600 15px Inter,sans-serif;border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:99px;padding:0 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s}
-.tabs button:hover{background:#ffffff1f}
-.tabs button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
-form{display:flex;gap:8px;align-items:center;background:#fff;border-radius:20px;padding:8px;box-shadow:0 18px 50px #6d150540;flex-wrap:wrap;color:#16110f}
-.field{flex:1 1 260px;display:flex;align-items:center;gap:8px;padding-left:10px;color:#a08a84}
-input{flex:1;font:16px Inter,sans-serif;border:0;outline:0;min-height:52px;color:#16110f;background:transparent}
-input::placeholder{color:#a08a84}
-.chip{font-size:13px;font-weight:600;background:#fff1ec;color:#c0290c;border-radius:99px;padding:4px 10px;white-space:nowrap}
-.x{border:0;background:#f4ebe8;color:#6b5a55;width:32px;height:32px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
-.btn{font:600 16px Inter,sans-serif;border:0;border-radius:14px;min-height:52px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .1s,background .15s}
-.btn:active{transform:scale(.97)}
-.go{background:var(--deep);color:#fff}.go:hover{background:#3a1d15}
-.go[disabled]{opacity:.7;cursor:progress}
-.paste{background:#fff1ec;color:#b0260f}.paste:hover{background:#ffe3da}
-.spin{width:18px;height:18px;border:2.5px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
-.busy .spin{display:block}.busy .gol{display:none}
+:focus-visible{outline:3px solid #c4b5fd;outline-offset:3px;border-radius:10px}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.grad{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 8s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--v)}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--brand)}
+.head{text-align:center;max-width:720px;margin:0 auto clamp(32px,5vw,56px);display:grid;gap:14px;justify-items:center}
+.head h2{font-size:clamp(28px,4vw,46px)}
+.head p{color:var(--mut);font-size:clamp(15px,1.5vw,17px);max-width:60ch}
+
+/* ---------- nav ---------- */
+nav#nav{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+nav#nav.up{background:rgba(251,250,255,.78);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(15,18,34,.4)}
+nav .wrap{display:flex;align-items:center;gap:6px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo svg{filter:drop-shadow(0 6px 12px rgba(124,58,237,.35))}
+nav a.lk{text-decoration:none;font-weight:600;font-size:15px;color:var(--mut);padding:9px 14px;border-radius:999px;transition:color .2s,background .2s}
+nav a.lk:hover{color:var(--ink);background:rgba(124,58,237,.07)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,7vw,96px) clamp(56px,8vw,104px);margin-top:-68px;padding-top:calc(68px + clamp(36px,7vw,96px))}
+.hero .bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero .bg::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(124,58,237,.06) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(124,58,237,.06) 1px,transparent 1px) 0 0/36px 36px;-webkit-mask:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+.b1{width:520px;height:520px;left:-140px;top:-120px;background:#c4b5fd;animation:drift1 18s ease-in-out infinite alternate}
+.b2{width:460px;height:460px;right:-120px;top:-60px;background:#fbcfe8;animation:drift2 22s ease-in-out infinite alternate}
+.b3{width:420px;height:420px;left:40%;bottom:-260px;background:#fed7aa;animation:drift1 26s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(80px,60px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-70px,80px) scale(.92)}}
+.hin{position:relative;z-index:1;max-width:820px;margin-inline:auto;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line);box-shadow:var(--sh1);font-size:14px;font-weight:600;color:var(--mut);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.badge b{background:var(--brand);color:#fff;border-radius:999px;padding:3px 11px;font-size:12px;letter-spacing:.04em}
+.hero h1{font-size:clamp(38px,6.6vw,76px);margin:22px 0 0;letter-spacing:-.04em}
+.hero h1 .sub{display:block;font-size:.5em;letter-spacing:-.02em;color:var(--ink);margin-top:10px;font-weight:700}
+.lead{font-size:clamp(16px,1.7vw,19px);color:var(--mut);max-width:40em;margin:20px auto 32px}
+form#f{position:relative;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px;border-radius:26px;background:linear-gradient(#fff,#fff) padding-box,var(--brand) border-box;border:1.5px solid transparent;box-shadow:var(--sh3);transition:box-shadow .35s var(--ease),transform .35s var(--ease);text-align:left}
+form#f:focus-within{box-shadow:0 0 0 6px rgba(196,181,253,.35),var(--sh3);transform:translateY(-2px)}
+.field{flex:1 1 300px;display:flex;align-items:center;gap:10px;padding-left:12px;color:var(--mut2)}
+#url{flex:1;border:0;outline:0;background:transparent;min-height:56px;font-size:16px;color:var(--ink)}
+#url::placeholder{color:var(--mut2)}
+.chip{font-size:12px;font-weight:700;background:var(--soft);color:var(--v);border-radius:999px;padding:5px 11px;white-space:nowrap;animation:pop .4s var(--spring)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.x{border:0;background:#f2f1f8;color:var(--mut);width:32px;height:32px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none;transition:background .2s}
+.x:hover{background:#e7e5f2}
+.btn{border:0;border-radius:18px;min-height:56px;padding:0 26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s,filter .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.96)}
+.paste{background:#f5f3ff;color:var(--v)}
+.paste:hover{background:#ede9fe}
+.go{position:relative;overflow:hidden;color:#fff;background:var(--brand);background-size:160% 100%;box-shadow:0 12px 28px -12px rgba(219,39,119,.7)}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+@media(hover:hover){.go:hover{transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(219,39,119,.8);background-position:100% 0}.go:hover::after{transform:translateX(120%)}}
+.go[disabled]{cursor:progress;filter:saturate(.8)}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+.busy .spin{display:block}
 @keyframes sp{to{transform:rotate(360deg)}}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-form:focus-within{box-shadow:0 0 0 3px var(--sun),0 18px 50px #6d150540}
-.msg{min-height:26px;margin-top:12px;font-weight:500;display:flex;gap:8px;align-items:center}
-.msg.err{color:#fff;background:#8f1a05;border-radius:12px;padding:8px 12px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:#ffe2da}
-.trust span{display:inline-flex;align-items:center;gap:6px}
-.trust svg{width:16px;height:16px}
-.note{font-size:13px;color:#ffd9cf;margin-top:10px}
-/* phone result */
-.stage{position:relative;display:flex;justify-content:center}
-.dev{width:min(100%,370px);background:#120907;border-radius:44px;padding:12px;box-shadow:0 40px 80px #4a0c0255,inset 0 0 0 2px #3a211b}
-.scr{background:var(--card);color:var(--ink);border-radius:34px;overflow:hidden}
-.notch{height:26px;display:flex;justify-content:center;align-items:center;background:var(--card)}
-.notch i{width:90px;height:20px;background:#120907;border-radius:99px}
-.media{position:relative;aspect-ratio:4/4.2;background:#222;overflow:hidden}
-.media svg.scene,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;left:10px;top:10px;background:#000a;color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
-.dur{position:absolute;right:10px;bottom:10px;background:#000a;color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
-.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:5px}
-.dots i{width:6px;height:6px;border-radius:50%;background:#fff8}.dots i:first-child{background:#fff}
-.body{padding:14px 16px 18px}
-.who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.av{width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--sun),var(--red),#ff9a6b,var(--sun));padding:2px;flex:none}
-.av i{display:block;width:100%;height:100%;border-radius:50%;background:#ffb199;border:2px solid var(--card)}
-.who b{display:block;font-size:15px}.who span{font-size:13px;color:var(--mut)}
-.cap{font-size:14px;color:var(--mut);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:8px 8px 8px 10px;margin-bottom:8px}
-.ft{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#ffe5dd;color:#c0290c;flex:none}
-.ft.a{background:#fff3c7;color:#8a6200}.ft.p{background:#e2efff;color:#1b5fb8}
-.opt .t{flex:1;font-size:13px;color:var(--mut)}.opt b{display:block;font-size:15px;color:var(--ink)}
-.opt .btn{min-height:44px;padding:0 14px;font-size:15px;background:var(--red);color:#fff;border-radius:12px}
-.opt .btn.alt{background:var(--soft);color:var(--redt)}
-.opt .btn.ok{background:#1f8a4c;color:#fff}
-.media.wide{aspect-ratio:16/9}
-#opts{max-height:330px;overflow-y:auto;overscroll-behavior:contain;margin-inline:-4px;padding-inline:4px}
-.grp{font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 6px;display:flex;justify-content:space-between}
+.msg{min-height:28px;margin-top:14px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;justify-content:center;color:var(--ink)}
+.msg.err{color:#9f1239;background:#fff1f2;border:1px solid #fecdd3;border-radius:14px;padding:9px 14px;width:fit-content;margin-inline:auto;animation:shake .45s var(--ease)}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.fmts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.fmts span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mut);background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.fmts svg{width:15px;height:15px;color:var(--p)}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:22px;font-size:14px;font-weight:600;color:var(--mut)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{width:18px;height:18px;color:var(--ok)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+/* decorative floating cards (desktop only) */
+.fl{position:absolute;z-index:1;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:10px 16px 10px 10px;box-shadow:var(--sh2);font-size:14px;font-weight:700;pointer-events:none}
+.fl small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.fl .gi{width:38px;height:38px}
+.fl1{left:max(2vw,calc(50% - 640px));top:36%;animation:bob 6s ease-in-out infinite}
+.fl2{right:max(2vw,calc(50% - 640px));top:26%;animation:bob 7s ease-in-out -2s infinite}
+.fl3{right:max(4vw,calc(50% - 600px));bottom:12%;animation:bob 8s ease-in-out -4s infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media(max-width:1180px){.fl{display:none}}
+.gi{display:grid;place-items:center;border-radius:14px;color:#fff;background:var(--brand);box-shadow:inset 0 -2px 6px rgba(0,0,0,.12),0 8px 18px -8px rgba(219,39,119,.6);flex:none}
+.gi.v{background:linear-gradient(135deg,#a78bfa,#6d28d9);box-shadow:inset 0 -2px 6px rgba(0,0,0,.12),0 8px 18px -8px rgba(109,40,217,.6)}
+.gi.pk{background:linear-gradient(135deg,#f472b6,#be185d);box-shadow:inset 0 -2px 6px rgba(0,0,0,.12),0 8px 18px -8px rgba(190,24,93,.6)}
+.gi.or{background:linear-gradient(135deg,#fdba74,#ea580c);box-shadow:inset 0 -2px 6px rgba(0,0,0,.12),0 8px 18px -8px rgba(234,88,12,.6)}
+.gi.gr{background:linear-gradient(135deg,#6ee7b7,#059669);box-shadow:inset 0 -2px 6px rgba(0,0,0,.12),0 8px 18px -8px rgba(5,150,105,.6)}
+.gi.bl{background:linear-gradient(135deg,#93c5fd,#2563eb);box-shadow:inset 0 -2px 6px rgba(0,0,0,.12),0 8px 18px -8px rgba(37,99,235,.6)}
+
+/* ---------- stats strip ---------- */
+.stats{position:relative;z-index:2;margin-top:-34px}
+.stats .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh2);overflow:hidden}
+.stat{padding:22px 18px;text-align:center;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.stat b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:14px;color:var(--mut);font-weight:500}
+
+/* ---------- recent ---------- */
+.recent{padding-top:28px}
+.recent .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.recent h2{font-size:15px;letter-spacing:0;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--mut)}
+.rlist{display:flex;gap:8px;overflow-x:auto;flex:1;scroll-snap-type:x mandatory;padding:4px 2px 8px;scrollbar-width:none}
+.rlist::-webkit-scrollbar{display:none}
+.rlist button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:42px;box-shadow:var(--sh1);transition:transform .25s var(--ease),box-shadow .25s var(--ease);max-width:300px}
+.rlist button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlist button svg{color:var(--p)}
+.rlist em{font-style:normal;color:var(--v);background:var(--soft);padding:1px 9px;border-radius:999px;font-size:12px;flex:none}
+@media(hover:hover){.rlist button:hover{transform:translateY(-2px);box-shadow:var(--sh2)}}
+.lnk{background:none;border:0;color:var(--v);font-weight:700;font-size:14px;cursor:pointer;padding:10px 4px}
+.lnk:hover{text-decoration:underline}
+
+/* ---------- cards ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1);transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+@media(hover:hover){.card:hover{transform:translateY(-6px);box-shadow:var(--sh2);border-color:#ddd6fe}}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.type{padding:26px;display:grid;gap:10px;align-content:start}
+.type .gi{width:52px;height:52px;margin-bottom:6px}
+.type .gi svg{width:24px;height:24px}
+.type h3{font-size:19px}
+.type p{color:var(--mut);font-size:15px}
+.type .fmt{justify-self:start;font-size:12px;font-weight:700;color:var(--v);background:var(--soft);border-radius:999px;padding:4px 11px;margin-top:4px}
+
+.soft{background:linear-gradient(180deg,#f6f3ff,#fdf4fa)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.step{padding:28px;position:relative;overflow:hidden}
+.step .n{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.05em;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;margin-bottom:14px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{color:var(--mut);font-size:15px}
+.step .ill{height:110px;border-radius:16px;background:var(--brand-soft);margin:18px 0 0;display:grid;place-items:center;overflow:hidden}
+.step .ill svg{width:100%;height:100%}
+
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feat{padding:26px}
+.feat .gi{width:48px;height:48px;margin-bottom:18px}
+.feat .gi svg{width:22px;height:22px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{color:var(--mut);font-size:15px}
+
+/* devices */
+.devs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dv{padding:28px}
+.dv .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.dv .gi{width:46px;height:46px}
+.dv h3{font-size:19px}
+.dv ol{margin:0;padding-left:20px;color:var(--mut);font-size:15px;display:grid;gap:6px}
+.dv li::marker{color:var(--v);font-weight:800}
+
+/* guide (SEO article) */
+.guide{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,80px);align-items:start}
+.guide .side{position:sticky;top:100px}
+.guide .side h2{font-size:clamp(28px,3.6vw,42px);margin:14px 0 16px}
+.guide .side p{color:var(--mut)}
+.guide .side .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.guide .side .kw span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--mut)}
+.art{display:grid;gap:26px}
+.art h3{font-size:21px;margin-bottom:8px}
+.art p{color:var(--mut);font-size:16px;line-height:1.75}
+.art p+p{margin-top:10px}
+.art strong{color:var(--ink)}
+
+/* faq */
+.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:start}
+.faqi{position:sticky;top:100px}
+.faqi h2{font-size:clamp(28px,3.6vw,42px);margin:14px 0 14px}
+.faqi p{color:var(--mut)}
+#faqs{display:grid;gap:12px}
+#faqs details{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh1);transition:box-shadow .3s,border-color .3s}
+#faqs details[open]{border-color:#ddd6fe;box-shadow:var(--sh2)}
+#faqs summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:700;font-size:16px}
+#faqs summary::-webkit-details-marker{display:none}
+#faqs summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .4s var(--spring),background-color .3s}
+#faqs details[open] summary::after{transform:rotate(135deg);background-color:#ede9fe}
+#faqs .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+#faqs details[open] .ans{grid-template-rows:1fr}
+#faqs .ans>div{overflow:hidden}
+#faqs .ans p{padding:0 20px 18px;color:var(--mut);font-size:15px;line-height:1.7}
+
+/* respect */
+.respect{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:clamp(22px,4vw,40px);border-radius:28px;background:var(--brand-soft);border:1px solid #f1e4fb}
+.respect .gi{width:60px;height:60px;border-radius:18px}
+.respect .gi svg{width:28px;height:28px}
+.respect h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:8px}
+.respect p{color:var(--mut);max-width:70ch}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:#fff;padding-block:40px 28px;color:var(--mut);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:start}
+footer .logo{font-size:19px;color:var(--ink)}
+footer .fb p{margin-top:8px;max-width:42ch}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer nav a{text-decoration:none;font-weight:600;padding:6px 0}
+footer nav a:hover{color:var(--v)}
+.legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.legal details{flex:1 1 280px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.legal summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--ink)}
+.legal details p{padding-bottom:14px}
+.fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;box-shadow:0 18px 40px -14px rgba(15,18,34,.55);font-weight:600;font-size:15px;z-index:120;transition:transform .5s var(--spring),opacity .3s,visibility .3s;max-width:calc(100% - 32px);opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* ---------- scroll reveal ---------- */
+.js [data-r]{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.js [data-r].in{opacity:1;transform:none;filter:none}
+.js .hin>*{animation:rise 1s var(--ease) backwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+
+/* ---------- result popup ---------- */
+body.lock{overflow:hidden}
+#stage{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,18,34,.42);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2);animation:fadeIn .35s var(--ease) backwards}
+#stage.closing{animation:fadeOut .28s ease both}
+#stage.closing .dlg{animation:dlgOut .28s cubic-bezier(.4,0,1,1) both}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+.dlg{width:min(100%,600px);max-height:min(88vh,820px);display:flex;flex-direction:column;background:#fff;border-radius:28px;box-shadow:0 50px 120px -30px rgba(15,18,34,.55),0 0 0 1px rgba(255,255,255,.6) inset;overflow:hidden;animation:dlgIn .55s var(--spring) backwards;transform-origin:50% 60%}
+@keyframes dlgIn{from{opacity:0;transform:translateY(36px) scale(.94)}}
+@keyframes dlgOut{to{opacity:0;transform:translateY(24px) scale(.96)}}
+.shead{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 14px 24px;border-bottom:1px solid var(--line);flex:none}
+.shead b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.grab{display:none}
+.sclose{width:38px;height:38px;flex:none;border-radius:50%;border:0;background:#f2f1f8;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .3s var(--spring)}
+.sclose:hover{background:#e7e5f2;transform:rotate(90deg)}
+.sbody{overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 22px;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent)}
+.sbody::-webkit-scrollbar{display:none}
+.post{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:16px}
+.media{position:relative;width:112px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--brand);display:grid;place-items:center;color:#fff;box-shadow:var(--sh1)}
+.media.wide{aspect-ratio:1}
+.media .ph{width:38px;height:38px;opacity:.9}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f2f1f8}
+.tag{position:absolute;left:6px;top:6px;background:rgba(15,18,34,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.dur{position:absolute;right:6px;bottom:6px;background:rgba(15,18,34,.62);color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px}
+.dots{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:4px}
+.dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.6)}.dots i:first-child{background:#fff}
+.meta{display:grid;gap:6px}
+.ttl{font-weight:800;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--brand);padding:2px;flex:none}
+.av i{display:block;width:100%;height:100%;border-radius:50%;background:#fde7f1;border:2px solid #fff}
+.av.yt{background:linear-gradient(135deg,#fb923c,#dc2626)}
+.who b{display:block;font-size:15px;line-height:1.3}
+.who span{display:block;font-size:13px;color:var(--mut)}
+.cap{font-size:14px;color:var(--mut);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* progress steps */
+.proc{margin:0 0 16px;padding:14px 16px;border-radius:18px;background:#faf9fe;border:1px solid var(--line)}
+.proc ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.proc li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut2);animation:rise .5s var(--ease) backwards}
+.proc li i{width:20px;height:20px;flex:none;border-radius:50%;border:2px solid #dcd9ea;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;line-height:1}
+.proc li.on{color:var(--ink);font-weight:600}
+.proc li.on i{border-color:var(--v);border-right-color:transparent;animation:sp .8s linear infinite}
+.proc li.done{color:#15803d}
+.proc li.done i{background:var(--ok);border-color:var(--ok);animation:pop .4s var(--spring)}
+.proc li.done i::after{content:"✓"}
+.proc li.fail{color:var(--bad);font-weight:600}
+.proc li.fail i{background:var(--bad);border-color:var(--bad)}
+.proc li.fail i::after{content:"!"}
+.proc li em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;font-size:12px;color:var(--mut2);font-weight:500}
+/* when the lookup is finished, the four steps fold into a single line */
+.proc.ready{background:#f0fdf4;border-color:#bbf7d0}
+.proc.ready li:not(:last-child){display:none}
+.proc.ready li{color:#166534;font-weight:600}
+.dlp{margin-top:12px;padding-top:12px;border-top:1px dashed #dcd9ea}
+.proc.ready .dlp{border-top-color:#bbf7d0}
+.dlt{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.dlt b{color:var(--ink);font-weight:700}
+.dlt span{font-variant-numeric:tabular-nums}
+.dlp.ok .dlt span{color:#15803d}.dlp.err .dlt span{color:var(--bad)}
+.bar{height:8px;background:#ede9fe;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .25s var(--ease)}
+.dlp.ok .bar i{background:linear-gradient(90deg,#34d399,#16a34a)}
+.opt .bar{display:none;height:5px;margin-top:6px}
+/* options */
+.grp{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut2);margin:14px 0 8px}
 .grp:first-child{margin-top:0}
-.q{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px;background:var(--deep);color:#fff}
-.q.k4{background:linear-gradient(90deg,#ff4a2b,#ff9a3c)}.q.best{background:#1f8a4c}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:18px;background:#fff;margin-bottom:8px;transition:border-color .25s,box-shadow .3s var(--ease),transform .3s var(--ease);animation:rise .6s var(--ease) backwards;animation-delay:calc(var(--d,0)*55ms)}
+@media(hover:hover){.opt:hover{border-color:#ddd6fe;box-shadow:var(--sh2);transform:translateY(-1px)}}
+.ft{width:42px;height:42px;border-radius:13px}
+.ft svg{width:19px;height:19px}
+.opt .t{flex:1;font-size:13px;color:var(--mut);line-height:1.4}
+.opt .t b{display:block;font-size:15px;color:var(--ink);font-weight:700}
 .opt .t span{white-space:nowrap}
-.ttl{font:700 16px/1.25 "Space Grotesk",Inter,sans-serif;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.av.yt i{background:#ff2a2a}
-.bar{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px;display:none}
-.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .15s}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:4px}
-.lnk{background:none;border:0;color:var(--redt);font:600 13px Inter,sans-serif;cursor:pointer;padding:10px 0}
+.q{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;background:var(--soft);color:var(--v)}
+.q.best{background:linear-gradient(135deg,#34d399,#059669);color:#fff}
+.q.k4{background:var(--brand);color:#fff}
+.opt .btn{min-height:44px;padding:0 18px;border-radius:14px;font-size:14px;background:var(--brand);color:#fff;box-shadow:0 10px 20px -10px rgba(219,39,119,.7)}
+.opt .btn svg{width:16px;height:16px}
+.opt .btn.alt{background:var(--soft);color:var(--v);box-shadow:none}
+.opt .btn.alt:hover{background:#ede9fe}
+.opt .btn.ok{background:linear-gradient(135deg,#34d399,#16a34a);color:#fff}
+.opt .btn.wait{opacity:.4;pointer-events:none}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut2);margin-top:6px}
+.dlg.failed .post,.dlg.failed #opts,.dlg.failed .foot{display:none}
+/* loading skeleton */
 .sk .media,.sk .who,.sk .cap,.sk .opt{position:relative;overflow:hidden}
 .sk .media>*,.sk .who>*,.sk .cap,.sk .opt>*{visibility:hidden}
-.sk .media::after,.sk .who::after,.sk .cap::after,.sk .opt::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--card2) 0,var(--line) 50%,var(--card2) 100%);background-size:200% 100%;animation:sh 1.1s linear infinite;border-radius:inherit}
+.sk .media::after,.sk .who::after,.sk .cap::after,.sk .opt::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f4f2fb 0,#e9e6f5 50%,#f4f2fb 100%);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:inherit}
 .sk .cap{min-height:36px;border-radius:8px}
 @keyframes sh{to{background-position:-200% 0}}
-.float{position:absolute;background:#fff;color:var(--deep);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 12px 30px #4a0c0233;display:flex;align-items:center;gap:8px}
-.float small{display:block;font-weight:500;color:#6b5a55;font-size:13px}
-.f1{left:-8px;top:18%}.f2{right:-6px;bottom:16%}
-.f1 svg{color:#1f8a4c}.f2 svg{color:var(--red)}
-/* recent */
-.recent{background:var(--deep);color:#fff;padding-block:22px}
-.recent .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.recent h3{font-size:16px;margin:0}
-.rlist{display:flex;gap:8px;overflow-x:auto;flex:1;scroll-snap-type:x mandatory;padding-bottom:2px}
-.rlist button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff22;color:#fff;border-radius:12px;padding:8px 12px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
-.rlist button:hover{background:#ffffff24}
-.rlist em{font-style:normal;color:#ffb7a6;font-size:13px}
-.recent .empty{color:#d8c4be;font-size:14px}
-/* types */
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.type{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s,border-color .15s}
-.type:hover{transform:translateY(-3px);border-color:var(--red)}
-.type .ic{width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;margin-bottom:14px}
-.type .ic svg{width:24px;height:24px}
-.type p{margin:0;font-size:14px;color:var(--mut)}
-/* steps */
-.soft{background:var(--soft)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
-.step{background:var(--card);border-radius:24px;padding:22px;border:1px solid var(--line)}
-.step .n{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif;margin-bottom:14px}
-.step p{margin:0;color:var(--mut)}
-.mini{height:120px;border-radius:16px;background:var(--card2);margin-bottom:16px;display:grid;place-items:center;border:1px dashed var(--line)}
-.mini svg{width:100%;height:100%}
-/* features */
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.feat{background:var(--bg);padding:26px}
-.feat .ic{color:var(--red);margin-bottom:12px}.feat .ic svg{width:30px;height:30px}
-.feat p{margin:0;color:var(--mut)}
-/* faq */
-.faqw{max-width:820px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 26px/1 Inter,sans-serif;color:var(--red);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0 0 16px;color:var(--mut)}
-/* respect + footer */
-.dark{background:var(--deep);color:#fff}
-.respect{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
-.respect .ic{width:64px;height:64px;border-radius:20px;background:var(--red);display:grid;place-items:center}
-.respect .ic svg{width:32px;height:32px}
-.respect p{color:#e8d6d0;margin:8px 0 0;max-width:62ch}
-footer{background:#140a07;color:#d8c4be;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-footer .logo{color:#fff;font-size:20px;margin:0}
-footer nav{all:unset;display:flex;gap:4px 18px;flex-wrap:wrap}
-footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}
-/* toast */
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 12px 30px #0005;font-weight:500;z-index:50;transition:transform .25s;max-width:calc(100% - 32px)}
-.toast.on{transform:translate(-50%,0)}
-@media(max-width:980px){.types{grid-template-columns:repeat(3,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.float{display:none}}
-@media(max-width:560px){nav a.lk{display:none}.types{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:minmax(0,1fr)}.respect{grid-template-columns:minmax(0,1fr)}.go{flex:1}.paste{flex:1}}
-/* ---- Compact mobile: every font 14px or smaller, tight even spacing ---- */
+
+/* ---------- tablet ---------- */
+@media(max-width:960px){
+ .types,.feats,.devs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guide,.faqw{grid-template-columns:minmax(0,1fr)}
+ .guide .side,.faqi{position:static;text-align:center}
+ .guide .side .kw{justify-content:center}
+ .stats .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat:nth-child(3)::before{display:none}
+ .stat:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}.step .ill{display:none}.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:start}.step .n{grid-row:span 2;font-size:44px;margin:0}}
+
+/* ---------- phone ---------- */
 @media(max-width:640px){
- html{scroll-padding-top:52px}
- body{font-size:13px;line-height:1.45}
- h1{font-size:14px;line-height:1.3;letter-spacing:0}
- h2{font-size:14px;line-height:1.3;letter-spacing:0}
- h3{font-size:13px;line-height:1.3;margin-bottom:2px}
- svg.i{width:16px;height:16px}
- .band{padding:20px 12px}
- .head{margin-bottom:10px;gap:4px;flex-direction:column;align-items:flex-start}
- .head p{font-size:12px}
- /* nav */
- nav .wrap{padding:8px 12px;gap:6px}
- .logo{font-size:14px;gap:6px}
- nav a.pill{font-size:12px;padding:5px 12px;margin-left:0}
- /* hero */
- .hero{padding-top:14px;padding-bottom:16px}
- .hero::before{width:300px;height:300px;right:-120px;top:-120px}
- .hero::after{display:none}
- .hgrid{gap:14px}
- .kick{font-size:11px;padding:3px 10px 3px 4px;margin-bottom:8px;gap:6px}
- .kick b{font-size:11px;padding:1px 7px}
- .lead{font-size:12px;margin:6px 0 10px;line-height:1.45}
- .tabs{gap:6px;margin-bottom:8px}
- .tabs button{font-size:13px;min-height:36px;padding:0 12px;border-width:1.5px;flex:1;justify-content:center}
- form{border-radius:14px;padding:6px;gap:6px}
- .field{flex:1 1 100%;padding-left:6px;gap:6px}
- input{font-size:14px;min-height:40px}
- .chip{font-size:11px;padding:2px 8px}
- .x{width:26px;height:26px}
- .btn{font-size:14px;min-height:40px;padding:0 14px;border-radius:10px}
- .go,.paste{flex:1}
- .spin{width:16px;height:16px}
- .msg{min-height:0;margin-top:8px;font-size:12px}
- .msg:empty{display:none}
- .msg.err{padding:6px 10px;border-radius:10px}
- .trust{gap:4px 12px;margin-top:8px;font-size:11px}
- .trust svg{width:13px;height:13px}
- .note{font-size:11px;margin-top:6px}
- /* result card: flat card instead of a phone frame */
- .dev{width:100%;padding:0;border-radius:16px;background:none;box-shadow:0 10px 30px #4a0c0244}
- .scr{border-radius:16px}
- .notch{display:none}
- .media{aspect-ratio:16/11}
- .media.wide{aspect-ratio:16/9}
- .tag,.dur{font-size:11px;padding:2px 8px}
- .tag{left:8px;top:8px}.dur{right:8px;bottom:8px}
- .body{padding:10px 10px 8px}
- .ttl{font-size:14px;margin-bottom:4px}
- .who{gap:8px;margin-bottom:4px}
+ html{scroll-padding-top:64px}
+ body{font-size:14px}
+ nav .wrap{height:58px}
+ .hero{margin-top:-58px;padding-top:calc(58px + 28px);padding-bottom:58px}
+ .logo{font-size:18px;gap:8px}.logo svg{width:26px;height:26px}
+ nav a.lk{font-size:13px;padding:7px 9px}
+ nav a.lk.opt-m{display:none}
+ .badge{font-size:12px;padding:4px 12px 4px 4px;gap:8px}.badge b{font-size:11px;padding:2px 9px}
+ .hero h1{font-size:30px;margin-top:16px}
+ .hero h1 .sub{font-size:17px;margin-top:8px}
+ .lead{font-size:14px;margin:12px auto 20px}
+ form#f{border-radius:20px;padding:6px;gap:6px}
+ .field{flex:1 1 100%;padding-left:8px}
+ #url{min-height:48px;font-size:16px}
+ .btn{min-height:48px;padding:0 16px;font-size:15px;border-radius:14px}
+ .paste,.go{flex:1}
+ .msg{font-size:13px}
+ .fmts span{font-size:12px;padding:5px 10px}
+ .trust{font-size:12px;gap:6px 14px;margin-top:16px}.trust svg{width:15px;height:15px}
+ .stats{margin-top:-30px}
+ .stat{padding:16px 10px}.stat span{font-size:12px}
+ .band{padding-block:52px}
+ .head{gap:10px;margin-bottom:26px}
+ .head h2,.guide .side h2,.faqi h2{font-size:24px}
+ .head p{font-size:14px}
+ .eyebrow{font-size:11px}
+ .types,.feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .devs{grid-template-columns:minmax(0,1fr);gap:10px}
+ .type,.feat{padding:16px;border-radius:18px}
+ .type{gap:6px}
+ .type .gi,.feat .gi{width:38px;height:38px;border-radius:12px;margin-bottom:4px}
+ .type .gi svg,.feat .gi svg{width:18px;height:18px}
+ .type h3,.feat h3{font-size:14px}
+ .type p,.feat p{font-size:12px;line-height:1.5}
+ .feat .gi{margin-bottom:10px}
+ .type .fmt{font-size:11px;padding:2px 9px}
+ .step{padding:18px;border-radius:18px}.step .n{font-size:36px}.step h3{font-size:16px;margin-bottom:4px}.step p{font-size:13px}
+ .dv{padding:18px;border-radius:18px}.dv h3{font-size:16px}.dv ol{font-size:13px}.dv .gi{width:38px;height:38px}
+ .art h3{font-size:17px}.art p{font-size:14px}
+ .guide .side .kw span{font-size:12px}
+ #faqs summary{font-size:14px;padding:14px 16px}
+ #faqs .ans p{font-size:13px;padding:0 16px 14px}
+ .respect{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;gap:14px}
+ .respect h2{font-size:20px}.respect p{font-size:13px}
+ footer .wrap{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+ footer nav{justify-content:center}
+ .legal{text-align:left;width:100%}
+ /* popup becomes a bottom sheet */
+ #stage{align-items:flex-end;padding:0}
+ .dlg{width:100%;max-height:92vh;max-height:92dvh;border-radius:26px 26px 0 0;animation:sheetIn .55s var(--ease) backwards;padding-bottom:env(safe-area-inset-bottom)}
+ #stage.closing .dlg{animation:sheetOut .3s cubic-bezier(.4,0,1,1) both}
+ @keyframes sheetIn{from{transform:translateY(100%)}}
+ @keyframes sheetOut{to{transform:translateY(100%)}}
+ .grab{display:block;position:absolute;top:7px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:9px;background:#dcd9ea}
+ .shead{padding:20px 14px 12px 18px;touch-action:none}
+ .shead b{font-size:16px}
+ .sbody{padding:14px 14px 20px}
+ .post{grid-template-columns:84px minmax(0,1fr);gap:12px;margin-bottom:12px}
+ .media{width:84px;border-radius:14px}
+ .ttl{font-size:14px}.who b{font-size:14px}.who span{font-size:12px}.cap{font-size:12px}
  .av{width:28px;height:28px}
- .who b{font-size:13px}.who span{font-size:11px}
- .cap{font-size:12px;margin-bottom:8px}
- #opts{max-height:none}
- .grp{font-size:11px;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.04em}
- .opt{gap:8px;padding:6px 6px 6px 8px;border-radius:10px;margin-bottom:6px}
- .ft{width:30px;height:30px;border-radius:8px}
- .ft svg.i{width:15px;height:15px}
- .opt .t{font-size:11px;line-height:1.35}
- .opt b{font-size:13px}
- .opt .btn{min-height:36px;padding:0 10px;font-size:12px;border-radius:9px;flex:none}
- .opt .btn svg.i{width:14px;height:14px}
- .q{font-size:10px;padding:0 5px;margin-left:4px}
- .bar{height:4px}
- .foot{font-size:11px;margin-top:2px}
- .lnk{font-size:12px;padding:8px 0}
- /* recent */
- .recent{padding:10px 12px}
- .recent .wrap{gap:8px}
- .recent h3{font-size:13px;display:flex;align-items:center;gap:6px}
- .rlist{order:3;flex:1 1 100%;gap:6px}
- .rlist button{font-size:12px;min-height:36px;padding:6px 10px;border-radius:10px;gap:6px}
- .rlist em{font-size:11px}
- .rlist button{max-width:78vw}
- .rlist button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .recent .empty{font-size:12px}
- #rclear{margin-left:auto}
- /* formats */
- .types{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .type{border-radius:12px;padding:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center}
- .type .ic{width:30px;height:30px;border-radius:8px;margin:0;grid-row:span 2}
- .type .ic svg{width:16px;height:16px}
- .type h3{margin:0}
- .type p{font-size:11px;line-height:1.35}
- .type:hover{transform:none}
- /* steps */
- .steps{gap:8px}
- .step{border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center}
- .mini{display:none}
- .step .n{width:26px;height:26px;font-size:13px;margin:0;grid-row:span 2}
- .step h3{margin:0}
- .step p{font-size:12px}
- /* features */
- .feats{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:12px}
- .feat{padding:10px}
- .feat .ic{margin-bottom:4px}.feat .ic svg{width:18px;height:18px}
- .feat p{font-size:11px;line-height:1.4}
- /* faq */
- .two{gap:20px}
- .two h2{margin-bottom:6px!important}
- summary{font-size:13px;padding:10px 0;min-height:40px;gap:10px}
- summary::after{font-size:14px;font-weight:600}
- details p{font-size:12px;margin-bottom:10px}
- /* respect + footer */
- .respect{gap:10px;grid-template-columns:auto minmax(0,1fr);align-items:start}
- .respect .ic{width:36px;height:36px;border-radius:10px}
- .respect .ic svg{width:18px;height:18px}
- .respect p{font-size:12px;margin-top:4px}
- footer{font-size:12px}
- footer .wrap{gap:6px 16px}
- footer .logo{font-size:14px}
- footer a{padding:6px 0}
- /* toast */
- .toast{font-size:13px;padding:9px 14px;bottom:12px;border-radius:10px}
+ .proc{padding:12px;border-radius:16px}.proc li{font-size:13px}.dlt{font-size:13px}
+ .opt{padding:8px 8px 8px 10px;gap:10px;border-radius:16px}
+ .ft{width:36px;height:36px;border-radius:11px}.ft svg{width:16px;height:16px}
+ .opt .t{font-size:12px}.opt .t b{font-size:14px}
+ .opt .btn{min-height:40px;padding:0 14px;font-size:13px;border-radius:12px;flex:none}
+ .toast{font-size:13px;padding:10px 16px}
 }
-@media(max-width:360px){.types,.feats{grid-template-columns:minmax(0,1fr)}.trust span:nth-child(3){display:none}}
-@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-/* hero before a result: one centred column */
-.hgrid:has(#stage[hidden]){grid-template-columns:minmax(0,1fr);max-width:780px;margin-inline:auto;text-align:center}
-.hgrid:has(#stage[hidden]) .kick,.hgrid:has(#stage[hidden]) .lead{margin-inline:auto}
-.hgrid:has(#stage[hidden]) .tabs,.hgrid:has(#stage[hidden]) .trust,.hgrid:has(#stage[hidden]) .msg{justify-content:center}
-#stage{scroll-margin-top:70px}
-.media.real .scene{display:none}
-.media.real{background:linear-gradient(135deg,#eef2ff,#fce7f3)}
-/* footer */
-.foot2{padding-block:32px 24px}
-.foot2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:start}
-.fbrand .logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin:0}
-.fbrand p{margin:6px 0 0}
-.foot2 nav{all:unset;display:flex;flex-wrap:wrap;gap:8px}
-.foot2 nav a{padding:6px 14px;border-radius:999px}
-.legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
-.legal details{flex:1 1 260px;margin:0}
-.legal summary{padding:10px 0}
-.fine{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
-@media(max-width:640px){
- .foot2{padding-block:20px 16px}
- .foot2 .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:12px}
- .fbrand p{font-size:12px}
- .foot2 nav{justify-content:center;gap:6px}
- .foot2 nav a{font-size:12px;padding:5px 12px}
- .legal{width:100%;text-align:left}
- .legal summary{padding:8px 0}
- .fine{width:100%;font-size:11px;padding-top:10px}
+@media(max-width:380px){.types,.feats{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .js [data-r]{opacity:1;transform:none;filter:none}
 }
-/* ==== Soft theme: white pills, gradient round icons, soft glow cards ==== */
-:root,:root[data-theme]{color-scheme:light;
---bg:#f7f7fb;--ink:#141631;--soft:#f3f1fb;--mut:#5d6079;--line:#e8e8f1;--card:#fff;--card2:#fff;
---red:#2563eb;--red2:#1d4ed8;--redt:#2563eb;--deep:#141631;--sun:#f59e0b;
---g-blue:linear-gradient(135deg,#4f8cff,#1d4ed8);--g-green:linear-gradient(135deg,#34d399,#15803d);
---g-indigo:linear-gradient(135deg,#8b8cff,#4f46e5);--g-orange:linear-gradient(135deg,#fb923c,#ea580c);
---g-purple:linear-gradient(135deg,#c084fc,#9333ea);--g-pink:linear-gradient(135deg,#f472b6,#db2777);
---g-teal:linear-gradient(135deg,#2dd4bf,#0f766e);--g-amber:linear-gradient(135deg,#fbbf24,#d97706);
---pill:0 1px 2px rgba(20,22,49,.06),0 6px 16px -6px rgba(20,22,49,.14);
---pillu:0 2px 4px rgba(20,22,49,.06),0 14px 28px -10px rgba(20,22,49,.22);
---glow:0 40px 80px -30px rgba(124,58,237,.35),0 12px 30px -18px rgba(20,22,49,.18);
---gb:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#c7d7fe,#e9d5ff 55%,#fbcfe8) border-box}
-body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-button,input,select,textarea,.btn,.lnk,.tabs button,.rlist button{font-family:Poppins,system-ui,sans-serif}
-h1,h2,h3,.logo,.ttl,.step .n{font-family:Poppins,system-ui,sans-serif;font-weight:600}
-h1{font-weight:700;letter-spacing:-.02em}
-:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
-/* gradient round icon, used everywhere */
-.gi,.type .ic,.feat .ic,.ft,.step .n,.respect .ic{display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--g-blue);box-shadow:inset 0 -2px 4px rgba(0,0,0,.15),0 6px 14px -6px rgba(37,99,235,.55)}
-/* pressable pills: lift and the shadow grows */
-.btn,.tabs button,.type,.rlist button,.opt,.step,.feat,nav a.pill{transition:transform .18s,box-shadow .18s}
-@media(hover:hover){.tabs button:hover,.type:hover,.rlist button:hover,.opt:hover,.btn:hover,nav a.pill:hover{transform:translateY(-2px);box-shadow:var(--pillu)}}
-.btn:active,.tabs button:active,.type:active,.rlist button:active{transform:translateY(0);box-shadow:var(--pill)}
-/* nav */
-nav{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
-nav.up{box-shadow:0 8px 24px -16px rgba(20,22,49,.25)}
-nav a.lk:hover{background:var(--soft)}
-nav a.pill{background:var(--g-blue);color:#fff;border:0;border-radius:999px;box-shadow:0 8px 18px -8px rgba(37,99,235,.6)}
-/* hero: light, faint grid */
-.hero{color:var(--ink);background:
- linear-gradient(rgba(99,102,241,.06) 1px,transparent 1px) 0 0/32px 32px,
- linear-gradient(90deg,rgba(99,102,241,.06) 1px,transparent 1px) 0 0/32px 32px,
- linear-gradient(180deg,#fbf9ff,#f7f7fb)}
-.hero::before{background:radial-gradient(circle,rgba(167,139,250,.28),transparent 65%);width:560px;height:560px;right:-160px;top:-160px}
-.hero::after{background:radial-gradient(circle,rgba(244,114,182,.16),transparent 65%)}
-.kick{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:var(--pill)}
-.kick b{background:var(--g-green);color:#fff;border-radius:999px}
-.lead{color:var(--mut)}
-.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:var(--pill);padding-left:6px}
-.tabs button svg.i{width:30px;height:30px;padding:7px;border-radius:50%;color:#fff;background:var(--g-indigo);stroke-width:2.2}
-.tabs button[data-k=youtube] svg.i{background:var(--g-pink)}
-.tabs button:hover{background:#fff}
-.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#a5b8fd;box-shadow:0 0 0 3px #e0e7ff,var(--pill)}
-form{border:1px solid transparent;background:var(--gb);border-radius:26px;box-shadow:var(--glow);color:var(--ink)}
-form:focus-within{box-shadow:0 0 0 4px #c7d2fe,var(--glow)}
-form input,form input:focus,form input:focus-visible{outline:none;box-shadow:none;border:0}
-.field{color:#8a8ca3}input{color:var(--ink)}input::placeholder{color:#8a8ca3}
-.chip{background:#eef2ff;color:#3730a3;border-radius:999px}
-.x{background:#f1f2f7;color:var(--mut);border-radius:50%}
-.btn{border-radius:999px}
-.go{background:var(--g-blue);color:#fff;box-shadow:0 10px 22px -10px rgba(37,99,235,.7)}.go:hover{background:var(--g-blue)}
-.paste{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--pill)}.paste:hover{background:#fff}
-.msg{color:var(--ink)}
-.msg.err{background:#fff1f2;color:#9f1239;border:1px solid #fecdd3;border-radius:14px}
-.trust{color:var(--mut)}.trust svg{color:#4f46e5}
-.note{color:var(--mut)}
-/* result card */
-.float{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:var(--pillu)}
-.float small{color:var(--mut)}.f1 svg{color:#16a34a}.f2 svg{color:#2563eb}
-.dev{background:none;padding:0;box-shadow:none;border-radius:28px}
-.scr{border:1px solid transparent;background:var(--gb);border-radius:28px;box-shadow:var(--glow);overflow:hidden}
-.notch{display:none}
-.media{margin:10px 10px 0;border-radius:20px;overflow:hidden}
-.tag,.dur{background:rgba(20,22,49,.7);backdrop-filter:blur(6px);border-radius:999px}
-.av{background:var(--g-pink)}.av.yt{background:var(--g-orange)}.av i{border-color:#fff}
-.opt{background:#fff;border:1px solid #eef0f6;border-radius:999px;box-shadow:var(--pill);padding:6px 6px 6px 6px}
-.ft{width:40px;height:40px;background:var(--g-blue)}
-.ft.a{background:var(--g-orange);box-shadow:inset 0 -2px 4px rgba(0,0,0,.15),0 6px 14px -6px rgba(234,88,12,.55)}
-.ft.p{background:var(--g-pink);box-shadow:inset 0 -2px 4px rgba(0,0,0,.15),0 6px 14px -6px rgba(219,39,119,.55)}
-.opt b{color:var(--ink);font-weight:600}
-.opt .btn{background:var(--g-blue);color:#fff;border-radius:999px;box-shadow:0 8px 16px -8px rgba(37,99,235,.7)}
-.opt .btn.alt{background:#eef2ff;color:#1d4ed8;box-shadow:none}
-.opt .btn.ok{background:var(--g-green);color:#fff}
-.q{background:#eef2ff;color:#3730a3;border-radius:999px;padding:1px 8px}
-.q.k4{background:var(--g-pink);color:#fff}.q.best{background:var(--g-green);color:#fff}
-.grp{color:var(--mut)}
-.bar{background:#eef2ff;border-radius:99px}.bar i{background:var(--g-blue)}
-.lnk{color:#2563eb}
-.sk .media::after,.sk .who::after,.sk .cap::after,.sk .opt::after{background:linear-gradient(90deg,#f3f4f8 0,#e9e9f3 50%,#f3f4f8 100%);background-size:200% 100%;animation:sh 1.1s linear infinite}
-/* recent */
-.recent{background:#fff;color:var(--ink);border-block:1px solid var(--line)}
-.rlist button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:var(--pill)}
-.rlist button svg.i{color:#db2777}
-.rlist em{color:#4f46e5;background:#eef2ff;padding:0 8px;border-radius:999px;white-space:nowrap;flex:none}
-.recent .empty{color:var(--mut)}#rclear{color:#2563eb!important}
-/* formats: white pills with gradient icons, like the reference list */
-.type{background:#fff;border:1px solid #eef0f6;border-radius:999px;box-shadow:var(--pill);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;padding:10px 22px 10px 10px}
-.type .ic{width:50px;height:50px;margin:0;grid-row:span 2}
-.type .ic svg{width:22px;height:22px}
-.type h3{margin:0}
-.type p{color:var(--mut)}
-.type:hover{border-color:#e0e3f0}
-.type:nth-child(6n+2) .ic,.feat:nth-child(6n+2) .ic,.step:nth-child(3n+2) .n{background:var(--g-green)}
-.type:nth-child(6n+3) .ic,.feat:nth-child(6n+3) .ic,.step:nth-child(3n) .n{background:var(--g-purple)}
-.type:nth-child(6n+4) .ic,.feat:nth-child(6n+4) .ic{background:var(--g-orange)}
-.type:nth-child(6n+5) .ic,.feat:nth-child(6n+5) .ic{background:var(--g-pink)}
-.type:nth-child(6n) .ic,.feat:nth-child(6n) .ic{background:var(--g-teal)}
-/* steps, features, faq */
-.soft{background:var(--bg)}
-.step{background:var(--gb);border:1px solid transparent;border-radius:24px;box-shadow:var(--pill)}
-.step .n{border-radius:50%}
-.mini{background:#fafaff;border:1px dashed #dfe2f0;border-radius:18px}
-.feats{background:none;border:0;gap:14px;overflow:visible}
-.feat{background:#fff;border:1px solid #eef0f6;border-radius:22px;box-shadow:var(--pill)}
-.feat .ic{width:46px;height:46px}.feat .ic svg{width:22px;height:22px}
-.type p,.step p,.feat p,.head p,details p{color:var(--mut)}
-details{background:#fff;border:1px solid #eef0f6;border-radius:18px;box-shadow:var(--pill);padding:0 18px;margin-bottom:10px}
-summary::after{content:"+";color:#fff;background:var(--g-blue);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font:600 16px/1 Poppins,sans-serif;flex:none}
-/* creators + footer */
-.dark{background:var(--bg);color:var(--ink)}
-.respect{background:var(--gb);border:1px solid transparent;border-radius:28px;box-shadow:var(--glow);padding:24px}
-.respect .ic{background:var(--g-pink);border-radius:50%}
-.respect p{color:var(--mut)}
-footer{background:#fff;color:var(--mut);border-top:1px solid var(--line)}
-footer .logo{color:var(--ink)}
-.foot2 nav a{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--pill);text-decoration:none;transition:transform .18s,box-shadow .18s}
-@media(hover:hover){.foot2 nav a:hover{transform:translateY(-2px);box-shadow:var(--pillu);color:#2563eb}}
-.legal details{box-shadow:none;background:var(--bg)}
-.toast{background:#141631;color:#fff;border-radius:999px;box-shadow:var(--pillu)}
-@media(max-width:860px){.float{display:none}}
-@media(max-width:640px){
- form{border-radius:20px}
- .tabs button{padding-left:4px}
- .tabs button svg.i{width:26px;height:26px;padding:6px}
- .scr{border-radius:22px}.media{margin:8px 8px 0;border-radius:16px}
- .opt{padding:5px}.ft{width:32px;height:32px}.ft svg.i{width:15px;height:15px}
- .grp{text-transform:none;letter-spacing:0}
- .type{border-radius:999px;padding:6px 14px 6px 6px;gap:0 10px}
- .type .ic{width:36px;height:36px}.type .ic svg{width:17px;height:17px}
- .step{border-radius:18px}.step .n{width:30px;height:30px}
- .feats{gap:8px}.feat{border-radius:16px}.feat .ic{width:32px;height:32px;margin-bottom:6px}.feat .ic svg{width:16px;height:16px}
- details{padding:0 12px;border-radius:14px;margin-bottom:8px}
- summary::after{width:20px;height:20px;font-size:14px}
- .respect{padding:14px;border-radius:20px}
- .respect .ic{width:36px;height:36px}
- /* centred headings on mobile */
- .hgrid>div:first-child{text-align:center}
- .kick{margin-inline:auto}
- .lead{margin-inline:auto}
- .trust{justify-content:center}
- .msg{justify-content:center;text-align:center}
- .head{align-items:center;text-align:center}
- .head p{margin-inline:auto}
- #faq h2{text-align:center}
-}
-@media(max-width:400px){.types{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.btn,.tabs button,.type,.rlist button,.opt,.step,.feat{transition:none}}
-
-/* ==== Results open in a bottom sheet (phone and PC) */
-.hgrid{grid-template-columns:minmax(0,1fr);max-width:780px;margin-inline:auto;text-align:center}
-.hgrid .kick,.hgrid .lead{margin-inline:auto}
-.hgrid .tabs,.hgrid .trust,.hgrid .msg{justify-content:center}
-body.lock{overflow:hidden}
-#stage{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);text-align:left;animation:cwfade .2s ease}
-#stage[hidden]{display:none}
-#stage .float{display:none}
-#stage .dev{width:min(100%,560px);max-height:min(90vh,860px);display:flex;padding:0;background:none;box-shadow:none;border-radius:24px 24px 0 0;animation:cwup .3s cubic-bezier(.2,.8,.2,1)}
-#stage .scr{width:100%;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:24px 24px 0 0;background:#fff;box-shadow:0 -24px 60px -12px rgba(15,23,42,.4)}
-.shead{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px 10px 18px;background:#fff;border-bottom:1px solid #eef0f6}
-.shead::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:#d9dce6}
-.shead b{font-size:15px;font-weight:600;color:var(--ink)}
-.sclose{width:36px;height:36px;flex:none;border-radius:999px;border:0;background:#f1f3f9;color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.sclose:hover{background:#e6e9f3}
-#stage .media{aspect-ratio:auto;height:200px;margin:12px 12px 0}
-#stage .media img{object-fit:contain}
-#stage #opts{max-height:none;overflow:visible}
-.proc{margin:2px 0 12px;padding:12px 14px;border-radius:16px;background:#f6f7fb;border:1px solid #eef0f6}
-.proc ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.proc li{display:flex;align-items:center;gap:10px;font-size:13px;color:#9aa0b2}
-.proc li i{width:18px;height:18px;flex:none;border-radius:99px;border:2px solid #d9dce6;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;line-height:1}
-.proc li.on{color:var(--ink);font-weight:500}
-.proc li.on i{border-color:#2563eb;border-right-color:transparent;animation:cwspin .8s linear infinite}
-.proc li.done{color:#15803d}
-.proc li.done i{background:#16a34a;border-color:#16a34a}
-.proc li.done i::after{content:"✓"}
-.proc li.fail{color:#dc2626;font-weight:500}
-.proc li.fail i{background:#dc2626;border-color:#dc2626}
-.proc li.fail i::after{content:"!"}
-.proc li em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;font-size:12px;color:#9aa0b2;font-weight:400}
-.dlp{margin-top:12px;padding-top:12px;border-top:1px dashed #dfe2ec}
-.dlt{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:13px;color:#475069}
-.dlt b{color:var(--ink);font-weight:600}
-.dlt span{font-variant-numeric:tabular-nums}
-.dlp.ok .dlt span{color:#15803d}.dlp.err .dlt span{color:#dc2626}
-.dlp .bar{display:block;height:8px;margin-top:8px}
-.dlp.ok .bar i{background:var(--g-green)}
-.dlp .lnk{margin-top:8px}
-.scr.failed .media,.scr.failed .who,.scr.failed .cap,.scr.failed #opts,.scr.failed .foot,.scr.failed .ttl{display:none}
-.opt .btn.wait{opacity:.45;pointer-events:none}
-@keyframes cwup{from{transform:translateY(48px);opacity:.3}to{transform:none;opacity:1}}
-@keyframes cwfade{from{opacity:0}}
-@keyframes cwspin{to{transform:rotate(360deg)}}
-@media(max-width:640px){
- #stage .dev{max-height:92vh}
- #stage .media{height:150px;margin:8px 8px 0}
- .shead{padding:12px 10px 8px 14px}.shead b{font-size:14px}
- .proc{padding:10px 12px}.proc li{font-size:12px}.dlt{font-size:12px}
-}
-
-/* ==== Sections redesign: fluid tiles and cards, phone / tablet / desktop */
-.band{padding-block:clamp(48px,7vw,96px);padding-inline:clamp(16px,4vw,48px)}
-.wrap{width:100%;max-width:1200px;margin-inline:auto}
-.head.c{flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:760px;margin:0 auto clamp(24px,4vw,44px)}
-.head.c h2{font-size:clamp(24px,3.2vw,38px);line-height:1.15;letter-spacing:-.015em}
-.head.c p{max-width:60ch;font-size:clamp(14px,1.4vw,16px);line-height:1.6}
-.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,1.6vw,20px)}
-.type{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:4px 16px;align-items:start;align-content:start;
- padding:clamp(16px,2vw,24px);border-radius:22px;background:#fff;border:1px solid #eceef6;box-shadow:var(--pill);text-decoration:none;color:inherit;
- transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.type .ic{grid-row:1/4;width:52px;height:52px;margin:0}
-.type .ic svg{width:24px;height:24px}
-.type h3{font-size:17px;line-height:1.3;margin:2px 0 0}
-.type p{font-size:14px;line-height:1.55;margin:0}
-.type .fmt{justify-self:start;margin-top:8px;font-size:12px;font-weight:600;color:#1d4ed8;background:#eef2ff;border-radius:999px;padding:4px 10px}
-.type:hover{transform:translateY(-3px);box-shadow:var(--pillu);border-color:#d6defc}
-.type:focus-visible,.faqcta:focus-visible,#faqs summary:focus-visible{outline:3px solid #93b4ff;outline-offset:3px}
-.type:nth-child(2) .ic,.feat:nth-child(2) .ic{background:var(--g-green)}
-.type:nth-child(3) .ic,.feat:nth-child(3) .ic{background:var(--g-purple)}
-.type:nth-child(4) .ic,.feat:nth-child(4) .ic{background:var(--g-orange)}
-.type:nth-child(5) .ic,.feat:nth-child(5) .ic{background:var(--g-pink)}
-.type:nth-child(6) .ic,.feat:nth-child(6) .ic{background:var(--g-teal)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.step{position:relative;display:block;background:#fff;border:1px solid #eceef6;border-radius:24px;padding:clamp(16px,2vw,24px);box-shadow:var(--pill)}
-.step .mini{height:clamp(96px,11vw,130px);margin:0 0 16px}
-.step .n{width:36px;height:36px;margin:0 0 10px;font-size:15px}
-.step h3{font-size:17px;margin:0 0 6px}
-.step p{font-size:14px;line-height:1.55;margin:0}
-.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,1.6vw,20px);background:none;border:0;border-radius:0;overflow:visible}
-.feat{background:#fff;border:1px solid #eceef6;border-radius:22px;padding:clamp(16px,2vw,24px);box-shadow:var(--pill)}
-.feat .ic{width:46px;height:46px;margin:0 0 14px}
-.feat .ic svg{width:22px;height:22px}
-.feat h3{font-size:16px;margin:0 0 6px}
-.feat p{font-size:14px;line-height:1.55;margin:0}
-.faqw{max-width:1200px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
-.faqi{position:sticky;top:96px}
-.faqi h2{font-size:clamp(24px,3.2vw,38px);line-height:1.15}
-.faqi p{color:var(--mut);margin:12px 0 22px;max-width:40ch;line-height:1.6}
-.faqcta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--g-blue);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 22px -10px rgba(37,99,235,.7)}
-#faqs{display:grid;gap:10px}
-#faqs details{background:#fff;border:1px solid #eceef6;border-radius:18px;padding:0 18px;box-shadow:var(--pill)}
-#faqs summary{font-size:15px;padding:16px 0}
-#faqs details p{margin:0 0 16px;font-size:14px;line-height:1.65}
-.respectw{background:var(--bg)}
-.respectw .respect{grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.5vw,28px);padding:clamp(20px,3.5vw,40px);border-radius:28px;background:linear-gradient(135deg,#eef2ff,#fdf2f8);border:1px solid #e4e7fb}
-.respectw h2{font-size:clamp(20px,2.4vw,28px)}
-.respectw .respect p{color:var(--mut);line-height:1.65}
-@media(min-width:861px){.step:not(:last-child)::after{content:"";position:absolute;top:50%;left:100%;width:clamp(14px,2vw,24px);border-top:2px dashed #c7d2fe}}
-/* tablet */
-@media(max-width:900px){.faqw{grid-template-columns:minmax(0,1fr)}.faqi{position:static;text-align:center}.faqi p{margin-inline:auto}}
-@media(min-width:641px) and (max-width:860px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step .mini{height:90px}.step h3{font-size:15px}.step p{font-size:13px}}
-/* phone: compact, nothing above 14px */
-@media(max-width:640px){
- .band{padding:28px 14px}
- .head.c{margin-bottom:14px;gap:4px}.head.c h2,.faqi h2{font-size:14px;line-height:1.3}.head.c p{font-size:12px}
- .types,.feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .type{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:4px;padding:12px;border-radius:16px}
- .type .ic{grid-row:auto;width:34px;height:34px}.type .ic svg{width:17px;height:17px}
- .type h3{font-size:13px;margin:2px 0 0}.type p{font-size:11px;line-height:1.4}.type .fmt{font-size:10px;padding:2px 8px;margin-top:4px}
- .steps{grid-template-columns:minmax(0,1fr);gap:8px}
- .step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;padding:12px;border-radius:16px}
- .step .mini{display:none}.step .n{width:28px;height:28px;font-size:12px;margin:0;grid-row:span 2}
- .step h3{font-size:13px;margin:0}.step p{font-size:12px;line-height:1.45}
- .feat{padding:12px;border-radius:16px}.feat .ic{width:32px;height:32px;margin-bottom:8px}.feat .ic svg{width:16px;height:16px}
- .feat h3{font-size:13px;margin-bottom:2px}.feat p{font-size:11px;line-height:1.4}
- .faqw{gap:12px}.faqi p{font-size:12px;margin:6px auto 10px}.faqcta{min-height:40px;font-size:13px;padding:0 18px}
- #faq h2{text-align:center}
- #faqs{gap:8px}#faqs details{padding:0 12px;border-radius:14px}#faqs summary{font-size:13px;padding:11px 0}#faqs details p{font-size:12px;margin-bottom:12px}
- .respectw .respect{padding:16px;border-radius:18px;gap:10px}.respectw h2{font-size:14px}.respectw .respect p{font-size:12px}
-}
-@media(max-width:360px){.types,.feats{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.type{transition:none}.type:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -624,182 +474,216 @@ body.lock{overflow:hidden}
  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
  <symbol id="i-hd" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M7 9v6m0-3h4m0-3v6m4-6v6h2a3 3 0 0 0 0-6z"/></symbol>
  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+ <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
 </svg>
 
-<nav id="nav">
+<nav id="nav" aria-label="Main">
  <div class="wrap">
-  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="url(#lgo)"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
-  <a class="lk" href="#types">Formats</a><a class="lk" href="#how">How it works</a><a class="lk" href="#faq">FAQ</a>
-  <a class="pill" href="#top">Download</a>
+  <a class="logo" href="#top" aria-label="Clipwell home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#lgo)"/><path d="M16 8.5v11m-5-5 5 5 5-5M10 23.5h12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
+  <a class="lk opt-m" href="#features">Features</a><a class="lk" href="#how">How to</a><a class="lk" href="#faq">FAQ</a>
  </div>
 </nav>
 
-<header class="hero band" id="top">
- <div class="wrap hgrid">
-  <div>
-   <div class="kick"><b>Free</b>No app, no sign-up, works on any phone</div>
-   <h1>Save Instagram reels, videos and photos in full quality</h1>
-   <p class="lead">Paste a link to a video you own or have permission to save. Clipwell lists every quality it has, with the file size, so you pick exactly what you download.</p>
-   <form id="f" novalidate>
+<header class="hero" id="top">
+ <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+ <div class="fl fl1" aria-hidden="true"><span class="gi pk"><svg class="i"><use href="#i-reel"/></svg></span><div>Reel saved<small>1080p · 8.4 MB</small></div></div>
+ <div class="fl fl2" aria-hidden="true"><span class="gi gr"><svg class="i"><use href="#i-check"/></svg></span><div>Link found<small>5 qualities ready</small></div></div>
+ <div class="fl fl3" aria-hidden="true"><span class="gi or"><svg class="i"><use href="#i-music"/></svg></span><div>Audio only<small>M4A · 0.4 MB</small></div></div>
+ <div class="wrap">
+  <div class="hin">
+   <div class="badge" style="--i:0"><b>FREE</b>No app · No login · No watermark added</div>
+   <h1 style="--i:1"><span class="grad">Instagram Video Downloader</span><span class="sub">Download Reels, Stories &amp; Photos in HD</span></h1>
+   <p class="lead" style="--i:2">Paste any public Instagram link. Clipwell shows every quality with its exact file size, so you save the reel, video, photo or audio in one tap.</p>
+   <form id="f" novalidate style="--i:3" role="search" aria-label="Download an Instagram video">
     <div class="field">
      <svg class="i"><use href="#i-link"/></svg>
-     <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Video link" placeholder="Paste an Instagram reel, post or story link">
+     <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Instagram link" placeholder="Paste Instagram video or reel link">
      <span class="chip" id="chip" hidden></span>
      <button type="button" class="x" id="clear" aria-label="Clear link" hidden><svg class="i" style="width:16px;height:16px"><use href="#i-x"/></svg></button>
     </div>
-    <button type="button" class="btn paste" id="paste">Paste</button>
-    <button class="btn go" id="go"><span class="spin"></span><span class="gol">Download</span></button>
+    <button type="button" class="btn paste" id="paste"><svg class="i" style="width:18px;height:18px"><use href="#i-link"/></svg>Paste</button>
+    <button class="btn go" id="go"><span class="spin"></span><svg class="i gol" style="width:18px;height:18px"><use href="#i-dl"/></svg><span>Download</span></button>
    </form>
-   <div class="msg" id="msg" role="status" aria-live="polite"></div>
-   <div class="trust">
-    <span><svg class="i"><use href="#i-hd"/></svg>Original quality</span>
-    <span><svg class="i"><use href="#i-dl"/></svg>Size shown before you save</span>
-    <span><svg class="i"><use href="#i-bolt"/></svg>Fast chunked downloads</span>
+   <div class="msg" id="msg" role="status" aria-live="polite" style="--i:4"></div>
+   <div class="fmts" style="--i:4" aria-label="Supported formats">
+    <span><svg class="i"><use href="#i-reel"/></svg>Reels</span><span><svg class="i"><use href="#i-video"/></svg>Videos</span><span><svg class="i"><use href="#i-story"/></svg>Stories</span><span><svg class="i"><use href="#i-photo"/></svg>Photos</span><span><svg class="i"><use href="#i-grid"/></svg>Carousels</span><span><svg class="i"><use href="#i-music"/></svg>Audio</span>
+   </div>
+   <div class="trust" style="--i:5">
+    <span><svg class="i"><use href="#i-check"/></svg>Up to 1080p Full HD</span>
+    <span><svg class="i"><use href="#i-check"/></svg>File size before you save</span>
+    <span><svg class="i"><use href="#i-check"/></svg>iPhone, Android &amp; PC</span>
    </div>
    <div class="note" id="note" hidden>Design demo: results are simulated until a backend is connected.</div>
-  </div>
-
-  <div class="stage" id="stage" hidden>
-   <div class="dev">
-    <div class="scr" id="out">
-     <div class="notch"><i></i></div>
-     <div class="shead"><b id="stitle">Getting your video</b><button type="button" class="sclose" id="sclose" aria-label="Close"><svg class="i" style="width:16px;height:16px"><use href="#i-x"/></svg></button></div>
-     <div class="media">
-      <svg class="scene" viewBox="0 0 100 105" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient>
-       <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6fb0"/><stop offset="1" stop-color="#16324f"/></linearGradient></defs>
-       <rect width="100" height="105" fill="url(#sky)"/>
-       <circle cx="64" cy="48" r="15" fill="#ffe7a8"/>
-       <path d="M0 56 Q22 44 42 54 T100 50 V105 H0Z" fill="#c2452e" opacity=".55"/>
-       <rect y="62" width="100" height="43" fill="url(#sea)"/>
-       <path d="M50 68h28M46 76h36M56 84h16" stroke="#ffe7a8" stroke-width="2" opacity=".7" stroke-linecap="round"/>
-       <path d="M4 105 V78 h40 v27" fill="none" stroke="#1d0f0b" stroke-width="2.5"/>
-       <path d="M2 78h44" stroke="#1d0f0b" stroke-width="3"/>
-       <path d="M14 105 Q17 84 24 82 Q31 84 34 105Z" fill="#1d0f0b"/>
-       <circle cx="24" cy="76" r="5.5" fill="#1d0f0b"/>
-       <circle cx="50" cy="46" r="11" fill="#0006"/><path d="M47 40v12l10-6z" fill="#fff"/>
-      </svg>
-      <img id="thumb" alt="" hidden>
-      <span class="tag" id="tag">Reel</span>
-      <span class="dur" id="dur">0:24</span>
-      <div class="dots" id="dots" hidden><i></i><i></i><i></i><i></i></div>
-     </div>
-     <div class="body">
-      <p class="ttl" id="ttl" hidden></p>
-      <div class="who"><span class="av" id="av"><i></i></span><div><b id="handle">@coastline.daily</b><span id="kind">1080 × 1920, 3 options</span></div></div>
-      <p class="cap" id="cap">Golden hour at the pier, shot on a phone, no filter.</p>
-      <div class="proc" id="proc"><ol id="steps"></ol>
-       <div class="dlp" id="dlp" hidden><div class="dlt"><b id="dlname"></b><span id="dlstat"></span></div><div class="bar"><i id="dlbar"></i></div><button type="button" class="lnk" id="dlcancel">Cancel download</button></div>
-      </div>
-      <div id="opts"></div>
-      <div class="foot"><span id="sample">Sample result</span><button type="button" class="lnk" id="copycap">Copy text</button></div>
-     </div>
-    </div>
-   </div>
-   <div class="float f1"><svg class="i"><use href="#i-check"/></svg><div>Link found<small id="fl1">5 qualities ready</small></div></div>
-   <div class="float f2"><svg class="i"><use href="#i-dl"/></svg><div id="fl2">Best · MP4<small>1080 × 1920</small></div></div>
   </div>
  </div>
 </header>
 
-<section class="recent" id="recent" aria-label="Recent saves" hidden>
+<div class="stats">
  <div class="wrap">
-  <h3><svg class="i" style="vertical-align:-4px;margin-right:6px"><use href="#i-clock"/></svg>Recent links</h3>
+  <div class="row" data-r>
+   <div class="stat"><b class="grad">1080p</b><span>Full HD quality</span></div>
+   <div class="stat"><b class="grad">0</b><span>Sign-ups or apps</span></div>
+   <div class="stat"><b class="grad">~10s</b><span>Link to file</span></div>
+   <div class="stat"><b class="grad">6</b><span>Formats supported</span></div>
+  </div>
+ </div>
+</div>
+
+<section class="recent" id="recent" aria-labelledby="recent-h" hidden>
+ <div class="wrap">
+  <h2 id="recent-h"><svg class="i" style="width:18px;height:18px"><use href="#i-clock"/></svg>Recent links</h2>
   <div class="rlist" id="rlist"></div>
-  <button type="button" class="lnk" id="rclear" style="color:#ffb7a6">Clear</button>
+  <button type="button" class="lnk" id="rclear">Clear</button>
  </div>
 </section>
 
+<!-- result popup -->
+<div id="stage" hidden>
+ <div class="dlg" id="out" role="dialog" aria-modal="true" aria-labelledby="stitle">
+  <div class="shead" id="shead"><i class="grab"></i><b id="stitle">Getting your video</b><button type="button" class="sclose" id="sclose" aria-label="Close"><svg class="i" style="width:17px;height:17px"><use href="#i-x"/></svg></button></div>
+  <div class="sbody" id="sbody">
+   <div class="post">
+    <div class="media"><svg class="i ph"><use href="#i-play"/></svg><img id="thumb" alt="" hidden><span class="tag" id="tag">Reel</span><span class="dur" id="dur">0:24</span><div class="dots" id="dots" hidden><i></i><i></i><i></i><i></i></div></div>
+    <div class="meta">
+     <p class="ttl" id="ttl" hidden></p>
+     <div class="who"><span class="av" id="av"><i></i></span><div><b id="handle">@coastline.daily</b><span id="kind">1080 × 1920</span></div></div>
+     <p class="cap" id="cap">Golden hour at the pier, shot on a phone, no filter.</p>
+    </div>
+   </div>
+   <div class="proc" id="proc"><ol id="steps"></ol>
+    <div class="dlp" id="dlp" hidden><div class="dlt"><b id="dlname"></b><span id="dlstat"></span></div><div class="bar"><i id="dlbar"></i></div><button type="button" class="lnk" id="dlcancel">Cancel download</button></div>
+   </div>
+   <div id="opts"></div>
+   <div class="foot"><span id="sample">Sample result</span><button type="button" class="lnk" id="copycap">Copy caption</button></div>
+  </div>
+ </div>
+</div>
+
+<main>
 <section class="band" id="types" aria-labelledby="types-h">
  <div class="wrap">
-  <div class="head c"><h2 id="types-h">Download any kind of Instagram post</h2><p>Reels, feed videos, stories, carousels, photos and audio. Paste the link and Clipwell works out what it is.</p></div>
-  <div class="types" id="tlist">
-   <a class="type" href="#top" data-p="instagram"><span class="ic"><svg class="i"><use href="#i-reel"/></svg></span><h3>Reels</h3><p>Every quality the reel was uploaded in, usually up to 1080p, or just its sound.</p><span class="fmt">MP4 or M4A</span></a>
-   <a class="type" href="#top" data-p="instagram"><span class="ic"><svg class="i"><use href="#i-video"/></svg></span><h3>Posts and videos</h3><p>Feed videos in their original quality, plus the cover image.</p><span class="fmt">MP4 or JPG</span></a>
-   <a class="type" href="#top" data-p="instagram"><span class="ic"><svg class="i"><use href="#i-story"/></svg></span><h3>Stories</h3><p>Public stories, saved before they disappear after 24 hours.</p><span class="fmt">MP4 or JPG</span></a>
-   <a class="type" href="#top" data-p="instagram"><span class="ic"><svg class="i"><use href="#i-grid"/></svg></span><h3>Carousels</h3><p>The best version of every clip and photo in a multi-item post.</p><span class="fmt">MP4 and JPG</span></a>
-   <a class="type" href="#top" data-p="instagram"><span class="ic"><svg class="i"><use href="#i-photo"/></svg></span><h3>Photos</h3><p>Full-size photos from single posts and carousels.</p><span class="fmt">JPG</span></a>
-   <a class="type" href="#top" data-p="instagram"><span class="ic"><svg class="i"><use href="#i-music"/></svg></span><h3>Audio</h3><p>Only the sound of a reel or video, as a small file.</p><span class="fmt">M4A</span></a>
+  <div class="head" data-r><span class="eyebrow">All-in-one IG downloader</span><h2 id="types-h">One downloader for <span class="grad">every Instagram format</span></h2><p>Reels, feed videos, stories, carousels, photos and audio. Paste the link and Clipwell works out what it is.</p></div>
+  <div class="types">
+   <article class="card type" data-r style="--i:0"><span class="gi pk"><svg class="i"><use href="#i-reel"/></svg></span><h3>Instagram Reels Downloader</h3><p>Download reels in every quality they were uploaded in, usually up to 1080p, with sound.</p><span class="fmt">MP4 · HD</span></article>
+   <article class="card type" data-r style="--i:1"><span class="gi v"><svg class="i"><use href="#i-video"/></svg></span><h3>Instagram Video Downloader</h3><p>Save feed videos and IGTV in their original quality, plus the cover image.</p><span class="fmt">MP4 · JPG</span></article>
+   <article class="card type" data-r style="--i:2"><span class="gi or"><svg class="i"><use href="#i-story"/></svg></span><h3>Instagram Story Downloader</h3><p>Keep public stories before they disappear after 24 hours.</p><span class="fmt">MP4 · JPG</span></article>
+   <article class="card type" data-r style="--i:0"><span class="gi bl"><svg class="i"><use href="#i-grid"/></svg></span><h3>Carousel Downloader</h3><p>Get the best version of every clip and photo in a multi-item post.</p><span class="fmt">MP4 · JPG</span></article>
+   <article class="card type" data-r style="--i:1"><span class="gi gr"><svg class="i"><use href="#i-photo"/></svg></span><h3>Instagram Photo Downloader</h3><p>Full-size photos from single posts and carousels, no screenshots needed.</p><span class="fmt">JPG</span></article>
+   <article class="card type" data-r style="--i:2"><span class="gi"><svg class="i"><use href="#i-music"/></svg></span><h3>Reel Audio Downloader</h3><p>Only the sound of a reel or video, as a small file for your edits.</p><span class="fmt">M4A</span></article>
   </div>
  </div>
 </section>
 
 <section class="band soft" id="how" aria-labelledby="how-h">
  <div class="wrap">
-  <div class="head c"><h2 id="how-h">How to download Instagram videos</h2><p>Three steps, about ten seconds. It works the same in any browser on a phone, tablet or computer.</p></div>
+  <div class="head" data-r><span class="eyebrow">How it works</span><h2 id="how-h">How to download Instagram videos in <span class="grad">3 easy steps</span></h2><p>About ten seconds from link to file. It works the same in any browser on a phone, tablet or computer.</p></div>
   <div class="steps">
-   <div class="step">
-    <div class="mini"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="70" y="10" width="60" height="100" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="78" y="22" width="44" height="40" rx="4" fill="#ffb36b"/><rect x="40" y="70" width="120" height="34" rx="10" fill="var(--deep)"/><circle cx="60" cy="87" r="7" fill="none" stroke="#fff" stroke-width="2"/><rect x="74" y="83" width="64" height="8" rx="4" fill="#fff"/></svg></div>
-    <div class="n">1</div><h3>Copy the link</h3><p>Tap the share icon on a post, reel or story and choose Copy link.</p></div>
-   <div class="step">
-    <div class="mini"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="16" y="42" width="168" height="40" rx="12" fill="var(--card)" stroke="var(--red)" stroke-width="2.5"/><rect x="30" y="58" width="90" height="8" rx="4" fill="var(--line)"/><rect x="130" y="50" width="46" height="24" rx="8" fill="var(--deep)"/><path d="M146 66l4-8 4 8" stroke="#fff" stroke-width="2" fill="none"/></svg></div>
-    <div class="n">2</div><h3>Paste it here</h3><p>Drop the link in the box, tap Paste, or press Ctrl+V anywhere on the page.</p></div>
-   <div class="step">
-    <div class="mini"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="30" y="18" width="140" height="26" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="138" y="22" width="28" height="18" rx="6" fill="var(--red)"/><rect x="30" y="50" width="140" height="26" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="138" y="54" width="28" height="18" rx="6" fill="var(--soft)"/><rect x="30" y="82" width="140" height="26" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="138" y="86" width="28" height="18" rx="6" fill="var(--soft)"/><rect x="40" y="28" width="60" height="6" rx="3" fill="var(--ink)" opacity=".7"/><rect x="40" y="60" width="50" height="6" rx="3" fill="var(--ink)" opacity=".4"/><rect x="40" y="92" width="40" height="6" rx="3" fill="var(--ink)" opacity=".4"/></svg></div>
-    <div class="n">3</div><h3>Pick a quality</h3><p>Choose HD, a lighter file, audio only or the cover image, then save.</p></div>
+   <div class="card step" data-r style="--i:0"><div class="n">01</div><h3>Copy the link</h3><p>In Instagram, tap the share icon on a reel, post or story and choose <b>Copy link</b>.</p>
+    <div class="ill" aria-hidden="true"><svg viewBox="0 0 220 110"><rect x="78" y="8" width="64" height="94" rx="12" fill="#fff" stroke="#e9d5ff" stroke-width="2"/><rect x="86" y="18" width="48" height="42" rx="6" fill="url(#gs)"/><rect x="48" y="66" width="124" height="30" rx="15" fill="#0f1222"/><circle cx="66" cy="81" r="6" fill="none" stroke="#fff" stroke-width="2"/><rect x="80" y="77" width="72" height="8" rx="4" fill="#fff"/><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs></svg></div></div>
+   <div class="card step" data-r style="--i:1"><div class="n">02</div><h3>Paste it above</h3><p>Drop the link in the box, tap <b>Paste</b>, or press Ctrl+V anywhere on the page.</p>
+    <div class="ill" aria-hidden="true"><svg viewBox="0 0 220 110"><rect x="16" y="36" width="188" height="40" rx="20" fill="#fff" stroke="#c084fc" stroke-width="2"/><rect x="32" y="52" width="96" height="8" rx="4" fill="#e9e6f5"/><rect x="142" y="42" width="56" height="28" rx="14" fill="url(#gs2)"/><path d="M164 56h12m-4-4 4 4-4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><defs><linearGradient id="gs2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs></svg></div></div>
+   <div class="card step" data-r style="--i:2"><div class="n">03</div><h3>Pick a quality &amp; save</h3><p>Choose HD, a lighter file, audio only or the photo. It saves straight to your device.</p>
+    <div class="ill" aria-hidden="true"><svg viewBox="0 0 220 110"><g fill="#fff" stroke="#ebe9f5" stroke-width="2"><rect x="30" y="12" width="160" height="26" rx="13"/><rect x="30" y="44" width="160" height="26" rx="13"/><rect x="30" y="76" width="160" height="26" rx="13"/></g><rect x="150" y="16" width="34" height="18" rx="9" fill="#db2777"/><rect x="150" y="48" width="34" height="18" rx="9" fill="#f3e8ff"/><rect x="150" y="80" width="34" height="18" rx="9" fill="#f3e8ff"/><rect x="44" y="22" width="60" height="6" rx="3" fill="#0f1222" opacity=".7"/><rect x="44" y="54" width="48" height="6" rx="3" fill="#0f1222" opacity=".35"/><rect x="44" y="86" width="38" height="6" rx="3" fill="#0f1222" opacity=".35"/></svg></div></div>
   </div>
  </div>
 </section>
 
 <section class="band" id="features" aria-labelledby="feat-h">
  <div class="wrap">
-  <div class="head c"><h2 id="feat-h">Built for quick, clear saves</h2><p>Fast on slow connections, clear about what you are getting, and private by default.</p></div>
-  <div class="feats" id="feats">
-   <div class="feat"><span class="ic"><svg class="i"><use href="#i-hd"/></svg></span><h3>Original quality</h3><p>The highest resolution Instagram keeps for the post, usually 1080p, with the sound included.</p></div>
-   <div class="feat"><span class="ic"><svg class="i"><use href="#i-dl"/></svg></span><h3>Size before you save</h3><p>Every option shows its file size, so you know what you are downloading before you tap.</p></div>
-   <div class="feat"><span class="ic"><svg class="i"><use href="#i-bolt"/></svg></span><h3>Live progress</h3><p>See each step as it runs, then the megabytes, percent and speed while the file saves.</p></div>
-   <div class="feat"><span class="ic"><svg class="i"><use href="#i-music"/></svg></span><h3>Audio only</h3><p>Take just the sound of a reel as a small M4A file.</p></div>
-   <div class="feat"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><h3>Made for phones</h3><p>No app to install. Large buttons, and files save straight to your device.</p></div>
-   <div class="feat"><span class="ic"><svg class="i"><use href="#i-lock"/></svg></span><h3>No account, no tracking</h3><p>We never ask for your Instagram login and do not keep the links you paste.</p></div>
+  <div class="head" data-r><span class="eyebrow">Why Clipwell</span><h2 id="feat-h">The fast, clean way to <span class="grad">save Instagram videos</span></h2><p>Quick on slow connections, honest about what you get, and private by default.</p></div>
+  <div class="feats">
+   <div class="card feat" data-r style="--i:0"><span class="gi v"><svg class="i"><use href="#i-hd"/></svg></span><h3>Original HD quality</h3><p>The highest resolution Instagram keeps for the post, usually 1080p, with sound included.</p></div>
+   <div class="card feat" data-r style="--i:1"><span class="gi pk"><svg class="i"><use href="#i-dl"/></svg></span><h3>Size before you save</h3><p>Every option shows its file size, so you know exactly what you are downloading.</p></div>
+   <div class="card feat" data-r style="--i:2"><span class="gi or"><svg class="i"><use href="#i-bolt"/></svg></span><h3>Live progress</h3><p>Watch each step, then megabytes, percent and speed while the file saves.</p></div>
+   <div class="card feat" data-r style="--i:0"><span class="gi gr"><svg class="i"><use href="#i-spark"/></svg></span><h3>No watermark added</h3><p>Clipwell never stamps a logo on your file. You get it exactly as Instagram stores it.</p></div>
+   <div class="card feat" data-r style="--i:1"><span class="gi bl"><svg class="i"><use href="#i-phone"/></svg></span><h3>Made for phones</h3><p>No app to install. Big buttons, and files save straight to your gallery or Downloads.</p></div>
+   <div class="card feat" data-r style="--i:2"><span class="gi"><svg class="i"><use href="#i-shield"/></svg></span><h3>No login, no tracking</h3><p>We never ask for your Instagram password and do not keep the links you paste.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band soft" id="devices" aria-labelledby="dev-h">
+ <div class="wrap">
+  <div class="head" data-r><span class="eyebrow">Any device</span><h2 id="dev-h">Download Instagram videos on <span class="grad">iPhone, Android &amp; PC</span></h2><p>No app store, no extensions. Just your browser.</p></div>
+  <div class="devs">
+   <div class="card dv" data-r style="--i:0"><div class="top"><span class="gi v"><svg class="i"><use href="#i-phone"/></svg></span><h3>On iPhone &amp; iPad</h3></div><ol><li>Copy the reel link in Instagram.</li><li>Open Clipwell in Safari and paste it.</li><li>Tap Save. Find it in Files › Downloads, then Save to Photos.</li></ol></div>
+   <div class="card dv" data-r style="--i:1"><div class="top"><span class="gi gr"><svg class="i"><use href="#i-phone"/></svg></span><h3>On Android</h3></div><ol><li>Tap Share › Copy link in the Instagram app.</li><li>Open Clipwell in Chrome and paste.</li><li>Tap Save. The video lands in Downloads and your gallery.</li></ol></div>
+   <div class="card dv" data-r style="--i:2"><div class="top"><span class="gi or"><svg class="i"><use href="#i-laptop"/></svg></span><h3>On Windows &amp; Mac</h3></div><ol><li>Copy the post URL from the address bar.</li><li>Press Ctrl+V (⌘V) anywhere on this page.</li><li>Pick a quality. The MP4 saves to your Downloads folder.</li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="guide" aria-labelledby="guide-h">
+ <div class="wrap guide">
+  <div class="side" data-r>
+   <span class="eyebrow">Guide</span>
+   <h2 id="guide-h">What is an <span class="grad">Instagram video downloader?</span></h2>
+   <p>Everything you need to know about saving Instagram reels, videos, stories and photos online, in the best quality and without an app.</p>
+   <div class="kw" aria-hidden="true"><span>IG downloader</span><span>Insta video download</span><span>Reels saver</span><span>Story saver</span><span>Reel to MP4</span><span>Reel to audio</span></div>
+  </div>
+  <div class="art">
+   <div data-r><h3>A free online tool to save Instagram videos</h3><p>An <strong>Instagram video downloader</strong> turns a public Instagram link into a file you can keep. Instagram has no download button for other people's reels and videos, so a tool like Clipwell reads the public post and gives you the original video, the photo or just the sound as a normal file on your phone or computer.</p><p>Clipwell is an <strong>online IG downloader</strong>: nothing to install, no browser extension and no Instagram login. It works the same on iPhone, Android, Windows, Mac and Linux.</p></div>
+   <div data-r><h3>Download Instagram reels in HD 1080p</h3><p>Instagram usually stores reels in several qualities. Clipwell lists all of them, highest first, with the file size next to each, so you can grab the <strong>Full HD 1080p reel</strong> on Wi-Fi or a lighter 480p version on mobile data. Many apps quietly hand you a low-quality copy; here you see exactly what you get.</p></div>
+   <div data-r><h3>Instagram story, photo and carousel downloader</h3><p>The same box works as an <strong>Instagram story downloader</strong> for public stories (before they expire after 24 hours), an <strong>Instagram photo downloader</strong> for full-size pictures, and a carousel downloader that saves every slide of a multi-item post.</p></div>
+   <div data-r><h3>Save only the audio of a reel</h3><p>Found a trending sound? Pick <strong>Audio only</strong> to download the reel's audio as a small M4A file, ready for your own edits, presentations or offline listening.</p></div>
+   <div data-r><h3>Is it safe and legal to download Instagram videos?</h3><p>Clipwell never asks for your password and only reads public posts, so your account stays safe. Downloading for personal, offline viewing is common, but reposting someone else's content needs the creator's permission and credit. Respect the people who make the videos you love.</p></div>
   </div>
  </div>
 </section>
 
 <section class="band soft" id="faq" aria-labelledby="faq-h">
  <div class="wrap faqw">
-  <div class="faqi">
-   <h2 id="faq-h">Questions people ask</h2>
-   <p>Short answers about quality, file sizes, privacy and where your files go.</p>
-   <a class="faqcta" href="#top">Paste a link</a>
+  <div class="faqi" data-r>
+   <span class="eyebrow">FAQ</span>
+   <h2 id="faq-h">Instagram downloader <span class="grad">questions</span></h2>
+   <p>Short answers about quality, file sizes, privacy and where your downloads go.</p>
   </div>
   <div id="faqs">
-    <details open><summary>How do I download an Instagram reel?</summary><p>Open the reel in Instagram, tap Share, then Copy link. Paste the link into the box at the top of this page, tap Download and pick a quality.</p></details>
-    <details><summary>Is Clipwell free?</summary><p>Yes. It is free to use, with no sign-up and no limit on everyday saves.</p></details>
-    <details><summary>What is the highest quality I can get?</summary><p>Whatever Instagram stores for that post, usually 1080p. Every quality it has is listed with its file size, highest first.</p></details>
-    <details><summary>Do I need to log in or install an app?</summary><p>No. Clipwell works in any browser on a phone, tablet or computer, and never asks for your Instagram login.</p></details>
-    <details><summary>Why is the size marked with ~?</summary><p>Some videos are stored as separate video and audio tracks that are joined while you download, so the exact size is known only at the end. The estimate is usually within a few percent.</p></details>
-    <details><summary>Can I save from a private account?</summary><p>No. Only public posts, reels and stories can be read.</p></details>
-    <details><summary>Where do files go on my phone?</summary><p>On Android they land in Downloads. On iPhone, Safari saves them to the Files app under Downloads.</p></details>
-    <details><summary>Can I save YouTube videos?</summary><p>No. Clipwell saves Instagram posts only.</p></details>
-    <details><summary>Can I repost what I save?</summary><p>Only with the creator’s permission, and always credit them.</p></details>
+   <details data-r open><summary>How do I download an Instagram video or reel?</summary><div class="ans"><div><p>Open the reel or video in Instagram, tap Share, then Copy link. Paste the link into the box at the top of this page, tap Download and pick a quality. The file saves straight to your device.</p></div></div></details>
+   <details data-r><summary>Is this Instagram video downloader free?</summary><div class="ans"><div><p>Yes. Clipwell is free to use, with no sign-up and no limit on everyday downloads.</p></div></div></details>
+   <details data-r><summary>Can I download Instagram reels in HD?</summary><div class="ans"><div><p>Yes. Clipwell lists every quality Instagram stores for the reel, usually up to 1080p Full HD, with the file size, highest first.</p></div></div></details>
+   <details data-r><summary>How do I download Instagram videos on iPhone?</summary><div class="ans"><div><p>Copy the link in Instagram, open Clipwell in Safari, paste the link and tap Download. Safari saves the video to the Files app under Downloads; from there you can save it to Photos.</p></div></div></details>
+   <details data-r><summary>How do I download Instagram videos on Android?</summary><div class="ans"><div><p>Copy the link in the Instagram app, open Clipwell in Chrome, paste it and tap Download. The video lands in your Downloads folder and appears in your gallery.</p></div></div></details>
+   <details data-r><summary>Can I download Instagram stories?</summary><div class="ans"><div><p>Yes, public stories. Copy the story link and paste it into Clipwell before the story expires after 24 hours.</p></div></div></details>
+   <details data-r><summary>Can I download only the audio of a reel?</summary><div class="ans"><div><p>Yes. Every reel and video has an Audio only option that saves just the sound as a small M4A file.</p></div></div></details>
+   <details data-r><summary>Do I need to log in or install an app?</summary><div class="ans"><div><p>No. Clipwell works in any browser on a phone, tablet or computer, and never asks for your Instagram login.</p></div></div></details>
+   <details data-r><summary>Does Clipwell add a watermark?</summary><div class="ans"><div><p>No. Clipwell does not add any watermark or logo. You get the file as Instagram stores it.</p></div></div></details>
+   <details data-r><summary>Can I download from a private Instagram account?</summary><div class="ans"><div><p>No. Only public posts, reels and stories can be downloaded.</p></div></div></details>
+   <details data-r><summary>Why is the file size marked with ~?</summary><div class="ans"><div><p>Some HD videos are stored as separate video and audio tracks that are joined while you download, so the exact size is known only at the end. The estimate is usually within a few percent.</p></div></div></details>
+   <details data-r><summary>Can I repost what I download?</summary><div class="ans"><div><p>Only with the creator’s permission, and always credit them.</p></div></div></details>
   </div>
  </div>
 </section>
 
-<section class="band respectw" aria-labelledby="respect-h">
- <div class="wrap respect">
-  <div class="ic"><svg class="i"><use href="#i-heart"/></svg></div>
-  <div><h2 id="respect-h">Respect creators</h2>
-  <p>Only save content you own or have the creator's permission to use. Reposting someone's work without credit or permission can break copyright law and the platform's terms. Private accounts are never accessible.</p></div>
- </div>
-</section>
-
-<footer class="band foot2">
+<section class="band" aria-labelledby="respect-h">
  <div class="wrap">
-  <div class="fbrand">
-   <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lgo2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="url(#lgo2)"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
-   <p>Save Instagram reels, videos and photos in the quality you pick.</p>
+  <div class="respect" data-r>
+   <span class="gi pk"><svg class="i"><use href="#i-heart"/></svg></span>
+   <div><h2 id="respect-h">Respect creators</h2>
+   <p>Only download content you own or have the creator's permission to use. Reposting someone's work without credit or permission can break copyright law and Instagram's terms. Private accounts are never accessible.</p></div>
   </div>
-  <nav aria-label="Footer"><a href="#top">Download</a><a href="#types">Formats</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fb">
+   <a class="logo" href="#top" aria-label="Clipwell home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgo2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#lgo2)"/><path d="M16 8.5v11m-5-5 5 5 5-5M10 23.5h12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Clipwell</a>
+   <p>Free Instagram video downloader. Save reels, stories, photos and audio in the quality you pick.</p>
+  </div>
+  <nav aria-label="Footer"><a href="#types">Formats</a><a href="#how">How to download</a><a href="#devices">iPhone &amp; Android</a><a href="#faq">FAQ</a></nav>
   <div class="legal">
    <details id="terms"><summary>Terms</summary><p>Only save videos you own or have permission to use. Clipwell is provided as is, with no guarantee that a link will work, and it may stop working when Instagram changes its site.</p></details>
    <details id="privacy"><summary>Privacy</summary><p>No account and no tracking. A link you paste is kept in the server's memory for up to 30 minutes so repeat lookups are fast, and your IP address for about a minute to limit abuse. Nothing is written to disk. Your recent links are stored only in this browser.</p></details>
   </div>
-  <p class="fine">Not affiliated with Instagram or Meta.</p>
+  <p class="fine">© Clipwell. Not affiliated with Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.</p>
  </div>
 </footer>
 
@@ -811,10 +695,19 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(n,cls='i')=>`<svg class="${cls}"><use href="#i-${n}"/></svg>`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
-addEventListener('scroll',()=>$('#nav').classList.toggle('up',scrollY>8),{passive:true});
+const navUp=()=>$('#nav').classList.toggle('up',scrollY>8);
+addEventListener('scroll',navUp,{passive:true});navUp();
 
+// Scroll reveal: sections fade and lift in as they enter the screen.
+if('IntersectionObserver' in window&&!reduced){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ $$('[data-r]').forEach(el=>io.observe(el));
+}else $$('[data-r]').forEach(el=>el.classList.add('in'));
+// FAQ: one answer open at a time.
+$$('#faqs details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#faqs details').forEach(o=>{if(o!==d)o.open=false})}));
 
 const V=(h,size,fps=30,merged=true)=>({label:h+'p'+(h>=2160?' 4K':h>=1440?' 2K':h>=1080?' Full HD':h>=720?' HD':''),kind:'video',ext:'mp4',height:h,fps,sizeText:size,merged});
 const demo={
@@ -834,28 +727,26 @@ const parse=u=>{
 };
 
 // A page served by the Clipwell server carries a token, so it is live without waiting for /api/health.
-let platform='instagram',current=null,live=!!document.querySelector('meta[name=cw-token]');
-const holder={instagram:'Paste an Instagram reel, post or story link',youtube:'Paste a YouTube video or Shorts link'};
-const setPlatform=p=>{platform=p;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===p));$('#url').placeholder=holder[p]};
+let current=null,live=!!document.querySelector('meta[name=cw-token]');
 
 const fmtDur=s=>{if(!s)return'';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 const typeName=j=>j.platform==='youtube'?(j.type==='short'?'Short':'YouTube'):({reel:'Reel',video:'Video',post:'Post',story:'Story',carousel:'Carousel'}[j.type]||'Post');
-const ftc=k=>k==='audio'?'ft a':k==='image'?'ft p':'ft';
+const ftc=k=>k==='audio'?'ft gi or':k==='image'?'ft gi pk':'ft gi v';
 const icon=k=>k==='audio'?'music':k==='image'?'photo':'video';
 
-const row=(o,i,best,real)=>{
+const row=(o,i,best,real,d)=>{
  const name=o.height?o.label.replace(/\s*(4K|2K|8K|Full HD|HD)$/,''):o.label;
  const badge=o.height?(o.label.match(/(8K|4K|2K|Full HD|HD)$/)||[])[1]:'';
  const tags=(best?'<span class="q best">Best</span>':'')+(badge?`<span class="q ${/K$/.test(badge)?'k4':''}">${badge}</span>`:'');
  const bits=[o.fps>30?o.fps+' fps':'',o.kind==='audio'&&o.abr?o.abr+' kbps':'',(o.ext||'').toUpperCase(),o.sizeText?(o.merged?'~':'')+o.sizeText:''].filter(Boolean);
- const act=real?`<a class="btn ${best?'':'alt'}" href="${esc(o.file)}" data-i="${i}">Save</a>`:`<button type="button" class="btn ${best?'':'alt'}" data-i="${i}">Save</button>`;
- return `<div class="opt"><span class="${ftc(o.kind)}">${ic(icon(o.kind))}</span><div class="t"><b>${esc(name)}${tags}</b>${bits.map(b=>`<span>${esc(b)}</span>`).join(', ')}<div class="bar" id="b${i}"><i></i></div></div>${act}</div>`;
+ const act=real?`<a class="btn ${best?'':'alt'}" href="${esc(o.file)}" data-i="${i}">${ic('dl')}Save</a>`:`<button type="button" class="btn ${best?'':'alt'}" data-i="${i}">${ic('dl')}Save</button>`;
+ return `<div class="opt" style="--d:${d}"><span class="${ftc(o.kind)}">${ic(icon(o.kind))}</span><div class="t"><b>${esc(name)}${tags}</b>${bits.map(b=>`<span>${esc(b)}</span>`).join(' · ')}<div class="bar" id="b${i}"><i></i></div></div>${act}</div>`;
 };
 
 const show=(j,real=false)=>{
  current={...j,real};
- const yt=j.platform==='youtube',wide=(j.width&&j.height)?j.width>j.height:yt&&j.type!=='short';
- $('.media').classList.toggle('wide',wide);$('.media').classList.toggle('real',real);
+ const yt=j.platform==='youtube',wide=(j.width&&j.height)?j.width>=j.height:yt&&j.type!=='short';
+ $('.media').classList.toggle('wide',wide);
  const t=$('#thumb');if(real&&j.thumbnail){t.src=j.thumbnail+'?inline=1';t.alt='Cover of the post';t.hidden=false}else t.hidden=true;
  $('#tag').textContent=typeName(j);
  const d=fmtDur(j.duration);$('#dur').textContent=d;$('#dur').hidden=!d;$('#dots').hidden=j.type!=='carousel';
@@ -863,44 +754,56 @@ const show=(j,real=false)=>{
  $('#av').classList.toggle('yt',yt);
  $('#handle').textContent=j.author?(yt?j.author:'@'+j.author):(yt?'YouTube':'Instagram post');
  const vids=j.options.filter(o=>o.kind==='video');
- $('#kind').textContent=[j.width&&j.height?`${j.width} × ${j.height}`:'',vids.length?vids.length+(vids.length>1?' video qualities':' video quality'):''].filter(Boolean).join(', ');
+ $('#kind').textContent=[j.width&&j.height?`${j.width} × ${j.height}`:'',vids.length?vids.length+(vids.length>1?' qualities':' quality'):''].filter(Boolean).join(' · ');
  $('#cap').textContent=j.caption||'';$('#cap').hidden=!j.caption;
+ $('#copycap').hidden=!(j.title||j.caption);
  $('#sample').textContent=real?'~ sizes are estimates':'Sample result';
  const groups=[['video','Video'],['audio','Audio'],['image','Image']];
  const many=vids.filter(o=>/^Item /.test(o.label)).length>1;
- let html=many&&real?`<div class="opt"><span class="ft">${ic('grid')}</span><div class="t"><b>Save all</b>${vids.length} files</div><button type="button" class="btn" data-all="1">Save all</button></div>`:'';
+ let seq=0;
+ let html=many&&real?`<div class="opt" style="--d:${seq++}"><span class="ft gi">${ic('grid')}</span><div class="t"><b>Save all</b>${vids.length} files</div><button type="button" class="btn" data-all="1">${ic('dl')}Save all</button></div>`:'';
  for(const [k,name] of groups){
   const list=j.options.map((o,i)=>[o,i]).filter(([o])=>o.kind===k);
   if(!list.length)continue;
-  html+=`<div class="grp"><span>${name}</span><span>${k==='video'?'highest first':''}</span></div>`+list.map(([o,i],n)=>row(o,i,k==='video'&&n===0,real)).join('');
+  html+=`<div class="grp"><span>${name}</span><span>${k==='video'?'highest first':''}</span></div>`+list.map(([o,i],n)=>row(o,i,k==='video'&&n===0,real,seq++)).join('');
  }
- $('#opts').innerHTML=html;$('#opts').scrollTop=0;
- const top=vids[0];
- $('#fl1').textContent=vids.length+(vids.length>1?' qualities ready':' quality ready');
- $('#fl2').innerHTML=top?`${esc(top.label)}<small>${esc((top.merged?'~':'')+(top.sizeText||'MP4'))}</small>`:'Ready<small>&nbsp;</small>';
+ $('#opts').innerHTML=html;
 };
 // One line that says how many qualities there are and the biggest file, before anyone scrolls.
 const summary=j=>{
  const v=j.options.filter(o=>o.kind==='video'),top=v[0];
  if(!top)return j.options.length?'Found it. Pick what to save below.':'Found it.';
  const q=top.height?top.height+'p':top.label;
- return 'Found '+v.length+(v.length>1?' qualities':' quality')+', up to '+q+(top.sizeText?' ('+(top.merged?'~':'')+top.sizeText+')':'')+'. Pick one below.';
+ return 'Found '+v.length+(v.length>1?' qualities':' quality')+', up to '+q+(top.sizeText?' ('+(top.merged?'~':'')+top.sizeText+')':'')+'.';
 };
-const reveal=()=>{const s=$('#stage');if(s.hidden){s.hidden=false;document.body.classList.add('lock');$('#out').scrollTop=0;$('#sclose').focus({preventScroll:true})}};
-const closeSheet=()=>{if($('#stage').hidden)return;$('#stage').hidden=true;document.body.classList.remove('lock');$('#go').focus({preventScroll:true})};
+
+// Popup: opens with a spring, closes with a short fade so it never just blinks away.
+let closeTm=null;
+const reveal=()=>{const s=$('#stage');clearTimeout(closeTm);s.classList.remove('closing');$('#out').style.transform='';if(s.hidden){s.hidden=false;document.body.classList.add('lock');$('#sbody').scrollTop=0;$('#sclose').focus({preventScroll:true})}};
+const closeSheet=()=>{const s=$('#stage');if(s.hidden||s.classList.contains('closing'))return;
+ s.classList.add('closing');document.body.classList.remove('lock');
+ closeTm=setTimeout(()=>{s.hidden=true;s.classList.remove('closing');$('#out').style.transform='';$('#go').focus({preventScroll:true})},reduced?0:280)};
 $('#sclose').addEventListener('click',closeSheet);
 $('#stage').addEventListener('click',e=>{if(e.target===$('#stage'))closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+// Phone: drag the sheet's header down to close it.
+{let y0=null,dy=0;const h=$('#shead'),dlg=$('#out');
+ h.addEventListener('touchstart',e=>{if(e.target.closest('button'))return;y0=e.touches[0].clientY;dy=0;dlg.style.transition='none'},{passive:true});
+ h.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);dlg.style.transform=`translateY(${dy}px)`},{passive:true});
+ h.addEventListener('touchend',()=>{if(y0==null)return;y0=null;dlg.style.transition='transform .35s cubic-bezier(.16,1,.3,1)';if(dy>110){closeSheet()}else dlg.style.transform=''});}
+
 // Live steps of the lookup, with a running timer on the one in progress.
 const STEPS=['Checking the link','Reading the post from Instagram','Finding every quality and its file size','Ready to save'];
 let stepAt=0,stepTm=null,stepIdx=-1;
 const steps=(n,fail,last)=>{
  stepIdx=n;clearInterval(stepTm);
+ $('#proc').classList.toggle('ready',n>=STEPS.length&&!fail);
  $('#steps').innerHTML=STEPS.slice(0,fail?n+1:STEPS.length).map((s,i)=>{const t=i===n&&fail?fail:i===STEPS.length-1&&last?last:s;return `<li class="${i===n&&fail?'fail':i<n?'done':i===n?'on':''}"><i></i><span>${esc(t)}</span>${i===n&&!fail?'<em id="tick"></em>':''}</li>`}).join('');
  if(n<STEPS.length&&!fail)stepTm=setInterval(()=>{const k=$('#tick');if(k)k.textContent=((performance.now()-stepAt)/1000).toFixed(1)+'s'},100);
 };
 const mb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 const dlState=(t,cls)=>{$('#dlstat').textContent=t;$('#dlp').className='dlp'+(cls?' '+cls:'')};
+const btnText=(b,t,i='dl')=>{b.innerHTML=ic(i)+esc(t)};
 let dl=null;
 // Download inside the page so the progress can be shown, then hand the file to the browser.
 async function save(o,btn){
@@ -908,14 +811,14 @@ async function save(o,btn){
  const ac=new AbortController();dl=ac;
  const bar=$('#dlbar');bar.style.width='0';$('#dlp').hidden=false;$('#dlcancel').hidden=false;
  $('#dlname').textContent='Saving '+o.label+(o.ext?' ('+o.ext.toUpperCase()+')':'');
- $$('#opts .btn').forEach(b=>b.classList.add('wait'));btn.classList.remove('wait');btn.textContent='Saving…';
+ $$('#opts .btn').forEach(b=>b.classList.add('wait'));btn.classList.remove('wait');btnText(btn,'Saving…');
  dlState(o.merged?'Joining video and audio on the server…':'Connecting to Instagram…');
- $('#dlp').scrollIntoView({block:'nearest',behavior:'smooth'});
+ $('#dlp').scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});
  const t0=performance.now();let got=0;
  try{
   const r=await fetch(o.file,{signal:ac.signal});
   if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||'The download failed. Try again.')}
-  if(!r.body){location.href=o.file;dlState('Download started in your browser.','ok');btn.textContent='Started';return}
+  if(!r.body){location.href=o.file;dlState('Download started in your browser.','ok');btnText(btn,'Started','check');return}
   const len=Number(r.headers.get('content-length'))||0,total=len||Number(r.headers.get('x-estimated-size'))||o.size||0;
   const cd=r.headers.get('content-disposition')||'';
   const name=decodeURIComponent((cd.match(/filename\*=UTF-8''([^;]+)/i)||[])[1]||'')||(cd.match(/filename="?([^";]+)/i)||[])[1]||('clipwell.'+(o.ext||'mp4'));
@@ -935,11 +838,11 @@ async function save(o,btn){
   const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
   dlState('Saved '+mb(got)+' in '+((performance.now()-t0)/1000).toFixed(0)+'s, check your Downloads','ok');
-  btn.classList.add('ok');btn.textContent='Saved';toast('Saved: '+name);
+  btn.classList.add('ok');btnText(btn,'Saved','check');toast('Saved: '+name);
  }catch(e){
   if(e.name==='AbortError'){dlState('Download cancelled.');bar.style.width='0'}
   else dlState(e.message||'The download failed. Try again.','err');
-  btn.textContent='Save';
+  btnText(btn,'Save');
  }finally{dl=null;$('#dlcancel').hidden=true;$$('#opts .btn').forEach(b=>b.classList.remove('wait'))}
 }
 $('#dlcancel').addEventListener('click',()=>dl&&dl.abort());
@@ -951,20 +854,17 @@ const syncField=()=>{
 };
 const setMsg=(m,err)=>{const el=$('#msg');el.className='msg'+(err?' err':'');el.innerHTML=m?(err?ic('alert'):'')+'<span></span>':'';if(m)el.querySelector('span').textContent=m};
 $('#url').addEventListener('input',()=>{syncField();setMsg('')});
-$('#clear').addEventListener('click',()=>{$('#url').value='';syncField();$('#url').focus()});
+$('#clear').addEventListener('click',()=>{$('#url').value='';syncField();setMsg('');$('#url').focus()});
 
 let recent=store.get('cw.recent',[]).filter(r=>r.platform!=='youtube');
 const drawRecent=()=>{
- $('#rlist').innerHTML=recent.length?recent.map((r,i)=>`<button type="button" data-r="${i}">${ic(r.platform==='youtube'?'play':r.type==='Story'?'story':'reel')}<span>${esc(r.label||r.code)}</span><em>${esc(r.type)}</em></button>`).join(''):'<span class="empty">Links you look up will show here, on this device only.</span>';
- $('#rclear').hidden=!recent.length;$('#recent').hidden=!recent.length;
+ $('#rlist').innerHTML=recent.map((r,i)=>`<button type="button" data-r-i="${i}">${ic(r.type==='Story'?'story':'reel')}<span>${esc(r.label||r.code)}</span><em>${esc(r.type)}</em></button>`).join('');
+ $('#recent').hidden=!recent.length;
 };
 drawRecent();
 const remember=(url,p,label)=>{recent=[{url,platform:p.platform,type:p.type,code:p.code,label:label?String(label).slice(0,40):null},...recent.filter(r=>r.url!==url)].slice(0,8);store.set('cw.recent',recent);drawRecent()};
-$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#url').value=recent[b.dataset.r].url;syncField();setMsg(ready);scrollTo({top:0})});
+$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-r-i]');if(!b)return;$('#url').value=recent[b.dataset.rI].url;syncField();setMsg(ready);scrollTo({top:0});$('#url').focus({preventScroll:true})});
 $('#rclear').addEventListener('click',()=>{recent=[];store.set('cw.recent',recent);drawRecent();toast('Recent links cleared')});
-
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{setPlatform(b.dataset.k);$('#url').focus()}));
-$('#tlist').addEventListener('click',e=>{const b=e.target.closest('.type');if(!b)return;e.preventDefault();setPlatform(b.dataset.p);scrollTo({top:0});$('#url').focus()});
 
 const ready='Link ready. Tap Download to see every quality.';
 const pasteText=t=>{$('#url').value=t.trim();syncField();if(parse(t))setMsg(ready)};
@@ -975,24 +875,24 @@ $('#paste').addEventListener('click',async()=>{
 $('#url').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text');if(t&&parse(t)){e.preventDefault();pasteText(t)}});
 document.addEventListener('paste',e=>{if(e.target.closest('input,textarea'))return;const t=e.clipboardData?.getData('text');if(t){e.preventDefault();pasteText(t);scrollTo({top:0})}});
 
-const busy=on=>{$('#go').disabled=on;$('#go').classList.toggle('busy',on);$('#out').classList.toggle('sk',on)};
+const busy=on=>{$('#go').disabled=on;$('#go').classList.toggle('busy',on);$('#go .gol').style.display=on?'none':'';$('#out').classList.toggle('sk',on)};
 $('#f').addEventListener('submit',e=>{
  e.preventDefault();
  const u=$('#url').value.trim(),p=parse(u);
- if(!u){setMsg('Paste a link first.',1);$('#url').focus();return}
+ if(!u){setMsg('Paste an Instagram link first.',1);$('#url').focus();return}
  if(p&&p.platform==='youtube'){setMsg('This site saves Instagram posts only. Paste an Instagram reel, post or story link.',1);return}
  if(!p){setMsg('That doesn’t look like an Instagram link. Tap Share, then Copy link, and paste it here.',1);return}
- setPlatform(p.platform);
  if(dl){reveal();toast('A download is still running.');return}
  setMsg('');busy(true);
- if(!current)show(demo[p.platform]); // gives the loading skeleton its shape
+ show(demo.instagram); // gives the loading skeleton its shape
  $('#out').classList.remove('failed');$('#dlp').hidden=true;$('#stitle').textContent='Getting your video';
  stepAt=performance.now();steps(0);reveal();
  setTimeout(()=>{if(stepIdx===0){stepAt=performance.now();steps(1)}},350);
  setTimeout(()=>{if(stepIdx===1){stepAt=performance.now();steps(2)}},2600);
- if(!live){setTimeout(()=>{show(demo[p.platform]);busy(false);steps(STEPS.length,null,summary(demo[p.platform]));$('#stitle').textContent='Choose a quality';setMsg(summary(demo[p.platform]));remember(u,p,demo[p.platform].title||demo[p.platform].author)},900);return}
+ const done=(j,real)=>{show(j,real);busy(false);steps(STEPS.length,null,summary(j));$('#stitle').textContent='Choose a quality';setMsg(summary(j));remember(u,p,j.title||j.author)};
+ if(!live){setTimeout(()=>done(demo.instagram,false),900);return}
  resolve(u)
-  .then(j=>{show(j,true);busy(false);steps(STEPS.length,null,summary(j));$('#stitle').textContent='Choose a quality';setMsg(summary(j));remember(u,p,j.title||j.author)})
+  .then(j=>done(j,true))
   .catch(err=>{busy(false);const n=Math.max(1,stepIdx);steps(n,err.message);$('#stitle').textContent='Couldn’t get this link';$('#out').classList.add('failed');setMsg(err.message,1)});
 });
 
@@ -1016,10 +916,10 @@ $('#opts').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.all&&current?.real){const items=current.options.filter(o=>/^Item /.test(o.label));items.forEach((m,i)=>setTimeout(()=>{const l=document.createElement('a');l.href=m.file;document.body.append(l);l.click();l.remove()},i*800));toast('Saving '+items.length+' files');return}
  const bar=$('#b'+b.dataset.i);if(!bar)return;const fill=bar.firstElementChild;bar.style.display='block';b.disabled=true;let w=0;
- const tm=setInterval(()=>{w+=12;fill.style.width=Math.min(w,100)+'%';if(w>=100){clearInterval(tm);b.classList.add('ok');b.textContent='Ready';toast('Demo only: connect the server to save real files')}},90);
+ const tm=setInterval(()=>{w+=12;fill.style.width=Math.min(w,100)+'%';if(w>=100){clearInterval(tm);b.classList.add('ok');btnText(b,'Ready','check');toast('Demo only: connect the server to save real files')}},90);
 });
 
-$('#copycap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(current?.title||current?.caption||'');toast('Copied')}catch(e){toast('Copy isn’t allowed here')}});
+$('#copycap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(current?.title||current?.caption||'');toast('Caption copied')}catch(e){toast('Copy isn’t allowed here')}});
 
 if(!live)fetch('/api/health').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok)live=true;else $('#note').hidden=false}).catch(()=>{$('#note').hidden=false});
 syncField();

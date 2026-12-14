@@ -249,13 +249,29 @@ export function createApp({ extract = realExtract, platforms, adminToken, pageSe
     res.type('text/plain').set('Cache-Control', 'public, max-age=86400')
       .send(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\n\nSitemap: ${origin(req)}/sitemap.xml\n`);
   });
+  const pageDate = () => { try { return fs.statSync(path.join(ROOT, 'index.html')).mtime.toISOString().slice(0, 10); } catch { return new Date().toISOString().slice(0, 10); } };
   app.get('/sitemap.xml', (req, res) => {
     res.type('application/xml').set('Cache-Control', 'public, max-age=86400')
-      .send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${origin(req)}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n`);
+      .send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${origin(req)}/</loc><lastmod>${pageDate()}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n`);
   });
   app.get(['/favicon.ico', '/favicon.svg'], (req, res) => {
     res.type('image/svg+xml').set('Cache-Control', 'public, max-age=604800')
-      .send('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="url(#g)"/><path d="M13 7v9m-4-4 4 4 4-4M8 19h10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      .send('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#g)"/><path d="M16 8.5v11m-5-5 5 5 5-5M10 23.5h12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  });
+  // Share image and home-screen icon, read once from assets/.
+  const assets = {};
+  for (const name of ['og.png', 'apple-touch-icon.png']) {
+    app.get('/' + name, (req, res) => {
+      try { assets[name] ??= fs.readFileSync(path.join(ROOT, 'assets', name)); } catch { return res.status(404).json({ error: 'Not found' }); }
+      res.type('image/png').set({ 'Cache-Control': 'public, max-age=604800', 'Cross-Origin-Resource-Policy': 'cross-origin' }).send(assets[name]);
+    });
+  }
+  app.get('/site.webmanifest', (req, res) => {
+    res.type('application/manifest+json').set('Cache-Control', 'public, max-age=86400').send(JSON.stringify({
+      name: 'Clipwell – Instagram Video Downloader', short_name: 'Clipwell', start_url: '/', display: 'standalone',
+      background_color: '#fbfaff', theme_color: '#7c3aed', description: 'Download Instagram reels, videos, stories and photos in HD.',
+      icons: [{ src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }, { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
+    }));
   });
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
   // Bad JSON, oversized bodies and anything unexpected: a short JSON error, never a stack trace.
